@@ -386,6 +386,10 @@ on post-fs-data
     chmod 0664 /sys/class/kgsl/kgsl-3d0/force_no_nap
     chmod 0664 /sys/class/kgsl/kgsl-3d0/bus_split
 
+    # Vibration toggle
+    chown system system /sys/class/leds/vibrator/heavy_mode
+    chmod 0664 /sys/class/leds/vibrator/heavy_mode
+
 service nqnfcinfo /system/vendor/bin/nqnfcinfo
     class late_start
     group nfc

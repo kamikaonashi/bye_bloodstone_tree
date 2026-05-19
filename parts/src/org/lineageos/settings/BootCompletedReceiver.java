@@ -41,6 +41,8 @@ public class BootCompletedReceiver extends BroadcastReceiver {
     private static final String TAG = "XiaomiParts";
     private static final String DC_DIMMING_ENABLE_KEY = "dc_dimming_enable";
     private static final String DC_DIMMING_NODE = "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/dimlayer_exposure";
+    private static final String HEAVY_MODE_KEY = "original_haptics_pref";
+    private static final String HEAVY_MODE_NODE = "/sys/class/leds/vibrator/heavy_mode";
 
     @Override
     public void onReceive(final Context context, Intent intent) {
@@ -63,6 +65,10 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         FileUtils.enableService(context);
         boolean dcDimmingEnabled = sharedPrefs.getBoolean(DC_DIMMING_ENABLE_KEY, false);
         FileUtils.writeLine(DC_DIMMING_NODE, dcDimmingEnabled ? "1" : "0");
+
+        // Heavy mode haptics
+        boolean heavyModeEnabled = sharedPrefs.getBoolean(HEAVY_MODE_KEY, false);
+        FileUtils.writeLine(HEAVY_MODE_NODE, heavyModeEnabled ? "1" : "0");
     }
 
     private static void overrideHdrTypes(Context context) {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreferenceCompat
+        android:key="original_haptics_pref"
+        android:title="@string/original_haptics_title"
+        android:summary="@string/original_haptics_summary"
+        android:defaultValue="false" />
+
+</PreferenceScreen>

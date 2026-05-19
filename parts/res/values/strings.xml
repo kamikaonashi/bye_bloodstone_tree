@@ -279,4 +279,9 @@
     <string name="stereo_speaker_restart_now">Restart now</string>
     <string name="stereo_speaker_restart_later">Later</string>
 
+    <!-- Original Haptics Toggle -->
+    <string name="haptics_title">Vibration Haptics</string>
+    <string name="original_haptics_title">Use HyperOS haptics</string>
+    <string name="original_haptics_summary">Switch from custom subtle haptics back to HyperOS vibration profiles</string>
+
 </resources>
