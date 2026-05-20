@@ -117,8 +117,6 @@ echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
 echo 1401600 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_freq
 echo 85      > /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_load
 
-echo N > /sys/module/lpm_levels/parameters/sleep_disabled
-
 echo 35 > /proc/sys/kernel/sched_min_task_util_for_boost
 echo 35 > /proc/sys/kernel/sched_min_task_util_for_colocation
 
