@@ -126,7 +126,7 @@ for cpu in 0 1 2 3 4 5; do
   echo -3 > /sys/devices/system/cpu/cpu${cpu}/sched_load_boost
 done
 for cpu in 6 7; do
-  echo 5 > /sys/devices/system/cpu/cpu${cpu}/sched_load_boost
+  echo 0 > /sys/devices/system/cpu/cpu${cpu}/sched_load_boost
 done
 
 configure_memory_parameters
