@@ -262,6 +262,18 @@
       "ResetOnInit": true
     },
     {
+      "Name": "TouchGameMode",
+      "Paths": [
+        "/sys/devices/platform/soc/4c88000.i2c/i2c-2/2-0038/fts_game_mode"
+      ],
+      "Values": [
+        "0",
+        "1"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
       "Name": "SYSTEM_UI_ADPF_PROFILES",
       "Paths": [
         "<AdpfConfig>:SYSTEM_UI"

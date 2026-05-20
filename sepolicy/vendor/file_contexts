@@ -70,3 +70,6 @@
 
 # ZRAM
 /sys/block/zram0/comp_algorithm 					       u:object_r:sysfs_zram:s0
+
+# Game
+/sys/devices/platform/soc/4c88000\.i2c/i2c-2/2-0038/fts_game_mode    u:object_r:vendor_sysfs_touch_game_mode:s0
