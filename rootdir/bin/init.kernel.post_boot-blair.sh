@@ -104,7 +104,7 @@ function configure_memory_parameters() {
 
     echo 10 > /proc/sys/vm/dirty_ratio
     echo 5  > /proc/sys/vm/dirty_background_ratio
-    echo 50 > /proc/sys/vm/vfs_cache_pressure
+    echo 100 > /proc/sys/vm/vfs_cache_pressure
 }
 
 # configure governor settings for silver cluster
