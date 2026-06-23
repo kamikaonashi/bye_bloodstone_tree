@@ -5,4 +5,5 @@
 <config>
     <overlay package="com.android.overlay.moonstone" mutable="false" enabled="true" />
     <overlay package="com.android.overlay.sunstone" mutable="false" enabled="true" />
+    <overlay package="com.android.DeviceAsWebcam.overlay.target" mutable="false" enabled="true" />
 </config>

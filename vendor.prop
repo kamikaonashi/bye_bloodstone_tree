@@ -261,6 +261,7 @@ ro.boot.product.vendor.sku=holi
 ro.soc.manufacturer=QTI
 
 # USB
+ro.usb.uvc.enabled=true
 sys.usb.mtp.batchcancel=1
 vendor.usb.controller=4e00000.dwc3
 vendor.usb.device=4e00000.ssusb

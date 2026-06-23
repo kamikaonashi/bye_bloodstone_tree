@@ -115,6 +115,10 @@ PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 PRODUCT_PACKAGES += \
     XiaomiParts
 
+# DeviceAsWebcam
+PRODUCT_PACKAGES += \
+    DeviceAsWebcam
+
 # Display
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer-service
@@ -279,6 +283,7 @@ PRODUCT_PACKAGES += \
     TelephonyOverlayCommon
 
 PRODUCT_PACKAGES += \
+    DeviceAsWebcamOverlayTarget \
     FrameworkOverlayTarget \
     NfcOverlayTarget \
     SettingsOverlayTarget \
