@@ -30,6 +30,8 @@ import org.lineageos.settings.resolution.ResolutionUtils;
 import org.lineageos.settings.refreshrate.RefreshUtils;
 import org.lineageos.settings.utils.FileUtils;
 import org.lineageos.settings.dirac.DiracUtils;
+import org.lineageos.settings.kernelmanager.KernelManagerPrefs;
+import org.lineageos.settings.kernelmanager.KernelManagerUtils;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
     private static final boolean DEBUG = false;
@@ -63,5 +65,40 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         // Heavy mode haptics
         boolean heavyModeEnabled = sharedPrefs.getBoolean(HEAVY_MODE_KEY, false);
         FileUtils.writeLine(HEAVY_MODE_NODE, heavyModeEnabled ? "1" : "0");
+
+        // Kernel Manager — reapply saved CPU/GPU governor and I/O scheduler.
+        // These sysfs nodes always reset to kernel defaults on power-on, same
+        // reason DC Dimming and heavy-mode haptics need reapplying above; TCP
+        // congestion control is NOT handled here since it already persists on
+        // its own via the vendor.darkmoon.tcp_congestion property + init.rc
+        // trigger, independent of this receiver.
+        try {
+            reapplyKernelManagerSettings(context);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to reapply Kernel Manager settings on boot", e);
+        }
+    }
+
+    private void reapplyKernelManagerSettings(Context context) {
+        if (!KernelManagerPrefs.isApplyOnBootEnabled(context)) return;
+        if (!KernelManagerPrefs.hasSavedSettings(context)) return;
+
+        String cpuGov = KernelManagerPrefs.getCpuGovernor(context, null);
+        if (cpuGov != null) {
+            boolean ok = KernelManagerUtils.setCpuGovernor(cpuGov);
+            if (DEBUG) Log.d(TAG, "Reapplied CPU governor: " + cpuGov + " (ok=" + ok + ")");
+        }
+
+        String gpuGov = KernelManagerPrefs.getGpuGovernor(context, null);
+        if (gpuGov != null) {
+            boolean ok = KernelManagerUtils.setGpuGovernor(gpuGov);
+            if (DEBUG) Log.d(TAG, "Reapplied GPU governor: " + gpuGov + " (ok=" + ok + ")");
+        }
+
+        String ioSched = KernelManagerPrefs.getIoScheduler(context, null);
+        if (ioSched != null) {
+            boolean ok = KernelManagerUtils.setIoScheduler(ioSched);
+            if (DEBUG) Log.d(TAG, "Reapplied I/O scheduler: " + ioSched + " (ok=" + ok + ")");
+        }
     }
 }

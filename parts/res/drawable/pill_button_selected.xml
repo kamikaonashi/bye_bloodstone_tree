@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    M3 Expressive "filled" pill button — used for the ACTIVE segment in a
+    button group (Profiles row, CPU/GPU governor quick-select, gaming
+    overlay governor buttons).
+
+    Uses the platform's dynamic color system (Android 12+/API 31+) so the
+    selected pill tracks the user's wallpaper-derived accent, same as
+    system Quick Settings tiles. This device tree targets a single
+    Android 16 QPR2 build, so referencing system_accent1_600 directly is
+    safe here — if this module is ever backported to a pre-S base, this
+    color reference would need a values-v31 qualifier fallback.
+
+    Fully rounded corners (radius = height/2 for a 40dp-tall button) per
+    M3 Expressive's updated shape system, which raised "fully rounded" to
+    a dedicated corner token rather than a 50%-of-size calculation.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@android:color/system_accent1_600" />
+    <corners android:radius="20dp" />
+</shape>

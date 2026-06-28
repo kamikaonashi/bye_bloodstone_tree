@@ -219,4 +219,22 @@
     <string name="original_haptics_title">Use HyperOS haptics</string>
     <string name="original_haptics_summary">Switch from custom subtle haptics back to HyperOS vibration profiles</string>
 
+    <!-- Kernel Manager -->
+    <string name="kernel_manager_title">Kernel Manager</string>
+    <string name="kernel_manager_summary">Monitor activities, modify scheduling, networking protocols and more</string>
+    <string name="kernel_monitor_category">Live Core Scaling Analytics</string>
+    <string name="gpu_current_freq_title">GPU Frequency</string>
+    <string name="kernel_tunables_category">Performance Drivers Configuration</string>
+    <string name="io_scheduler_title">I/O Scheduler</string>
+    <string name="io_scheduler_summary">Active task queuing variant: %s</string>
+    <string name="tcp_congestion_title">TCP Congestion Algorithm</string>
+    <string name="tcp_congestion_summary">Current transport layer variant: %s</string>
+
+    <!-- Storage -->
+    <string name="storage_title">Storage</string>
+    <string name="storage_summary">Monitor UFS read/write throughput and partition usage</string>
+    <string name="storage_read_label">Read</string>
+    <string name="storage_write_label">Write</string>
+    <string name="partition_usage_label">Partition Usage</string>
+
 </resources>

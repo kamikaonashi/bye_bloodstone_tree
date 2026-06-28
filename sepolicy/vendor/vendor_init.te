@@ -4,3 +4,5 @@ set_prop(vendor_init, vendor_zram_prop);
 
 # Stereospeaker mod
 allow init vendor_configs_file:file mounton;
+
+get_prop(vendor_init, vendor_darkmoon_prop)

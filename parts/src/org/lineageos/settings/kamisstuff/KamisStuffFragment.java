@@ -24,6 +24,7 @@ import org.lineageos.settings.R;
 import org.lineageos.settings.corecontrol.CoreControlActivity;
 import org.lineageos.settings.fastcharge.FastChargeActivity;
 import org.lineageos.settings.zram.ZramActivity;
+import org.lineageos.settings.kernelmanager.KernelManagerActivity;
 
 public class KamisStuffFragment extends SettingsBasePreferenceFragment {
 
@@ -60,6 +61,16 @@ public class KamisStuffFragment extends SettingsBasePreferenceFragment {
         if (zramPref != null) {
             zramPref.setOnPreferenceClickListener(preference -> {
                 Intent intent = new Intent(getActivity(), ZramActivity.class);
+                startActivity(intent);
+                return true;
+            });
+        }
+
+        // Kernel preference
+        Preference kernelManagerPref = findPreference("kernel_manager");
+        if (kernelManagerPref != null) {
+            kernelManagerPref.setOnPreferenceClickListener(preference -> {
+                Intent intent = new Intent(getActivity(), KernelManagerActivity.class);
                 startActivity(intent);
                 return true;
             });

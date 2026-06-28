@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Per-app battery drain row for BatteryDetailsActivity.
+    Columns: app name | estimated drain (mW + MB) | tier label
+    Below: proportional progress bar tinted by drain tier.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="6dp"
+    android:paddingHorizontal="2dp"
+    android:layout_marginBottom="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="3dp">
+
+        <!-- App name (ellipsized at start to keep package suffix visible) -->
+        <TextView
+            android:id="@+id/batt_app_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="start"
+            android:singleLine="true"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="12sp" />
+
+        <!-- "X mW  (Y MB)" -->
+        <TextView
+            android:id="@+id/batt_app_drain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Tier badge: "Idle" / "Light" / "Moderate" / "Heavy" -->
+        <TextView
+            android:id="@+id/batt_app_category"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <!-- Proportional share-of-device-power bar -->
+    <ProgressBar
+        android:id="@+id/batt_app_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:max="100"
+        android:progress="0" />
+
+</LinearLayout>

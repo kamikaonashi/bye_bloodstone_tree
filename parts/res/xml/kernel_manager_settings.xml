@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="kernel_dashboard_graphs"
+        android:layout="@layout/kernel_dashboard_header"
+        settings:allowDividerBelow="true" />
+
+    <PreferenceCategory android:title="Appearance">
+        <ListPreference
+            android:key="ui_theme_selector"
+            android:title="Dashboard Theme"
+            android:summary="Modern"
+            android:dialogTitle="Choose a dashboard theme"
+            android:defaultValue="MODERN" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Gaming Enhancements">
+        <!--
+            Was a Preference with an <intent> launching GamingOverlayActivity
+            (which only contained this toggle plus a "Hardware Scaling
+            Profiles" section that's now redundant with the dashboard's
+            Profiles row). Simplified to a direct switch — no sub-screen
+            needed just to flip the HUD on/off.
+        -->
+        <SwitchPreferenceCompat
+            android:key="gaming_overlay_toggle"
+            android:title="Performance Heads-Up HUD Display"
+            android:summary="Show live FPS, 1% low, CPU/GPU load, and battery draw over active games"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="CPU Tuning">
+        <ListPreference
+            android:key="cpu_governor_selector"
+            android:title="CPU Governor"
+            android:dialogTitle="Select CPU Scaling Governor" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="GPU Tuning">
+        <ListPreference
+            android:key="gpu_governor_selector"
+            android:title="GPU Governor"
+            android:dialogTitle="Select GPU Governor" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Storage Tuning">
+        <ListPreference
+            android:key="io_scheduler_selector"
+            android:title="I/O Scheduler"
+            android:dialogTitle="Select Storage Scheduler" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Network Tuning">
+        <ListPreference
+            android:key="tcp_congestion_selector"
+            android:title="TCP Congestion Algorithm"
+            android:dialogTitle="Select TCP Algorithm" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Boot Persistence">
+        <SwitchPreferenceCompat
+            android:key="apply_on_boot_toggle"
+            android:title="Apply settings on boot"
+            android:summary="Reapply your CPU governor, GPU governor, and I/O scheduler choices automatically after every reboot. TCP congestion control always persists on its own."
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

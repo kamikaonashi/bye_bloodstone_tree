@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:clipToPadding="false"
+    android:background="?android:attr/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txt_gpu_model"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <TextView
+            android:id="@+id/txt_gpu_governor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp" />
+
+        <!--
+            Fixed: was android:background="#0A0A0A" (hardcoded near-black)
+            in the original patch — this made the graph render as a dark box
+            regardless of theme. Now transparent so LiveGraphView's own
+            theme-aware card background (drawn in onDraw) shows correctly.
+        -->
+        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
+            android:id="@+id/gpu_graph_view"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginVertical="12dp"
+            android:background="@android:color/transparent" />
+
+        <TextView
+            android:id="@+id/txt_gpu_freq"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:layout_marginBottom="4dp"/>
+            
+        <TextView
+            android:id="@+id/txt_gpu_load"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:id="@+id/txt_gpu_thermal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:layout_marginBottom="2dp"/>
+
+        <TextView
+            android:id="@+id/txt_gpu_pwrlevel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:layout_marginBottom="2dp"/>
+
+        <TextView
+            android:id="@+id/txt_gpu_resets"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:id="@+id/txt_gpu_freq_table"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:textColor="?android:attr/textColorSecondary" />
+            
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
