@@ -45,3 +45,5 @@ allow hal_power_default {
 }:file r_file_perms;
 
 allow hal_power_default vendor_sysfs_touch_game_mode:file { open read write };
+
+allow hal_power_default vendor_sysfs_iosched_launch_boost:file { open read write };

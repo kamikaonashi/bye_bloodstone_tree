@@ -73,3 +73,6 @@
 
 # Game
 /sys/devices/platform/soc/4c88000\.i2c/i2c-2/2-0038/fts_game_mode    u:object_r:vendor_sysfs_touch_game_mode:s0
+
+# IO Booster
+/sys/block/sda/queue/iosched/launch_boost    u:object_r:vendor_sysfs_iosched_launch_boost:s0
