@@ -274,6 +274,18 @@
       "ResetOnInit": true
     },
     {
+      "Name": "IOSchedLaunchBoost",
+      "Paths": [
+        "/sys/block/sda/queue/iosched/launch_boost"
+      ],
+      "Values": [
+        "0",
+        "1"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
       "Name": "SYSTEM_UI_ADPF_PROFILES",
       "Paths": [
         "<AdpfConfig>:SYSTEM_UI"
@@ -488,6 +500,12 @@
       "Node": "GPUMinFreq",
       "Duration": 1000,
       "Value": "650000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "IOSchedLaunchBoost",
+      "Duration": 1000,
+      "Value": "1"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
