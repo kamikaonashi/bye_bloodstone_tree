@@ -108,10 +108,10 @@ function configure_memory_parameters() {
 }
 
 # configure governor settings for silver cluster
-echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+echo "darkmoon" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 
 # configure governor settings for gold cluster
-echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
+echo "darkmoon" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
 
 configure_memory_parameters
 

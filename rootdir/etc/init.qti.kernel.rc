@@ -81,8 +81,8 @@ on boot
     chmod 0660 /sys/kernel/dload/dload_mode
 
     # set the io-scheduler to none on all mq support devices
-    write /sys/block/sda/queue/scheduler none
-    write /sys/block/sdb/queue/scheduler none
+    write /sys/block/sda/queue/scheduler darkmoon
+    write /sys/block/sdb/queue/scheduler darkmoon
 
 on post-fs-data
     # Create directory used for dump collection
