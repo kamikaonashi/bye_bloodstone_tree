@@ -103,6 +103,10 @@
       "Actions": []
     },
     {
+      "Name": "SCHED_QOS_SENSITIVE_STANDARD",
+      "Actions": []
+    },
+    {
       "Name": "SCHED_QOS_SENSITIVE_HEAVY",
       "Actions": []
     },
