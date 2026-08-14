@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/xiaomi/stone
+DEVICE_PATH := device/xiaomi/bloodstone
 
 # A/B
 AB_OTA_PARTITIONS := \
@@ -96,14 +96,14 @@ BOARD_KERNEL_CMDLINE := \
     ip6table_raw.raw_before_defrag=1 \
     firmware_class.path=/vendor/firmware
 
-TARGET_KERNEL_CONFIG := stone_defconfig
-TARGET_KERNEL_SOURCE := kernel/xiaomi/stone
+TARGET_KERNEL_CONFIG := bloodstone_defconfig
+TARGET_KERNEL_SOURCE := kernel/xiaomi/bloodstone
 TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_VERSION := 5.4
 TARGET_KERNEL_CLANG_VERSION := r563880c
 
 # OTA assert
-TARGET_OTA_ASSERT_DEVICE := moonstone,sunstone,stone
+TARGET_OTA_ASSERT_DEVICE := moonstone,sunstone,bloodstone,stone
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728
