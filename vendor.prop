@@ -188,12 +188,6 @@ persist.vendor.fingerprint.sensor_modules=fpc,goodix
 # Graphics
 debug.sf.use_phase_offsets_as_durations=1
 debug.sf.enable_advanced_sf_phase_offset=1
-debug.sf.late.app.duration=13666666
-debug.sf.late.sf.duration=15666666
-debug.sf.early.app.duration=13666666
-debug.sf.early.sf.duration=15666666
-debug.sf.earlyGl.app.duration=13666666
-debug.sf.earlyGl.sf.duration=15666666
 debug.sf.enable_gl_backpressure=0
 debug.sf.disable_backpressure=1
 debug.sf.frame_rate_multiple_threshold=60
@@ -210,6 +204,39 @@ ro.hardware.vulkan=adreno
 vendor.gralloc.disable_ubwc=0
 vendor.gralloc.secure_preview_buffer_format=420_sp
 vendor.gralloc.secure_preview_only=1
+
+# Graphics Custom Offsets - 60-90-120 hz
+# Global Fallback Properties
+debug.sf.late.sf.duration=13500000
+debug.sf.late.app.duration=15500000
+debug.sf.early.sf.duration=13500000
+debug.sf.early.app.duration=15500000
+debug.sf.earlyGl.sf.duration=13500000
+debug.sf.earlyGl.app.duration=15500000
+
+# Graphics Custom Offsets - 60 Hz
+debug.sf.late.sf.duration.60=13500000
+debug.sf.late.app.duration.60=15500000
+debug.sf.early.sf.duration.60=13500000
+debug.sf.early.app.duration.60=15500000
+debug.sf.earlyGl.sf.duration.60=13500000
+debug.sf.earlyGl.app.duration.60=15500000
+
+# Graphics Custom Offsets - 90 Hz
+debug.sf.late.sf.duration.90=7000000
+debug.sf.late.app.duration.90=11000000
+debug.sf.early.sf.duration.90=8000000
+debug.sf.early.app.duration.90=12000000
+debug.sf.earlyGl.sf.duration.90=9000000
+debug.sf.earlyGl.app.duration.90=10000000
+
+# Graphics Custom Offsets - 120 Hz
+debug.sf.late.sf.duration.120=4000000
+debug.sf.late.app.duration.120=9000000
+debug.sf.early.sf.duration.120=5000000
+debug.sf.early.app.duration.120=10000000
+debug.sf.earlyGl.sf.duration.120=6500000
+debug.sf.earlyGl.app.duration.120=8500000
 
 # LMKD
 ro.lmk.use_psi=true
