@@ -127,6 +127,7 @@
         },
         // list of codec plugin libraries to be loaded into codec registry
         "QC2CodecPlugins": [
+            "libqcodec2_v4l2codec.so",
             "libqc2vppfilter.so"
         ],
 

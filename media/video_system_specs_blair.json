@@ -105,6 +105,10 @@
             "max_temporal_layer_bframe_count": 0
         },
 
+        "QC2CodecPlugins": [
+            "libqcodec2_v4l2codec.so"
+        ],
+
         // List of HW codecs enabled for this target
         "codecs-available": {
             "decoders": [
