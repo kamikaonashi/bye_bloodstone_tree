@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024 The LineageOS Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <bool name="config_enableAppLaunchBlur">false</bool>
+
+    <dimen name="max_depth_blur_radius_enhanced">15dp</dimen>
+
+</resources>

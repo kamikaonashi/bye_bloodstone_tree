@@ -302,6 +302,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DeviceAsWebcamOverlayTarget \
     FrameworkOverlayTarget \
+    Launcher3OverlayTarget \
     NfcOverlayTarget \
     SettingsOverlayTarget \
     SettingsProviderOverlayTarget \
