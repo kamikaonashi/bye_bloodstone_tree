@@ -117,7 +117,6 @@ bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.sap.server.enabled=false
 bluetooth.profile.vcp.controller.enabled=false
 bluetooth.profile.bass.client.enabled=true
-bluetooth.profile.battery.enabled=true
 
 # Bluetooth (Qualcomm Vendor)
 persist.bluetooth.a2dp_offload.disabled=false
@@ -231,8 +230,8 @@ debug.sf.earlyGl.sf.duration.90=9000000
 debug.sf.earlyGl.app.duration.90=10000000
 
 # Graphics Custom Offsets - 120 Hz
-debug.sf.late.sf.duration.120=4000000
-debug.sf.late.app.duration.120=9000000
+debug.sf.late.sf.duration.120=5300000
+debug.sf.late.app.duration.120=10300000
 debug.sf.early.sf.duration.120=5000000
 debug.sf.early.app.duration.120=10000000
 debug.sf.earlyGl.sf.duration.120=6500000
@@ -257,7 +256,6 @@ vendor.netflix.bsp_rev=Q4350-32962-1
 # NFC
 ro.vendor.nfc.repair=1
 ro.vendor.se.type=HCE,UICC
-ro.nfc.port=I2C
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so

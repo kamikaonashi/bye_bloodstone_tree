@@ -55,10 +55,6 @@ on init
     chmod 0664 /dev/cpuctl/background/tasks
     chmod 0664 /dev/cpuctl/top-app/tasks
     chmod 0664 /dev/cpuctl/rt/tasks
-    write /dev/cpuctl/foreground/cpu.rt_runtime_us 950000
-    write /dev/cpuctl/background/cpu.rt_runtime_us 950000
-    write /dev/cpuctl/top-app/cpu.rt_runtime_us 950000
-    write /dev/cpuctl/rt/cpu.rt_runtime_us 950000
 
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
@@ -86,10 +82,6 @@ on fs
     mkdir /mnt/vendor/persist/wlan 0700 system system
     chmod 0700 /mnt/vendor/persist/wlan
 
-    mkdir /mnt/rescue 0771 system system
-    mount ext4 /dev/block/platform/soc/4804000.ufshc/by-name/rescue /mnt/rescue noatime
-    chown system system /mnt/rescue
-    chmod 0771 /mnt/rescue
     
 on post-fs
     # set RLIMIT_MEMLOCK to 64MB
@@ -123,7 +115,6 @@ on boot
     chmod 0664 /sys/class/drm/card0-DSI-1/mipi_reg
     chown system system /sys/class/drm/card0-DSI-1/panel_info
     chmod 0444 /sys/class/drm/card0-DSI-1/panel_info
-    write /dev/cpuset/audio-app/cpus 1-2
     # Add a cpuset for the camera daemon
     # We want all cores for camera
     mkdir /dev/cpuset/camera-daemon
@@ -139,8 +130,6 @@ on boot
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.qdss.inst.name "qdss_mdm"
     setprop vendor.usb.controller 4e00000.dwc3
-    chmod 0777 /sys/bus/coresight/devices/coresight-tmc-etr/block_size
-    chmod 0777 /dev/byte-cntr
     #add fot factory HBM/AOD
     chmod 0777 /sys/class/drm/card0-DSI-1/disp_param
     chmod 0777 /sys/class/drm/card0-DSI-1/mipi_reg

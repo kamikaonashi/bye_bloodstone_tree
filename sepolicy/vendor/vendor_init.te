@@ -11,3 +11,6 @@ get_prop(vendor_init, vendor_darkmoon_prop)
 allow vendor_init thermal_link_device:dir r_dir_perms;
 allow vendor_init thermal_link_device:lnk_file r_file_perms;
 set_prop(vendor_init, vendor_thermal_prop)
+
+# QCC mode configuration (init_target.rc, on post-fs-data)
+set_prop(vendor_init, vendor_qcc_prop)
