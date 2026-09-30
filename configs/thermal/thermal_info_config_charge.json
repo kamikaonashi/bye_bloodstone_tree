@@ -1,0 +1,16 @@
+{
+    "Sensors":[
+        {
+          "Name":"battery", "Type":"BATTERY",
+          "HotThreshold":["NAN", 38.0, 40.0, 43.0, 50.0, "NAN", 58.0],
+          "HotHysteresis":[0.0, 1.0, 1.0, 1.5, 2.0, 0.0, 2.0],
+          "Multiplier":0.001,
+          "BindedCdevInfo":[
+            { "CdevRequest":"battery", "LimitInfo":[0, 3, 6, 9, 12, 12, 16] }
+          ]
+        }
+    ],
+    "CoolingDevices":[
+        { "Name":"battery", "Type":"BATTERY" }
+    ]
+}

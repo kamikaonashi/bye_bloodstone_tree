@@ -59,8 +59,9 @@
 /vendor/etc/audio/sku_holi/mixer_paths_stereo_qrdsku1\.xml		       u:object_r:vendor_configs_file:s0
 
 # Thermal
-/data/vendor/thermal(/.*)?                                                     u:object_r:thermal_data_file:s0
-/vendor/bin/mi_thermald                                                        u:object_r:mi_thermald_exec:s0
+/dev/thermal(/.*)?                                                             u:object_r:thermal_link_device:s0
+/vendor/bin/hw/android\.hardware\.thermal-service\.pixel                       u:object_r:hal_thermal_default_exec:s0
+/vendor/bin/thermal_symlinks                                                   u:object_r:init-thermal-symlinks-sh_exec:s0
 
 # Vibration Toggle
 /sys/class/leds/vibrator/heavy_mode    u:object_r:vendor_sysfs_vibrator_heavy:s0

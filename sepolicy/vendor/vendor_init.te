@@ -6,3 +6,8 @@ set_prop(vendor_init, vendor_zram_prop);
 allow init vendor_configs_file:file mounton;
 
 get_prop(vendor_init, vendor_darkmoon_prop)
+
+# Thermal
+allow vendor_init thermal_link_device:dir r_dir_perms;
+allow vendor_init thermal_link_device:lnk_file r_file_perms;
+set_prop(vendor_init, vendor_thermal_prop)
