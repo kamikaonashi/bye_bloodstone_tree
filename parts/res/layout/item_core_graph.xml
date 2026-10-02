@@ -1,28 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Per-core graph card for CpuDetailsActivity.
-    LiveGraphView background set to transparent so it inherits the parent card color.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_columnWeight="1"
+    android:layout_margin="4dp"
+    android:background="@drawable/km_card"
+    android:clipToOutline="true"
     android:orientation="vertical"
-    android:padding="4dp">
+    android:paddingTop="10dp">
 
     <TextView
-        android:id="@+id/core_label_text"
-        android:layout_width="wrap_content"
+        android:id="@+id/core_label"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp"
-        android:text="Core 0: — MHz" />
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/km_on_surface_variant"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/core_freq"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/km_on_surface"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium" />
 
     <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-        android:id="@+id/core_graph_view"
+        android:id="@+id/core_graph"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="4dp"
-        android:background="@android:color/transparent" />
-
+        android:layout_height="40dp"
+        android:layout_marginTop="4dp" />
 </LinearLayout>

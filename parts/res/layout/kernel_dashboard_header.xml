@@ -1,495 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Dashboard header for KernelManagerFragment — M3 Expressive by default.
-
-    IDs were added to every element that needs to change for the flashback
-    themes (Holo/Material Classic/Gingerbread): each card's icon container,
-    icon letter, title, subtitle, and the little colored accent bar next to
-    the title. KernelManagerFragment finds all of these and overrides their
-    color/corner-radius/visibility when a flashback theme is active; when
-    MODERN is active, none of this runs and the static drawables below
-    (card_tonal_surface, icon_container_cpu, etc.) render exactly as before.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/dashboard_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:paddingHorizontal="12dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="4dp">
+    android:paddingTop="4dp">
 
-    <!-- ══ Performance Profile — M3 segmented pill row ═════════════════════ -->
-    <TextView
-        android:id="@+id/txt_profile_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Performance Profile"
-        android:textStyle="bold"
-        android:textSize="13sp"
-        android:textColor="?android:attr/textColorPrimary"
-        android:layout_marginStart="4dp"
-        android:layout_marginBottom="8dp" />
-
+    <!-- Profile selector -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="4dp"
+        android:background="@drawable/km_segment_track"
         android:orientation="horizontal"
-        android:layout_marginBottom="16dp">
+        android:padding="4dp">
 
         <TextView
             android:id="@+id/profile_btn_battery"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:gravity="center"
-            android:text="Battery"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:background="@drawable/pill_button_unselected"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true" />
+            style="@style/KmSegment"
+            android:text="Battery" />
 
         <TextView
             android:id="@+id/profile_btn_balanced"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:gravity="center"
-            android:text="Balanced"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:background="@drawable/pill_button_selected"
-            android:textColor="#FFFFFFFF"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true" />
+            style="@style/KmSegment"
+            android:text="Balanced" />
 
         <TextView
             android:id="@+id/profile_btn_performance"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Performance"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:background="@drawable/pill_button_unselected"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true" />
+            style="@style/KmSegment"
+            android:text="Performance" />
     </LinearLayout>
 
-    <!-- ══ CPU Card ══════════════════════════════════════════════════════════ -->
-    <LinearLayout
-        android:id="@+id/card_cpu_trigger"
-        android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:background="@drawable/card_tonal_surface"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:elevation="1dp"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="8dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/icon_container_cpu"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/icon_container_cpu"
-            android:layout_marginEnd="12dp">
-            <TextView
-                android:id="@+id/icon_letter_cpu"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="C"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="#00E676"
-                android:gravity="center" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/title_cpu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Processor"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="?android:attr/textColorPrimary" />
-            <TextView
-                android:id="@+id/subtitle_cpu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tap to track cluster frequencies"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-            android:id="@+id/summary_cpu_graph"
-            android:layout_width="110dp"
-            android:layout_height="60dp" />
-    </LinearLayout>
-
-    <!-- ══ RAM Card ══════════════════════════════════════════════════════════ -->
-    <LinearLayout
-        android:id="@+id/card_ram_trigger"
-        android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:background="@drawable/card_tonal_surface"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:elevation="1dp"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="8dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/icon_container_ram"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/icon_container_ram"
-            android:layout_marginEnd="12dp">
-            <TextView
-                android:id="@+id/icon_letter_ram"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="R"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="#00B0FF"
-                android:gravity="center" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/title_ram"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Memory"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="?android:attr/textColorPrimary" />
-            <TextView
-                android:id="@+id/subtitle_ram"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tap to view allocation per process"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-            android:id="@+id/summary_memory_graph"
-            android:layout_width="110dp"
-            android:layout_height="60dp" />
-    </LinearLayout>
-
-    <!-- ══ GPU Card ══════════════════════════════════════════════════════════ -->
-    <LinearLayout
-        android:id="@+id/card_gpu_trigger"
-        android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:background="@drawable/card_tonal_surface"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:elevation="1dp"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="8dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/icon_container_gpu"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/icon_container_gpu"
-            android:layout_marginEnd="12dp">
-            <TextView
-                android:id="@+id/icon_letter_gpu"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="G"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="#D500F9"
-                android:gravity="center" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/title_gpu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="GPU"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="?android:attr/textColorPrimary" />
-            <TextView
-                android:id="@+id/subtitle_gpu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tap to view frequency and load"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-            android:id="@+id/summary_gpu_graph"
-            android:layout_width="110dp"
-            android:layout_height="60dp" />
-    </LinearLayout>
-
-    <!-- ══ Network Card ══════════════════════════════════════════════════════ -->
-    <LinearLayout
-        android:id="@+id/card_network_trigger"
-        android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:background="@drawable/card_tonal_surface"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:elevation="1dp"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="8dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/icon_container_net"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/icon_container_net"
-            android:layout_marginEnd="12dp">
-            <TextView
-                android:id="@+id/icon_letter_net"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="N"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="#FF9100"
-                android:gravity="center" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/title_net"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Network"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="?android:attr/textColorPrimary" />
-            <TextView
-                android:id="@+id/txt_net_subtext"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Measuring…"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-            android:id="@+id/summary_network_graph"
-            android:layout_width="110dp"
-            android:layout_height="60dp" />
-    </LinearLayout>
-
-    <!-- ══ Storage Card ══════════════════════════════════════════════════════ -->
-    <LinearLayout
-        android:id="@+id/card_storage_trigger"
-        android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:background="@drawable/card_tonal_surface"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:elevation="1dp"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="8dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/icon_container_storage"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/icon_container_storage"
-            android:layout_marginEnd="12dp">
-            <TextView
-                android:id="@+id/icon_letter_storage"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="S"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="#00A876"
-                android:gravity="center" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/title_storage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Storage"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="?android:attr/textColorPrimary" />
-            <TextView
-                android:id="@+id/txt_storage_subtext"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tap to view R/W speed and partitions"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-            android:id="@+id/summary_storage_graph"
-            android:layout_width="110dp"
-            android:layout_height="60dp" />
-    </LinearLayout>
-
-    <!-- ══ Battery Card ══════════════════════════════════════════════════════ -->
-    <LinearLayout
-        android:id="@+id/card_battery_trigger"
-        android:layout_width="match_parent"
-        android:layout_height="84dp"
-        android:background="@drawable/card_tonal_surface"
-        android:foreground="?android:attr/selectableItemBackground"
-        android:elevation="1dp"
-        android:paddingHorizontal="12dp"
-        android:layout_marginBottom="16dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <FrameLayout
-            android:id="@+id/icon_container_battery"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/icon_container_battery"
-            android:layout_marginEnd="12dp">
-            <TextView
-                android:id="@+id/icon_letter_battery"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="B"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="#C9A400"
-                android:gravity="center" />
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/title_battery"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Battery Analytics"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="?android:attr/textColorPrimary" />
-            <TextView
-                android:id="@+id/txt_battery_subtext"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tap to track PMIC current and drain"
-                android:textSize="11sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <org.lineageos.settings.kernelmanager.ui.LiveGraphView
-            android:id="@+id/summary_battery_graph"
-            android:layout_width="110dp"
-            android:layout_height="60dp" />
-    </LinearLayout>
-
-    <!-- ══ Quick actions — Task Manager + Wake Locks ═══════════════════════════ -->
-    <LinearLayout
+    <TextView
+        android:id="@+id/txt_profile_caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="4dp">
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="8dp"
+        android:singleLine="true"
+        android:textColor="@color/km_on_surface_variant"
+        android:textSize="12sp" />
 
-        <TextView
-            android:id="@+id/btn_process_manager_trigger"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:gravity="center"
-            android:text="Task Manager"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFFFF"
-            android:background="@drawable/pill_button_selected"
-            android:clickable="true"
-            android:focusable="true" />
+    <GridLayout
+        android:id="@+id/tile_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="2" />
 
-        <TextView
-            android:id="@+id/btn_wakelock_trigger"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Wake Locks"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:background="@drawable/pill_button_unselected"
-            android:clickable="true"
-            android:focusable="true" />
-
-    </LinearLayout>
-
+    <LinearLayout
+        android:id="@+id/action_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="vertical" />
 </LinearLayout>

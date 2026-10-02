@@ -10,73 +10,64 @@
 
 package org.lineageos.settings.kernelmanager
 
-import android.view.View
 import android.widget.TextView
 import org.lineageos.settings.R
-import org.lineageos.settings.kernelmanager.ui.LiveGraphView
 
-class NetworkDetailsActivity : BaseMetricActivity() {
-    private lateinit var graph: LiveGraphView
-    private lateinit var txtRx: TextView
-    private lateinit var txtTx: TextView
-    private lateinit var txtPeak: TextView
-    private lateinit var txtTotalDownload: TextView
-    private lateinit var txtTotalUpload: TextView
+class NetworkDetailsActivity : MetricDetailActivity() {
+    private lateinit var statPeak: TextView
+    private lateinit var statDown: TextView
+    private lateinit var statUp: TextView
 
     private val rateTracker = NetRateTracker()
-    private var peakKb = 0L
+    private var peakKb = 0.0
 
-    override val layoutRes = R.layout.activity_network_details
-
-    override fun onViewsReady(root: View) {
-        graph = root.findViewById(R.id.net_detail_graph)
-        txtRx = root.findViewById(R.id.txt_download_speed)
-        txtTx = root.findViewById(R.id.txt_upload_speed)
-        txtPeak = root.findViewById(R.id.txt_net_peak)
-        txtTotalDownload = root.findViewById(R.id.txt_total_download)
-        txtTotalUpload = root.findViewById(R.id.txt_total_upload)
-
-        graph.setMaxScale(10_240L)
-        graph.setGraphColor("#FF9100")
+    override fun onDetailReady() {
+        heroLabel.text = "Throughput"
+        val down = color(R.color.km_net_alt)
+        val up = color(R.color.km_net)
+        graph.setGraphColor(down)
+        graph.setSecondaryColor(up)
         graph.setUnit("MB/s")
-        graph.setShowLabel(false)
+        graph.setAutoScale(1_024L)
+        showLegend(down, up)
+
+        statPeak = addStat("Peak")
+        statDown = addStat("Downloaded since boot")
+        statUp = addStat("Uploaded since boot")
 
         bgExecutor.execute {
             val rx = KernelManagerUtils.getNetRxCache()
             val tx = KernelManagerUtils.getNetTxCache()
-            val combined = FloatArray(minOf(rx.size, tx.size)) { rx[it] + tx[it] }
-            if (combined.isNotEmpty()) postToUi { graph.setDataPoints(combined) }
+            postToUi {
+                graph.setDataPoints(rx)
+                graph.setSecondaryDataPoints(tx)
+            }
         }
+        setFootnote("Per-app network usage is shown in Task Manager.")
     }
 
     override fun onBackgroundTick() {
-        // Raw cumulative rx/tx bytes since boot, used both for the rate (via the
-        // tracker's delta) and directly for the lifetime totals.
+        // Cumulative byte counters since boot: the delta gives the rate, the raw value the total.
         val stats = KernelManagerUtils.getNetworkTrafficBytes()
         val (rx, tx) = rateTracker.update(stats[0], stats[1])
-
-        val combined = (rx + tx).toLong()
-        if (combined > peakKb) peakKb = combined
+        KernelManagerUtils.updateNetCache(rx.toFloat(), tx.toFloat())
+        peakKb = maxOf(peakKb, rx + tx)
         val peak = peakKb
 
         postToUi {
-            graph.updateValue(combined)
-            txtRx.text = formatKb("↓", rx)
-            txtTx.text = formatKb("↑", tx)
-            txtPeak.text = "Peak: " + formatKbShort(peak)
-            txtTotalDownload.text = "Total downloaded: " + formatBytes(stats[0])
-            txtTotalUpload.text = "Total uploaded: " + formatBytes(stats[1])
+            heroValue.text = formatKbps(rx + tx)
+            heroSub.text = "Combined download and upload"
+            graph.updateValue(rx.toFloat())
+            graph.updateSecondaryValue(tx.toFloat())
+            legendA.text = "↓ " + formatKbps(rx)
+            legendB.text = "↑ " + formatKbps(tx)
+            statPeak.text = formatKbps(peak)
+            statDown.text = formatBytes(stats[0])
+            statUp.text = formatBytes(stats[1])
         }
 
         scheduleNextTick(TICK_MS)
     }
-
-    private fun formatKb(dir: String, kb: Double) =
-        if (kb >= 1024) String.format("%s %.2f MB/s", dir, kb / 1024.0)
-        else String.format("%s %.1f KB/s", dir, kb)
-
-    private fun formatKbShort(kb: Long) =
-        if (kb >= 1024) String.format("%.1f MB/s", kb / 1024.0) else "$kb KB/s"
 
     private companion object {
         const val TICK_MS = 1_000L

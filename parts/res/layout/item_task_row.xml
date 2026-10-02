@@ -1,79 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Task Manager row — one entry per running process.
-    Columns (left to right, matching the header in ProcessManagerActivity):
-      Process name | CPU% | RAM | Net | Kill | Freeze/Unfreeze
-
-    Uses ?android:attr/selectableItemBackground for ripple + theme safety.
-    Text colors are set programmatically to support color-coding.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="52dp"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/km_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="8dp"
-    android:paddingEnd="2dp"
-    android:background="?android:attr/selectableItemBackground"
-    android:layout_marginBottom="1dp">
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp"
+    android:paddingVertical="10dp">
 
-    <!-- Process name — widest column, ellipsize start so the suffix (":service") stays visible -->
-    <TextView
-        android:id="@+id/task_proc_name"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1.8"
-        android:ellipsize="start"
-        android:singleLine="true"
-        android:textColor="?android:attr/textColorPrimary"
-        android:textSize="11sp" />
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-    <!-- RAM (PSS MB) -->
-    <TextView
-        android:id="@+id/task_ram_mb"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.65"
-        android:gravity="end"
-        android:textSize="11sp"
-        android:textColor="?android:attr/textColorSecondary" />
+        <TextView
+            android:id="@+id/task_proc_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="start"
+            android:singleLine="true"
+            android:textColor="@color/km_on_surface"
+            android:textSize="14sp" />
 
-    <!-- Network combined KB/s -->
-    <TextView
-        android:id="@+id/task_net_kb"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.75"
-        android:gravity="end"
-        android:textSize="11sp"
-        android:textColor="?android:attr/textColorSecondary" />
+        <TextView
+            android:id="@+id/task_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textColor="@color/km_on_surface_variant"
+            android:textSize="12sp" />
+    </LinearLayout>
 
-    <!-- Kill button -->
-    <Button
-        android:id="@+id/task_btn_kill"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.6"
-        android:text="Kill"
-        android:textSize="10sp"
-        android:textColor="?android:attr/colorError"
-        android:minWidth="0dp"
-        android:paddingHorizontal="4dp"
-        style="?android:attr/buttonBarButtonStyle" />
-
-    <!-- Freeze / Unfreeze button — label and color set programmatically -->
     <TextView
         android:id="@+id/task_btn_freeze"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.75"
-        android:gravity="center"
-        android:padding="6dp"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:textColor="?android:attr/colorAccent"
-        android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:clickable="true"
-        android:focusable="true" />
+        style="@style/KmTextButton"
+        android:textColor="@color/km_primary" />
 
+    <TextView
+        android:id="@+id/task_btn_kill"
+        style="@style/KmTextButton"
+        android:text="Kill"
+        android:textColor="@color/km_bad" />
 </LinearLayout>

@@ -12,15 +12,15 @@ package org.lineageos.settings.kernelmanager
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.TypedValue
 import android.view.View
-import android.widget.FrameLayout
+import android.widget.GridLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,42 +32,28 @@ import org.lineageos.settings.R
 import org.lineageos.settings.kernelmanager.KernelManagerUtils.Profile
 import org.lineageos.settings.kernelmanager.ui.LiveGraphView
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 class KernelManagerFragment : SettingsBasePreferenceFragment() {
     private val uiHandler = Handler(Looper.getMainLooper())
 
-    /** One dashboard tile: the card itself, its graph and the parts the flashback themes restyle. */
-    private class Card(
+    /** One dashboard tile: the readout, its graph and the screen it opens. */
+    private class Tile(
         val root: View,
-        val graph: LiveGraphView,
-        val iconContainer: FrameLayout,
-        val iconLetter: TextView,
-        val title: TextView,
-        val subtitle: TextView?,
-        val details: Class<*>
+        val value: TextView,
+        val sub: TextView,
+        val tag: TextView,
+        val graph: LiveGraphView
     )
 
-    private lateinit var cpu: Card
-    private lateinit var ram: Card
-    private lateinit var gpu: Card
-    private lateinit var net: Card
-    private lateinit var storage: Card
-    private lateinit var battery: Card
-    private var cards = emptyList<Card>()
-
-    private var txtNetSubtext: TextView? = null
-    private var txtStorageSubtext: TextView? = null
-    private var txtBatterySubtext: TextView? = null
+    private lateinit var cpu: Tile
+    private lateinit var gpu: Tile
+    private lateinit var ram: Tile
+    private lateinit var storage: Tile
+    private lateinit var net: Tile
+    private lateinit var battery: Tile
 
     private var profileButtons = emptyMap<Profile, TextView>()
-    private var btnTaskManager: TextView? = null
-    private var btnWakeLock: TextView? = null
-
-    private var currentTheme = KernelManagerTheme.MODERN
-
-    /** The profile matching the active CPU governor, kept to restyle the pills after theming. */
-    private var activeProfile: Profile? = null
+    private var profileCaption: TextView? = null
 
     private val netRate = NetRateTracker()
     private val diskRate = DiskRateTracker()
@@ -81,8 +67,7 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
             } else {
                 pref?.isChecked = false
                 Toast.makeText(
-                    requireActivity(), "Overlay permission denied — HUD cannot be shown",
-                    Toast.LENGTH_SHORT
+                    requireActivity(), "Overlay permission denied", Toast.LENGTH_SHORT
                 ).show()
             }
         }
@@ -97,52 +82,64 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
             cpuFreqSum += freq
             KernelManagerUtils.updateCpuCache(i, freq)
         }
-        val avgCpuFreq = cpuFreqSum / cpuCount
+        val avgCpuMhz = cpuFreqSum / cpuCount / 1000.0
+        val cpuLoad = KernelManagerUtils.getSystemCpuUsage()
+        KernelManagerUtils.updateCpuLoadCache(cpuLoad.toFloat())
+        val cpuTemp = KernelManagerUtils.getCpuTemperature().substringBefore(" /")
 
         val gpuFreq = KernelManagerUtils.getGpuFreq()
         KernelManagerUtils.updateGpuCache(gpuFreq)
+        val gpuLoad = KernelManagerUtils.getGpuBusyPercentage()
+        val gpuTemp = KernelManagerUtils.getGpuTemperature()
 
         val mem = KernelManagerUtils.getMemInfo()
         KernelManagerUtils.updateRamCache(mem[1].toFloat())
+        val memPct = if (mem[0] > 0) (mem[1] * 100 / mem[0]).toInt() else 0
 
         val traffic = KernelManagerUtils.getNetworkTrafficBytes()
         val netPrimed = netRate.isPrimed
         val (rxKb, txKb) = netRate.update(traffic[0], traffic[1])
-        val combinedKb = rxKb + txKb
-        val netLabel = when {
-            !netPrimed -> "Measuring…"
-            combinedKb >= 1024 -> String.format("↓↑ %.2f MB/s", combinedKb / 1024.0)
-            else -> String.format("↓↑ %.0f KB/s", combinedKb)
-        }
         KernelManagerUtils.updateNetCache(rxKb.toFloat(), txKb.toFloat())
 
         val (readKbps, writeKbps) = diskRate.update(KernelManagerUtils.getRawDiskSectors())
-        val storageKbps = readKbps + writeKbps
-        val storageLabel = if (storageKbps >= 1024) {
-            String.format("R+W %.1f MB/s", storageKbps / 1024.0)
-        } else {
-            String.format("R+W %d KB/s", storageKbps)
-        }
         KernelManagerUtils.updateStorageCache(readKbps.toFloat(), writeKbps.toFloat())
 
         val batt = KernelManagerUtils.getBatteryMetrics()
-        val battCurrentMa = abs(batt.currentMa).toFloat()
-        KernelManagerUtils.updateBatteryCurrentCache(battCurrentMa)
-        val battLabel = String.format("%.0f mA  %s", battCurrentMa, batt.status)
+        val battLevel = KernelManagerUtils.getBatteryPercentage()
+        val battCurrent = abs(batt.currentMa).toFloat()
+        KernelManagerUtils.updateBatteryCurrentCache(battCurrent)
 
         uiHandler.post {
             if (!isResumed) return@post
 
-            cpu.graph.updateValue(avgCpuFreq)
-            gpu.graph.updateValue(gpuFreq)
-            ram.graph.updateValue(mem[1])
-            net.graph.updateValue(combinedKb.toFloat())
-            storage.graph.updateValue(storageKbps)
-            battery.graph.updateValue(battCurrentMa)
+            cpu.value.text = String.format("%.2f GHz", avgCpuMhz / 1000.0)
+            cpu.sub.text = "$cpuLoad% · $cpuTemp"
+            cpu.graph.updateValue(cpuLoad.toFloat())
 
-            txtNetSubtext?.text = netLabel
-            txtStorageSubtext?.text = storageLabel
-            txtBatterySubtext?.text = battLabel
+            gpu.value.text = String.format("%.0f MHz", gpuFreq / 1_000_000f)
+            gpu.sub.text = "$gpuLoad% · $gpuTemp"
+            gpu.graph.updateValue(gpuFreq)
+
+            ram.value.text = String.format("%.1f GB", mem[1] / 1_048_576.0)
+            ram.sub.text = String.format("%d%% of %.1f GB", memPct, mem[0] / 1_048_576.0)
+            ram.graph.updateValue(mem[1])
+
+            storage.value.text = formatKbps((readKbps + writeKbps).toDouble())
+            storage.sub.text = "R ${formatKbps(readKbps.toDouble())} · W ${formatKbps(writeKbps.toDouble())}"
+            storage.graph.updateValue(readKbps + writeKbps)
+
+            net.value.text = if (netPrimed) formatKbps(rxKb + txKb) else "—"
+            net.sub.text = if (netPrimed) {
+                "↓ ${formatKbps(rxKb)} · ↑ ${formatKbps(txKb)}"
+            } else {
+                "Measuring…"
+            }
+            net.graph.updateValue((rxKb + txKb).toFloat())
+
+            battery.value.text = "$battLevel%"
+            battery.sub.text = String.format("%.0f mA · %.1f°C", battCurrent, batt.tempC)
+            battery.tag.text = batt.status
+            battery.graph.updateValue(battCurrent)
         }
 
         uiHandler.postDelayed(pollDispatch, POLL_INTERVAL_MS)
@@ -151,11 +148,8 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.kernel_manager_settings, rootKey)
 
-        currentTheme = KernelManagerPrefs.getUiTheme(requireActivity())
-
         findPreference<LayoutPreference>(KEY_DASHBOARD_HEADER)?.let { bindDashboard(it) }
 
-        setupThemeSelector()
         setupGamingOverlayToggle()
         setupCpuGovernor()
         setupGpuGovernor()
@@ -165,190 +159,94 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
     }
 
     private fun bindDashboard(header: LayoutPreference) {
-        fun <T : View> find(id: Int): T = header.findViewById(id)
+        val grid = header.findViewById<GridLayout>(R.id.tile_grid)
 
-        fun card(
-            root: Int, graph: Int, icon: Int, letter: Int, title: Int, subtitle: Int?,
-            details: Class<*>
-        ) = Card(
-            find(root), find(graph), find(icon), find(letter), find(title),
-            subtitle?.let { find<TextView>(it) }, details
-        )
+        fun tile(title: String, icon: Int, color: Int, details: Class<*>): Tile {
+            val root = layoutInflater.inflate(R.layout.item_metric_tile, grid, false)
+            root.findViewById<TextView>(R.id.tile_title).text = title
+            root.findViewById<ImageView>(R.id.tile_icon).apply {
+                setImageResource(icon)
+                setColorFilter(requireContext().getColor(color))
+            }
+            val graph = root.findViewById<LiveGraphView>(R.id.tile_graph).apply {
+                setCompact(true)
+                setGraphColor(requireContext().getColor(color))
+            }
+            root.setOnClickListener { startActivity(Intent(requireActivity(), details)) }
+            grid.addView(root)
+            return Tile(
+                root, root.findViewById(R.id.tile_value), root.findViewById(R.id.tile_sub),
+                root.findViewById(R.id.tile_tag), graph
+            )
+        }
 
-        cpu = card(
-            R.id.card_cpu_trigger, R.id.summary_cpu_graph, R.id.icon_container_cpu,
-            R.id.icon_letter_cpu, R.id.title_cpu, R.id.subtitle_cpu, CpuDetailsActivity::class.java
+        cpu = tile("CPU", R.drawable.ic_km_cpu, R.color.km_cpu, CpuDetailsActivity::class.java)
+        gpu = tile("GPU", R.drawable.ic_km_gpu, R.color.km_gpu, GpuDetailsActivity::class.java)
+        ram = tile("Memory", R.drawable.ic_km_ram, R.color.km_ram, RamDetailsActivity::class.java)
+        storage = tile(
+            "Storage", R.drawable.ic_km_storage, R.color.km_storage,
+            StorageDetailsActivity::class.java
         )
-        ram = card(
-            R.id.card_ram_trigger, R.id.summary_memory_graph, R.id.icon_container_ram,
-            R.id.icon_letter_ram, R.id.title_ram, R.id.subtitle_ram, RamDetailsActivity::class.java
-        )
-        gpu = card(
-            R.id.card_gpu_trigger, R.id.summary_gpu_graph, R.id.icon_container_gpu,
-            R.id.icon_letter_gpu, R.id.title_gpu, R.id.subtitle_gpu, GpuDetailsActivity::class.java
-        )
-        net = card(
-            R.id.card_network_trigger, R.id.summary_network_graph, R.id.icon_container_net,
-            R.id.icon_letter_net, R.id.title_net, null, NetworkDetailsActivity::class.java
-        )
-        storage = card(
-            R.id.card_storage_trigger, R.id.summary_storage_graph, R.id.icon_container_storage,
-            R.id.icon_letter_storage, R.id.title_storage, null, StorageDetailsActivity::class.java
-        )
-        battery = card(
-            R.id.card_battery_trigger, R.id.summary_battery_graph, R.id.icon_container_battery,
-            R.id.icon_letter_battery, R.id.title_battery, null, BatteryDetailsActivity::class.java
-        )
-        cards = listOf(cpu, gpu, ram, net, storage, battery)
-
-        txtNetSubtext = find(R.id.txt_net_subtext)
-        txtStorageSubtext = find(R.id.txt_storage_subtext)
-        txtBatterySubtext = find(R.id.txt_battery_subtext)
-
-        profileButtons = mapOf(
-            Profile.BATTERY to find(R.id.profile_btn_battery),
-            Profile.BALANCED to find(R.id.profile_btn_balanced),
-            Profile.PERFORMANCE to find(R.id.profile_btn_performance)
+        net = tile("Network", R.drawable.ic_km_net, R.color.km_net, NetworkDetailsActivity::class.java)
+        battery = tile(
+            "Battery", R.drawable.ic_km_battery, R.color.km_battery,
+            BatteryDetailsActivity::class.java
         )
 
-        // The dashboard summary graphs keep their corner label, this is the compact
-        // "glance" view where the number is the only readout.
+        cpu.graph.setMaxScale(100)
+        storage.graph.setAutoScale(10_240L)
+        net.graph.setAutoScale(1_024L)
+        battery.graph.setAutoScale(1_000L)
+        battery.tag.visibility = View.VISIBLE
+
         BaseMetricActivity.bgExecutor.execute {
-            val cpuMax = KernelManagerUtils.getCpuMaxFreq(0)
             val gpuMax = KernelManagerUtils.getGpuMaxFreq()
             val memTotal = KernelManagerUtils.getMemInfo()[0]
-
+            val history = listOf(
+                cpu to KernelManagerUtils.getCpuLoadCache(),
+                gpu to KernelManagerUtils.getGpuCache(),
+                ram to KernelManagerUtils.getRamCache(),
+                battery to KernelManagerUtils.getBatteryCurrentCache()
+            )
+            val netRx = KernelManagerUtils.getNetRxCache()
+            val netTx = KernelManagerUtils.getNetTxCache()
+            val diskR = KernelManagerUtils.getStorageReadCache()
+            val diskW = KernelManagerUtils.getStorageWriteCache()
             uiHandler.post {
-                cpu.graph.configure(cpuMax, "#00E676", "GHz")
-                gpu.graph.configure(gpuMax, "#D500F9", "MHz")
-                ram.graph.configure(memTotal, "#00B0FF", "GB")
-                net.graph.configure(10_240L, "#FF9100", "MB/s")
-                storage.graph.configure(500_000L, "#00A876", "MB/s")
-                battery.graph.configure(3_000L, "#C9A400", "mA")
-
-                // Flashback theme overrides run last, after every card's normal M3 setup.
-                // For MODERN this is a no-op.
-                applyDashboardTheme(currentTheme)
+                gpu.graph.setMaxScale(gpuMax)
+                ram.graph.setMaxScale(memTotal)
+                history.forEach { (tile, data) -> tile.graph.setDataPoints(data) }
+                net.graph.setDataPoints(FloatArray(minOf(netRx.size, netTx.size)) { netRx[it] + netTx[it] })
+                storage.graph.setDataPoints(FloatArray(minOf(diskR.size, diskW.size)) { diskR[it] + diskW[it] })
             }
         }
 
-        cards.forEach { c ->
-            c.root.setOnClickListener { startActivity(Intent(requireActivity(), c.details)) }
-        }
+        val actions = header.findViewById<LinearLayout>(R.id.action_container)
+        addAction(
+            actions, R.drawable.ic_km_tasks, "Task Manager",
+            "Running apps with RAM, network, freeze and kill", ProcessManagerActivity::class.java
+        )
+        addAction(
+            actions, R.drawable.ic_km_wake, "Wake locks",
+            "What keeps the device from sleeping", WakeLockDetailsActivity::class.java
+        )
 
-        btnTaskManager = find<TextView>(R.id.btn_process_manager_trigger).also {
-            it.setOnClickListener {
-                startActivity(Intent(requireActivity(), ProcessManagerActivity::class.java))
-            }
-        }
-        btnWakeLock = find<TextView>(R.id.btn_wakelock_trigger).also {
-            it.setTextColor(resolveThemeColor(requireContext(), android.R.attr.textColorPrimary))
-            it.setOnClickListener {
-                startActivity(Intent(requireActivity(), WakeLockDetailsActivity::class.java))
-            }
-        }
-
+        profileCaption = header.findViewById(R.id.txt_profile_caption)
+        profileButtons = mapOf(
+            Profile.BATTERY to header.findViewById(R.id.profile_btn_battery),
+            Profile.BALANCED to header.findViewById(R.id.profile_btn_balanced),
+            Profile.PERFORMANCE to header.findViewById(R.id.profile_btn_performance)
+        )
         setupProfileRow()
     }
 
-    private fun LiveGraphView.configure(maxScale: Long, color: String, unit: String) {
-        setMaxScale(maxScale)
-        setGraphColor(color)
-        setUnit(unit)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        // Screen-wide background for flashback themes. MODERN leaves this untouched.
-        // The preference rows below the dashboard come from shared settingslib widgets and
-        // are not restyled per theme.
-        if (currentTheme.isFlashback) {
-            view.setBackgroundColor(currentTheme.backgroundColor)
-            listView?.setBackgroundColor(currentTheme.backgroundColor)
-        }
-    }
-
-    // ── Flashback dashboard theming ──────────────────────────────────────────
-
-    /**
-     * Applies a flashback theme's palette to every dashboard card, its graph, and the
-     * pill buttons. Does nothing for MODERN, whose look comes from the static drawables
-     * and the per-metric colors set in bindDashboard().
-     */
-    private fun applyDashboardTheme(theme: KernelManagerTheme) {
-        if (!theme.isFlashback || context == null) return
-
-        // Material Classic gets its two-tone Blue/Teal alternation across cards, Holo and
-        // Gingerbread stay monochrome, matching how those UIs actually looked.
-        val accentA = theme.primaryAccent
-        val accentB = if (theme == KernelManagerTheme.MATERIAL_CLASSIC) {
-            theme.secondaryAccent
-        } else {
-            theme.primaryAccent
-        }
-
-        styleCard(theme, cpu, accentA)
-        styleCard(theme, ram, accentB)
-        styleCard(theme, gpu, accentA)
-        styleCard(theme, net, accentB)
-        styleCard(theme, storage, accentA)
-        styleCard(theme, battery, accentB)
-
-        btnTaskManager?.let { setPillSelected(it, true) }
-        btnWakeLock?.let { setPillSelected(it, false) }
-
-        highlightActiveProfile(activeProfile)
-    }
-
-    private fun styleCard(theme: KernelManagerTheme, card: Card, accentColor: Int) {
-        val density = resources.displayMetrics.density
-
-        card.root.background = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            setColor(theme.cardColor)
-            cornerRadius = theme.cardCornerRadiusDp * density
-            if (theme.cardBorderColor != 0) {
-                setStroke((theme.cardBorderWidthDp * density).roundToInt(), theme.cardBorderColor)
-            }
-        }
-        card.root.elevation = theme.cardElevationDp * density
-
-        // Tonal circle at a period-plausible opacity, a touch stronger on Material
-        // Classic's white cards since the same alpha reads differently on opposite
-        // brightness backgrounds.
-        val alpha = if (theme == KernelManagerTheme.MATERIAL_CLASSIC) 30 else 55
-        card.iconContainer.background = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor((alpha shl 24) or (accentColor and 0x00FFFFFF))
-        }
-        card.iconLetter.setTextColor(accentColor)
-        card.title.setTextColor(theme.primaryTextColor)
-        card.subtitle?.setTextColor(theme.secondaryTextColor)
-
-        card.graph.setGraphColor(KernelManagerTheme.toHex(accentColor))
-        card.graph.setCornerRadius(theme.cardCornerRadiusDp)
-    }
-
-    // ── Theme selector ────────────────────────────────────────────────────────
-
-    private fun setupThemeSelector() {
-        val pref = findPreference<ListPreference>(KEY_UI_THEME_SELECTOR) ?: return
-
-        pref.entries = KernelManagerTheme.entries.map { it.label }.toTypedArray()
-        pref.entryValues = KernelManagerTheme.entries.map { it.name }.toTypedArray()
-        pref.value = currentTheme.name
-        pref.summary = currentTheme.label
-
-        pref.setOnPreferenceChangeListener { _, newValue ->
-            KernelManagerPrefs.setUiTheme(
-                requireActivity(), KernelManagerTheme.fromPrefsValue(newValue as String)
-            )
-            // Deferred: this callback runs from inside the ListPreference's dialog-dismiss
-            // handling, and recreate() before that transaction settled can crash with a
-            // FragmentManager state loss exception.
-            uiHandler.post { activity?.recreate() }
-            true
-        }
+    private fun addAction(parent: LinearLayout, icon: Int, title: String, subtitle: String, target: Class<*>) {
+        val row = layoutInflater.inflate(R.layout.item_action_row, parent, false)
+        row.findViewById<ImageView>(R.id.action_icon).setImageResource(icon)
+        row.findViewById<TextView>(R.id.action_title).text = title
+        row.findViewById<TextView>(R.id.action_subtitle).text = subtitle
+        row.setOnClickListener { startActivity(Intent(requireActivity(), target)) }
+        parent.addView(row)
     }
 
     // ── Gaming HUD toggle ─────────────────────────────────────────────────────
@@ -377,18 +275,24 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
         }
     }
 
-    // ── Performance Profile pill row ─────────────────────────────────────────
+    // ── Performance profile selector ──────────────────────────────────────────
 
     private fun setupProfileRow() {
-        if (profileButtons.isEmpty()) return
-
         profileButtons.forEach { (profile, button) ->
             button.setOnClickListener { applyProfile(profile) }
         }
+        refreshProfile()
+    }
 
+    /** Reads the active governors and updates the selector and its caption. */
+    private fun refreshProfile() {
         BaseMetricActivity.bgExecutor.execute {
-            val current = Profile.forCpuGovernor(KernelManagerUtils.getCurrentCpuGovernor())
-            uiHandler.post { highlightActiveProfile(current) }
+            val cpuGov = KernelManagerUtils.getCurrentCpuGovernor()
+            val gpuGov = KernelManagerUtils.getCurrentGpuGovernor()
+            uiHandler.post {
+                highlightActiveProfile(Profile.forCpuGovernor(cpuGov))
+                profileCaption?.text = "CPU $cpuGov · GPU $gpuGov"
+            }
         }
     }
 
@@ -401,66 +305,45 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
                 gpuGov?.let { KernelManagerPrefs.setGpuGovernor(appContext, it) }
                 KernelManagerPrefs.setActiveProfile(appContext, profile.key)
             }
-            uiHandler.post { highlightActiveProfile(profile) }
+            uiHandler.post {
+                if (!isAdded) return@post
+                refreshProfile()
+                refreshGovernorSummaries()
+            }
         }
     }
 
     private fun highlightActiveProfile(active: Profile?) {
-        activeProfile = active
-        profileButtons.forEach { (profile, button) -> setPillSelected(button, profile == active) }
-    }
-
-    /**
-     * Handles both the M3 pill style (static drawables + theme-resolved unselected text
-     * color) and, when a flashback theme is active, a programmatically built pill matching
-     * that theme's palette and corner radius instead.
-     */
-    private fun setPillSelected(pill: TextView, selected: Boolean) {
-        val theme = currentTheme
-        if (theme.isFlashback) {
-            val density = resources.displayMetrics.density
-            val bg = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = theme.cardCornerRadiusDp * density
-            }
-            if (selected) {
-                bg.setColor(theme.primaryAccent)
-                pill.setTextColor(
-                    if (theme == KernelManagerTheme.MATERIAL_CLASSIC) 0xFFFFFFFF.toInt()
-                    else 0xFF000000.toInt()
-                )
+        val ctx = context ?: return
+        profileButtons.forEach { (profile, button) ->
+            if (profile == active) {
+                button.setBackgroundResource(R.drawable.km_segment_selected)
+                button.setTextColor(ctx.getColor(R.color.km_on_primary))
             } else {
-                bg.setColor(theme.cardColor)
-                // Holo's real button style used a colored outline for the unselected state
-                val borderColor =
-                    if (theme.cardBorderColor != 0) theme.cardBorderColor else theme.primaryAccent
-                bg.setStroke(density.roundToInt(), borderColor)
-                pill.setTextColor(theme.primaryTextColor)
-            }
-            pill.background = bg
-            return
-        }
-
-        // MODERN
-        pill.setBackgroundResource(
-            if (selected) R.drawable.pill_button_selected else R.drawable.pill_button_unselected
-        )
-        if (selected) {
-            pill.setTextColor(0xFFFFFFFF.toInt())
-        } else {
-            context?.let {
-                pill.setTextColor(resolveThemeColor(it, android.R.attr.textColorPrimary))
+                button.background = null
+                button.setTextColor(ctx.getColor(R.color.km_on_surface))
             }
         }
-    }
-
-    private fun resolveThemeColor(ctx: Context, attr: Int): Int {
-        val tv = TypedValue()
-        ctx.theme.resolveAttribute(attr, tv, true)
-        return tv.data
     }
 
     // ── Governor / tunable dropdowns ──────────────────────────────────────────
+
+    /** Re-reads both governor prefs, after a profile switch changed them behind their back. */
+    private fun refreshGovernorSummaries() {
+        listOf(
+            KEY_CPU_GOVERNOR to KernelManagerUtils::getCurrentCpuGovernor,
+            KEY_GPU_GOVERNOR to KernelManagerUtils::getCurrentGpuGovernor
+        ).forEach { (key, read) ->
+            val pref = findPreference<ListPreference>(key) ?: return@forEach
+            BaseMetricActivity.bgExecutor.execute {
+                val governor = read()
+                uiHandler.post {
+                    pref.value = governor
+                    pref.summary = governor
+                }
+            }
+        }
+    }
 
     /**
      * Fills a list preference from sysfs in the background. Selecting an entry runs
@@ -513,7 +396,7 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
                 }
             }
         },
-        onApplied = { highlightActiveProfile(Profile.forCpuGovernor(it)) }
+        onApplied = { refreshProfile() }
     )
 
     private fun setupGpuGovernor() = setUpDropdown(
@@ -527,7 +410,8 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
                     KernelManagerPrefs.setActiveProfile(ctx, "custom")
                 }
             }
-        }
+        },
+        onApplied = { refreshProfile() }
     )
 
     private fun setupIoDropdown() = setUpDropdown(
@@ -582,7 +466,6 @@ class KernelManagerFragment : SettingsBasePreferenceFragment() {
         const val KEY_GPU_GOVERNOR = "gpu_governor_selector"
         const val KEY_GAMING_OVERLAY_TOGGLE = "gaming_overlay_toggle"
         const val KEY_APPLY_ON_BOOT = "apply_on_boot_toggle"
-        const val KEY_UI_THEME_SELECTOR = "ui_theme_selector"
 
         const val POLL_INTERVAL_MS = 1_000L
     }

@@ -89,37 +89,37 @@
 
         <activity
             android:name=".kernelmanager.CpuDetailsActivity"
-            android:label="Processor Analytics"
+            android:label="Processor"
             android:exported="false" />
 
         <activity
             android:name=".kernelmanager.RamDetailsActivity"
-            android:label="Memory Diagnostics"
+            android:label="Memory"
             android:exported="false" />
 
         <activity
             android:name=".kernelmanager.GpuDetailsActivity"
-            android:label="Graphics Engine Panel"
+            android:label="Graphics"
             android:exported="false" />
 
         <activity
             android:name=".kernelmanager.ProcessManagerActivity"
-            android:label="Active Process Controller"
+            android:label="Task Manager"
             android:exported="false" />
 
         <activity
             android:name=".kernelmanager.NetworkDetailsActivity"
-            android:label="Network Interface Throughput"
+            android:label="Network"
             android:exported="false" />
 
         <activity
             android:name=".kernelmanager.StorageDetailsActivity"
-            android:label="Storage Analytics"
+            android:label="Storage"
             android:exported="false" />
 
         <activity
             android:name=".kernelmanager.BatteryDetailsActivity"
-            android:label="Battery Analytics"
+            android:label="Battery"
             android:theme="@style/Theme.SubSettingsBase.Expressive"
             android:exported="false" />
 

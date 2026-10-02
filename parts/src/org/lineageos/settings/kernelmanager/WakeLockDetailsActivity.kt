@@ -10,11 +10,8 @@
 
 package org.lineageos.settings.kernelmanager
 
-import android.graphics.Color
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import org.lineageos.settings.R
 import kotlin.math.min
@@ -27,17 +24,21 @@ import kotlin.math.min
  *
  * Refreshed on a slow interval since wakeup source stats accumulate gradually.
  */
-class WakeLockDetailsActivity : BaseMetricActivity() {
-    private lateinit var txtUptime: TextView
-    private lateinit var txtEmpty: TextView
-    private lateinit var listContainer: LinearLayout
+class WakeLockDetailsActivity : MetricDetailActivity() {
+    private lateinit var statUptime: TextView
+    private lateinit var statSources: TextView
+    private lateinit var sourceList: LinearLayout
 
-    override val layoutRes = R.layout.activity_wakelock_details
-
-    override fun onViewsReady(root: View) {
-        txtUptime = root.findViewById(R.id.txt_uptime)
-        txtEmpty = root.findViewById(R.id.txt_wakeup_empty)
-        listContainer = root.findViewById(R.id.wakeup_list_container)
+    override fun onDetailReady() {
+        heroLabel.text = "Longest awake source"
+        graph.visibility = View.GONE
+        statUptime = addStat("Uptime")
+        statSources = addStat("Sources that were active")
+        sourceList = showExtra("Wakeup sources")
+        setFootnote(
+            "Sources are sorted by how long they kept the device from suspending since boot. " +
+                "One with a large share of uptime is the first place to look for unexplained drain."
+        )
     }
 
     override fun onBackgroundTick() {
@@ -45,7 +46,11 @@ class WakeLockDetailsActivity : BaseMetricActivity() {
         val sources = KernelManagerUtils.getWakeupSources()
 
         postToUi {
-            txtUptime.text = "Uptime: " + formatDuration(uptimeMs)
+            val top = sources.firstOrNull()
+            heroValue.text = top?.let { formatDuration(it.totalTimeMs) } ?: "—"
+            heroSub.text = top?.name ?: "No wakeup source has been active"
+            statUptime.text = formatDuration(uptimeMs)
+            statSources.text = sources.size.toString()
             renderSources(sources, uptimeMs)
         }
 
@@ -53,32 +58,26 @@ class WakeLockDetailsActivity : BaseMetricActivity() {
     }
 
     private fun renderSources(sources: List<KernelManagerUtils.WakeupSourceInfo>, uptimeMs: Long) {
-        listContainer.removeAllViews()
-
-        txtEmpty.visibility = if (sources.isEmpty()) View.VISIBLE else View.GONE
+        sourceList.removeAllViews()
         for (src in sources) {
-            val row = LayoutInflater.from(this)
-                .inflate(R.layout.item_wakeup_row, listContainer, false)
-
             val pct = if (uptimeMs > 0) min(100L, src.totalTimeMs * 100L / uptimeMs).toInt() else 0
-            val color = severityColor(pct)
-
-            row.findViewById<TextView>(R.id.wakeup_name).text = src.name
-            row.findViewById<TextView>(R.id.wakeup_total_time).apply {
-                text = formatDuration(src.totalTimeMs)
-                setTextColor(color)
-            }
-            row.findViewById<ProgressBar>(R.id.wakeup_progress).apply {
-                max = 100
-                progress = pct
-                progressDrawable.setTint(color)
-            }
-            row.findViewById<TextView>(R.id.wakeup_detail).text = String.format(
-                "%d%% of uptime  ·  %d wakes  ·  %d activations  ·  longest %s",
-                pct, src.wakeupCount, src.activeCount, formatDuration(src.maxTimeMs)
+            addBarRow(
+                sourceList,
+                src.name,
+                formatDuration(src.totalTimeMs),
+                color(
+                    when {
+                        pct >= 20 -> R.color.km_bad
+                        pct >= 5 -> R.color.km_warn
+                        else -> R.color.km_good
+                    }
+                ),
+                pct,
+                String.format(
+                    "%d%% of uptime  ·  %d wakes  ·  %d activations  ·  longest %s",
+                    pct, src.wakeupCount, src.activeCount, formatDuration(src.maxTimeMs)
+                )
             )
-
-            listContainer.addView(row)
         }
     }
 
@@ -94,14 +93,6 @@ class WakeLockDetailsActivity : BaseMetricActivity() {
             else -> "${seconds}s"
         }
     }
-
-    private fun severityColor(pct: Int) = Color.parseColor(
-        when {
-            pct >= 20 -> "#FF5252" // heavy, worth investigating
-            pct >= 5 -> "#FF9100" // moderate
-            else -> "#00E676" // light, normal
-        }
-    )
 
     private companion object {
         const val TICK_MS = 10_000L

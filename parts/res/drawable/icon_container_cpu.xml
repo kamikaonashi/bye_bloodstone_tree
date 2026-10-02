@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Tonal icon container — M3 Expressive "leading icon" pattern.
-     20% alpha of the CPU accent color (#00E676 green) as a low-chroma tonal fill. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="#3300E676" />
-</shape>

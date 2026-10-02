@@ -21,7 +21,6 @@ import android.os.SystemProperties
 import android.util.Log
 import java.io.File
 import java.io.IOException
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -87,14 +86,6 @@ object KernelManagerUtils {
         val designCapacityMah: Double,
         val status: String,
         val tempC: Float
-    )
-
-    class AppResourceProfile(
-        val processName: String,
-        val packageName: String,
-        val ramUsedMb: Double,
-        val estimatedDrainMw: Double,
-        val drainCategory: String
     )
 
     class WakeupSourceInfo(
@@ -166,6 +157,7 @@ object KernelManagerUtils {
     }
 
     private val cpuCaches = HashMap<Int, Ring>()
+    private val cpuLoadCache = Ring()
     private val gpuCache = Ring()
     private val ramCache = Ring()
     private val netRxCache = Ring()
@@ -179,6 +171,9 @@ object KernelManagerUtils {
 
     fun getCpuCache(core: Int): FloatArray =
         synchronized(cpuCaches) { cpuCaches[core] }?.toArray() ?: FloatArray(0)
+
+    fun updateCpuLoadCache(percent: Float) = cpuLoadCache.add(percent)
+    fun getCpuLoadCache() = cpuLoadCache.toArray()
 
     fun updateGpuCache(freq: Long) = gpuCache.add(freq.toFloat())
     fun getGpuCache() = gpuCache.toArray()
@@ -303,8 +298,6 @@ object KernelManagerUtils {
     fun getGpuBusyPercentage() =
         readNode("$GPU_PATH/gpu_busy_percentage").filter { it.isDigit() }.toIntOrNull() ?: 0
 
-    fun getGpuResetCount() = parseLongSafe(readNode("$GPU_PATH/reset_count")).toInt()
-
     fun getGpuPowerLevelInfo(): String {
         val cur = readNode("$GPU_PATH/default_pwrlevel")
         val max = readNode("$GPU_PATH/num_pwrlevels")
@@ -312,18 +305,10 @@ object KernelManagerUtils {
         return "Level $cur [Max steps: $max]"
     }
 
-    fun getGpuFreqTable(): String {
-        val value = readNode("$GPU_PATH/freq_table_mhz")
-        if (value.isEmpty()) return "Dynamic scaling"
-        return value.trim().split(Regex("\\s+")).joinToString("  |  ") { "$it MHz" }
-    }
-
     fun getGpuTemperature(): String {
         val temps = listOf("gpuss-0-usr", "gpuss-1-usr").map { readThermalZoneC(it) }.filter { it > 0 }
         if (temps.isEmpty()) return getCpuTemperature()
-        // A positive gpuss-max-step reading means the GPU is being thermally stepped down
-        val throttled = parseLongSafe(readNode(thermalZonePath("gpuss-max-step") + "/temp")) > 0
-        return String.format("%.0f°C%s", temps.average(), if (throttled) " ⚠" else "")
+        return String.format("%.0f°C", temps.average())
     }
 
     // ── Network ───────────────────────────────────────────────────────────────
@@ -365,22 +350,13 @@ object KernelManagerUtils {
         return longArrayOf(total, total - available, available)
     }
 
-    fun getZramMetrics(): String {
+    class ZramStats(val diskMb: Long, val usedMb: Long, val origMb: Long, val compressedMb: Long)
+
+    fun getZramStats(): ZramStats {
         fun mb(node: String) = parseLongSafe(readNode("/sys/block/zram0/$node")) / 1024 / 1024
-        val diskMb = mb("disksize")
-        val memMb = mb("mem_used_total")
-        val origMb = mb("orig_data_size")
-        val compMb = mb("compr_data_size")
-        val sb = StringBuilder("Swap pool: $diskMb MB  |  In-use: $memMb MB")
-        if (origMb > 0 && compMb > 0 && compMb < origMb) {
-            sb.append(
-                String.format(
-                    "\nCompression: %.1f:1  (%d → %d MB)",
-                    origMb.toFloat() / compMb, origMb, compMb
-                )
-            )
-        }
-        return sb.toString()
+        return ZramStats(
+            mb("disksize"), mb("mem_used_total"), mb("orig_data_size"), mb("compr_data_size")
+        )
     }
 
     /** PSS in MB for the given processes, null entries for those that could not be read. */
@@ -544,43 +520,6 @@ object KernelManagerUtils {
         val seconds = readNode("/proc/uptime").trim().split(Regex("\\s+")).firstOrNull()
             ?.toDoubleOrNull() ?: return 0
         return (seconds * 1000).toLong()
-    }
-
-    fun getAppResourceProfiles(ctx: Context): List<AppResourceProfile> {
-        val am = ctx.getSystemService(ActivityManager::class.java) ?: return emptyList()
-        val procs = am.runningAppProcesses?.take(30).orEmpty()
-        val pss = pssMb(am, IntArray(procs.size) { procs[it].pid }) ?: return emptyList()
-
-        val batt = getBatteryMetrics()
-        val totalDevicePowerMw = abs(batt.currentMa) * batt.voltageVolts
-        val usePmicSplit = totalDevicePowerMw > 50 && totalDevicePowerMw < 15_000 &&
-            "Discharging".equals(batt.status, ignoreCase = true)
-
-        val ramPerApp = procs.indices.map { i ->
-            if (i >= pss.size || procs[i].processName.contains(OWN_PACKAGE)) null else pss[i]
-        }
-        val totalAppRamMb = ramPerApp.sumOf { it ?: 0.0 }
-
-        return procs.indices.mapNotNull { i ->
-            val ram = ramPerApp[i] ?: return@mapNotNull null
-            if (ram < 10.0) return@mapNotNull null
-            val processName = procs[i].processName
-            val drain = if (usePmicSplit && totalAppRamMb > 0) {
-                ram / totalAppRamMb * totalDevicePowerMw
-            } else {
-                ram * 0.15
-            }
-            AppResourceProfile(
-                processName, processName.substringBefore(':'), ram, drain, drainCategory(drain)
-            )
-        }.sortedByDescending { it.estimatedDrainMw }
-    }
-
-    private fun drainCategory(mw: Double) = when {
-        mw < 30 -> "Idle"
-        mw < 120 -> "Light"
-        mw < 400 -> "Moderate"
-        else -> "Heavy"
     }
 
     // ── Process manager ───────────────────────────────────────────────────────

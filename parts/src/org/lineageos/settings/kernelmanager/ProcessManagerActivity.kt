@@ -11,8 +11,6 @@
 package org.lineageos.settings.kernelmanager
 
 import android.app.AlertDialog
-import android.graphics.Typeface
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
@@ -21,7 +19,7 @@ import android.widget.Toast
 import org.lineageos.settings.R
 
 class ProcessManagerActivity : BaseMetricActivity() {
-    private lateinit var headerRow: LinearLayout
+    private lateinit var summary: TextView
     private lateinit var listContainer: LinearLayout
 
     private var lastEntries: List<KernelManagerUtils.ProcessEntry>? = null
@@ -31,9 +29,8 @@ class ProcessManagerActivity : BaseMetricActivity() {
     override val layoutRes = R.layout.activity_process_manager
 
     override fun onViewsReady(root: View) {
-        headerRow = root.findViewById(R.id.process_header_row)
+        summary = root.findViewById(R.id.process_summary)
         listContainer = root.findViewById(R.id.process_list_container)
-        buildHeaderRow()
     }
 
     override fun onBackgroundTick() {
@@ -65,70 +62,32 @@ class ProcessManagerActivity : BaseMetricActivity() {
         entries.forEach { e -> previous[e.pid]?.let { e.ramMb = it } }
     }
 
-    private fun buildHeaderRow() {
-        headerRow.removeAllViews()
-        addHeaderCell("Process", Gravity.START, 1.8f)
-        addHeaderCell("RAM", Gravity.END, 0.65f)
-        addHeaderCell("Net ↕", Gravity.END, 0.75f)
-        addHeaderCell("", Gravity.END, 0.6f)
-        addHeaderCell("", Gravity.END, 0.75f)
-    }
-
-    private fun addHeaderCell(text: String, gravity: Int, weight: Float) {
-        headerRow.addView(TextView(this).apply {
-            this.text = text
-            textSize = 11f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(getColor(android.R.color.darker_gray))
-            this.gravity = gravity
-            layoutParams = LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, weight
-            )
-        })
-    }
-
     private fun renderProcesses(entries: List<KernelManagerUtils.ProcessEntry>) {
         listContainer.removeAllViews()
+        summary.text = "${entries.size} processes, busiest first"
 
         for (e in entries.take(MAX_ROWS)) {
             val row = LayoutInflater.from(this).inflate(R.layout.item_task_row, listContainer, false)
 
             row.findViewById<TextView>(R.id.task_proc_name).apply {
-                text = e.processName.substringAfterLast('.')
+                text = e.processName
                 alpha = if (e.isFrozen) 0.45f else 1.0f
             }
 
-            row.findViewById<TextView>(R.id.task_ram_mb).text = when {
-                e.ramMb <= 0 -> "—"
-                e.ramMb >= 1024 -> String.format("%.1fG", e.ramMb / 1024.0)
-                else -> String.format("%.0fM", e.ramMb)
+            val ram = when {
+                e.ramMb <= 0 -> "RAM —"
+                e.ramMb >= 1024 -> String.format("%.1f GB", e.ramMb / 1024.0)
+                else -> String.format("%.0f MB", e.ramMb)
             }
-
-            row.findViewById<TextView>(R.id.task_net_kb).apply {
-                val combined = e.rxKb + e.txKb
-                if (combined >= 0.5) {
-                    text = if (combined >= 1024) {
-                        String.format("%.1fM", combined / 1024.0)
-                    } else {
-                        String.format("%.0fK", combined)
-                    }
-                    setTextColor(getColor(android.R.color.holo_orange_light))
-                } else {
-                    text = "—"
-                    setTextColor(getColor(android.R.color.darker_gray))
-                }
-            }
+            val net = e.rxKb + e.txKb
+            val cpu = String.format("%.1f%% CPU", e.cpuPercent)
+            row.findViewById<TextView>(R.id.task_info).text =
+                if (net >= 0.5) "$cpu  ·  $ram  ·  ↕ ${formatKbps(net)}" else "$cpu  ·  $ram"
 
             row.findViewById<View>(R.id.task_btn_kill).setOnClickListener { confirmKill(e) }
 
             row.findViewById<TextView>(R.id.task_btn_freeze).apply {
                 text = if (e.isFrozen) "Unfreeze" else "Freeze"
-                setTextColor(
-                    getColor(
-                        if (e.isFrozen) android.R.color.holo_green_light
-                        else android.R.color.holo_blue_light
-                    )
-                )
                 setOnClickListener { confirmFreeze(e) }
             }
 

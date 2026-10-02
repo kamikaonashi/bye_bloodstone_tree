@@ -83,3 +83,7 @@ fun formatBytes(bytes: Long): String {
         else -> "$bytes B"
     }
 }
+
+/** Formats a KB/s rate as KB/s or MB/s. */
+fun formatKbps(kbps: Double): String =
+    if (kbps >= 1024) String.format("%.1f MB/s", kbps / 1024.0) else String.format("%.0f KB/s", kbps)

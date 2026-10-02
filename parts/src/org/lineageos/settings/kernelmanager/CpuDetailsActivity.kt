@@ -11,64 +11,74 @@
 package org.lineageos.settings.kernelmanager
 
 import android.view.LayoutInflater
-import android.view.View
 import android.widget.GridLayout
 import android.widget.TextView
 import org.lineageos.settings.R
 import org.lineageos.settings.kernelmanager.ui.LiveGraphView
 
-class CpuDetailsActivity : BaseMetricActivity() {
+class CpuDetailsActivity : MetricDetailActivity() {
     private var cpuCount = 0
-    private val graphs = ArrayList<LiveGraphView>()
-    private val labels = ArrayList<TextView>()
-    private lateinit var txtThermal: TextView
+    private val coreGraphs = ArrayList<LiveGraphView>()
+    private val coreFreqs = ArrayList<TextView>()
+    private lateinit var statGovernor: TextView
+    private lateinit var statTemp: TextView
 
-    override val layoutRes = R.layout.activity_cpu_details
+    override fun onDetailReady() {
+        heroLabel.text = "CPU utilization"
+        graph.setGraphColor(color(R.color.km_cpu))
+        graph.setMaxScale(100)
+        graph.setUnit("%")
 
-    override fun onViewsReady(root: View) {
-        txtThermal = root.findViewById(R.id.txt_thermal_metrics)
-        root.findViewById<TextView>(R.id.txt_soc_info).text =
-            "SoC: " + KernelManagerUtils.getSoCName()
-        root.findViewById<TextView>(R.id.txt_cache_info).text = KernelManagerUtils.getCpuCacheInfo()
+        addStat("Processor").text = KernelManagerUtils.getSoCName()
+        statGovernor = addStat("Governor")
+        statTemp = addStat("Temperature")
+        addStat("Cache").text = KernelManagerUtils.getCpuCacheInfo().substringAfter(": ")
 
         cpuCount = KernelManagerUtils.getCpuCount()
-
-        val grid = root.findViewById<GridLayout>(R.id.cpu_graph_grid)
-        for (i in 0 until cpuCount) {
-            val card = LayoutInflater.from(this).inflate(R.layout.item_core_graph, grid, false)
-            graphs += card.findViewById<LiveGraphView>(R.id.core_graph_view).apply {
-                setGraphColor(if (i >= GOLD_CORE_START) "#00B0FF" else "#00E676")
+        val grid = GridLayout(this).apply { columnCount = 2 }
+        showExtra("Cores").addView(grid)
+        repeat(cpuCount) { core ->
+            val tile = LayoutInflater.from(this).inflate(R.layout.item_core_graph, grid, false)
+            tile.findViewById<TextView>(R.id.core_label).text =
+                "Core $core · " + if (core >= BIG_CORE_START) "Performance" else "Efficiency"
+            coreFreqs += tile.findViewById<TextView>(R.id.core_freq)
+            coreGraphs += tile.findViewById<LiveGraphView>(R.id.core_graph).apply {
+                setCompact(true)
                 setUnit("GHz")
-                // The "Core N: XXX MHz" label below each graph already shows this value
-                setShowLabel(false)
+                setGraphColor(
+                    color(if (core >= BIG_CORE_START) R.color.km_cpu_alt else R.color.km_cpu)
+                )
             }
-            labels += card.findViewById<TextView>(R.id.core_label_text)
-            grid.addView(card)
+            grid.addView(tile)
         }
 
         bgExecutor.execute {
             val history = (0 until cpuCount).map { KernelManagerUtils.getCpuCache(it) }
-            postToUi {
-                history.forEachIndexed { core, data -> graphs[core].setDataPoints(data) }
-            }
-        }
-
-        bgExecutor.execute {
             val maxFreqs = (0 until cpuCount).map { KernelManagerUtils.getCpuMaxFreq(it) }
-            postToUi { maxFreqs.forEachIndexed { core, max -> graphs[core].setMaxScale(max) } }
+            postToUi {
+                history.forEachIndexed { core, data -> coreGraphs[core].setDataPoints(data) }
+                maxFreqs.forEachIndexed { core, max -> coreGraphs[core].setMaxScale(max) }
+            }
         }
     }
 
     override fun onBackgroundTick() {
         val freqs = (0 until cpuCount).map { KernelManagerUtils.getCpuFreq(it) }
+        val load = KernelManagerUtils.getSystemCpuUsage()
         val temp = KernelManagerUtils.getCpuTemperature()
+        val governor = KernelManagerUtils.getCurrentCpuGovernor()
+        val avgMhz = freqs.average() / 1000.0
 
         postToUi {
+            heroValue.text = "$load%"
+            heroSub.text = String.format("%.0f MHz average", avgMhz)
+            graph.updateValue(load.toFloat())
+            statGovernor.text = governor
+            statTemp.text = temp
             freqs.forEachIndexed { core, freq ->
-                graphs.getOrNull(core)?.updateValue(freq)
-                labels.getOrNull(core)?.text = String.format("Core %d: %.0f MHz", core, freq / 1000f)
+                coreGraphs.getOrNull(core)?.updateValue(freq)
+                coreFreqs.getOrNull(core)?.text = String.format("%.0f MHz", freq / 1000f)
             }
-            txtThermal.text = "CPU Temp: $temp"
         }
 
         scheduleNextTick(TICK_MS)
@@ -76,6 +86,6 @@ class CpuDetailsActivity : BaseMetricActivity() {
 
     private companion object {
         const val TICK_MS = 1_000L
-        const val GOLD_CORE_START = 6
+        const val BIG_CORE_START = 6
     }
 }

@@ -13,30 +13,31 @@ package org.lineageos.settings.kernelmanager.ui
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
 import android.graphics.Shader
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.View
+import org.lineageos.settings.R
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Scrolling ring-buffer graph, M3 Expressive styling.
+ * Scrolling 60 sample graph in the style of the Windows task manager: a filled line on a
+ * faint grid, newest sample on the right. Lives inside a card, so it draws no background.
  *
- * The corner label is on by default, suited to compact dashboard tiles where
- * the number is the only place that value is shown. Detail screens already
- * spell the same value out in a text row, so they call setShowLabel(false).
+ * Two modes:
+ *  - compact (dashboard tiles): just the line and its fill, edge to edge.
+ *  - full (detail screens): grid, a peak marker and the scale in the top left corner.
  *
- * Unit formatting (setUnit):
- *   "GHz" (raw kHz), "MHz" (raw Hz), "GB" (raw kB), "MB/s"/"KB/s" (raw KB/s),
- *   "mA" (raw mA), "fps" (integer fps), "" (raw K/M fallback).
+ * The scale is either fixed ([setMaxScale]) or follows the data ([setAutoScale]), which keeps
+ * bursty values like network speed readable instead of a flat line near zero.
+ *
+ * [setUnit] selects how the scale label is formatted:
+ *   "GHz" (raw kHz), "MHz" (raw Hz), "GB" (raw kB), "MB/s" (raw KB/s), "mA", "%", "" (K/M).
  */
 class LiveGraphView @JvmOverloads constructor(
     context: Context,
@@ -65,82 +66,61 @@ class LiveGraphView @JvmOverloads constructor(
             head = 0
         }
 
+        fun peak(): Float {
+            var m = 0f
+            for (i in 0 until count) m = max(m, get(i))
+            return m
+        }
+
         operator fun get(i: Int) = data[(head + i) % MAX_POINTS]
     }
 
     private val series = Series()
     private var series2: Series? = null
 
-    private var maxScale = 100L
-    private var lineColor = Color.parseColor("#00E676")
-    private var lineColor2 = Color.parseColor("#FF9100")
+    private var maxScale = 100f
+    private var autoScaleFloor = 0f
     private var unit = ""
-    private var showLabel = true
+    private var compact = false
+    private var showScale = false
 
-    private var lastGoodValue = 0f
+    private var lineColor = context.getColor(R.color.km_cpu)
+    private var lineColor2 = context.getColor(R.color.km_net)
 
     private val density = context.resources.displayMetrics.density
-    private var cornerPx = CORNER_RADIUS * density
-    private var chipCornerPx = CHIP_CORNER_RADIUS * density
-    private val haloOffsetPx = LABEL_HALO_OFFSET * density
-    private val chipPadHPx = CHIP_PAD_H * density
-    private val chipPadVPx = CHIP_PAD_V * density
 
-    private fun strokePaint(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val linePaint = strokePaint(lineColor, 2f)
+    private val line2Paint = strokePaint(lineColor2, 2f)
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val fill2Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = STROKE_WIDTH * density
+        strokeWidth = density
+        color = context.getColor(R.color.km_outline)
+        alpha = 110
+    }
+    private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textSize = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP, 10f, context.resources.displayMetrics
+        )
+        color = context.getColor(R.color.km_on_surface_variant)
+    }
+
+    private val linePath = Path()
+    private val fillPath = Path()
+
+    private fun strokePaint(color: Int, widthDp: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = widthDp * density
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
         this.color = color
-    }
-
-    private fun labelPaint(sizePx: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.FILL
-        textSize = sizePx
-        typeface = Typeface.MONOSPACE
-        textAlign = Paint.Align.RIGHT
-    }
-
-    private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.FILL
-        color = 0x0C000000
-    }
-    private val linePaint = strokePaint(lineColor)
-    private val line2Paint = strokePaint(lineColor2)
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-    private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = density * 0.5f
-        color = 0x20808080
-    }
-    private val peakPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = density
-        pathEffect = DashPathEffect(floatArrayOf(5f * density, 4f * density), 0f)
-    }
-    private val chipPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-
-    private val labelSizePx = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_SP, LABEL_SIZE_SP, context.resources.displayMetrics
-    )
-    private val labelHalo = labelPaint(labelSizePx)
-    private val labelFill = labelPaint(labelSizePx)
-
-    private val linePath = Path()
-    private val line2Path = Path()
-    private val fillPath = Path()
-    private val bgRect = RectF()
-    private val chipRect = RectF()
-
-    init {
-        applyLabelColors()
     }
 
     // ── Public API ────────────────────────────────────────────────────────────
 
     @Synchronized
     fun updateValue(value: Float) {
-        if (value > 0) lastGoodValue = value
         series.add(value)
         postInvalidate()
     }
@@ -151,20 +131,6 @@ class LiveGraphView @JvmOverloads constructor(
     fun setDataPoints(data: FloatArray) {
         if (data.isEmpty()) return
         series.set(data)
-        data.lastOrNull { it > 0 }?.let { lastGoodValue = it }
-        postInvalidate()
-    }
-
-    @Synchronized
-    fun setSecondaryDataPoints(data: FloatArray?, hexColor: String) {
-        if (data == null || data.isEmpty()) {
-            series2 = null
-            postInvalidate()
-            return
-        }
-        lineColor2 = Color.parseColor(hexColor)
-        line2Paint.color = lineColor2
-        (series2 ?: Series().also { series2 = it }).set(data)
         postInvalidate()
     }
 
@@ -174,17 +140,37 @@ class LiveGraphView @JvmOverloads constructor(
         postInvalidate()
     }
 
-    fun setMaxScale(maxScale: Long) {
-        this.maxScale = if (maxScale > 0) maxScale else 100L
+    @Synchronized
+    fun setSecondaryDataPoints(data: FloatArray) {
+        if (data.isEmpty()) return
+        (series2 ?: Series().also { series2 = it }).set(data)
         postInvalidate()
     }
 
-    fun setGraphColor(hexColor: String) {
-        lineColor = Color.parseColor(hexColor)
-        linePaint.color = lineColor
-        peakPaint.color = (lineColor and 0x00FFFFFF) or 0x55000000
-        applyLabelColors()
-        if (width > 0 && height > 0) rebuildShader()
+    /** Fixed upper bound of the graph. */
+    fun setMaxScale(maxScale: Long) {
+        this.maxScale = if (maxScale > 0) maxScale.toFloat() else 100f
+        autoScaleFloor = 0f
+        postInvalidate()
+    }
+
+    /** The scale follows the highest visible sample, but never drops below [floor]. */
+    fun setAutoScale(floor: Long) {
+        autoScaleFloor = floor.toFloat()
+        postInvalidate()
+    }
+
+    fun setGraphColor(color: Int) {
+        lineColor = color
+        linePaint.color = color
+        rebuildShaders()
+        postInvalidate()
+    }
+
+    fun setSecondaryColor(color: Int) {
+        lineColor2 = color
+        line2Paint.color = color
+        rebuildShaders()
         postInvalidate()
     }
 
@@ -192,192 +178,135 @@ class LiveGraphView @JvmOverloads constructor(
         this.unit = unit.orEmpty()
     }
 
-    /**
-     * Overrides the graph's corner radius (and, proportionally, its value
-     * chip's radius). The flashback dashboard themes want square or only
-     * slightly rounded corners instead of the default 16dp.
-     */
-    fun setCornerRadius(radiusDp: Float) {
-        cornerPx = radiusDp * density
-        chipCornerPx = max(0f, radiusDp * density * 0.5f)
+    /** Compact mode drops grid, peak marker and scale, for small dashboard tiles. */
+    fun setCompact(compact: Boolean) {
+        this.compact = compact
+        linePaint.strokeWidth = (if (compact) 1.75f else 2f) * density
+        line2Paint.strokeWidth = linePaint.strokeWidth
         postInvalidate()
     }
 
-    /** Show or hide the corner value chip. */
-    fun setShowLabel(show: Boolean) {
-        showLabel = show
+    /** Draws the current scale maximum in the top left corner. */
+    fun setShowScale(show: Boolean) {
+        showScale = show
         postInvalidate()
     }
 
-    // ── Label color ───────────────────────────────────────────────────────────
+    // ── Formatting ────────────────────────────────────────────────────────────
 
-    private fun applyLabelColors() {
-        chipPaint.color = (lineColor and 0x00FFFFFF) or 0x33000000
-        if (perceivedLuminance(lineColor) < 0.15f) {
-            labelHalo.color = (lineColor and 0x00FFFFFF) or 0xE0000000.toInt()
-            labelFill.color = 0xFFFFFFFF.toInt()
-        } else {
-            labelHalo.color = 0xE0000000.toInt()
-            labelFill.color = lineColor
-        }
-    }
-
-    private fun perceivedLuminance(color: Int): Float {
-        val r = Color.red(color) / 255f
-        val g = Color.green(color) / 255f
-        val b = Color.blue(color) / 255f
-        return 0.2126f * r + 0.7152f * g + 0.0722f * b
-    }
-
-    // ── Label formatting ──────────────────────────────────────────────────────
-
-    private fun formatLabel(v: Float): String = when (unit) {
-        "GHz" -> format("%.2f GHz", v / 1_000_000f)
+    private fun formatScale(v: Float): String = when (unit) {
+        "GHz" -> format("%.1f GHz", v / 1_000_000f)
         "MHz" -> format("%.0f MHz", v / 1_000_000f)
         "GB" -> format("%.1f GB", v / 1_048_576f)
-        "MB" -> format("%.0f MB", v / 1_024f)
         "mA" -> format("%.0f mA", v)
-        "MB/s", "KB/s" ->
-            if (v >= 1_024f) format("%.1f MB/s", v / 1_024f) else format("%.0f KB/s", v)
-        "fps" -> format("%.0f fps", v)
+        "%" -> format("%.0f%%", v)
+        "MB/s" -> if (v >= 1_024f) format("%.1f MB/s", v / 1_024f) else format("%.0f KB/s", v)
         else -> when {
             v >= 1_000_000f -> format("%.1fM", v / 1_000_000f)
             v >= 1_000f -> format("%.0fK", v / 1_000f)
-            v < 10f -> format("%.1f", v)
             else -> format("%.0f", v)
         }
     }
 
-    private fun format(pattern: String, value: Float) = String.format(Locale.getDefault(), pattern, value)
-
-    // ── Size / shader ─────────────────────────────────────────────────────────
-
-    override fun onSizeChanged(w: Int, h: Int, oldW: Int, oldH: Int) {
-        super.onSizeChanged(w, h, oldW, oldH)
-        if (w > 0 && h > 0) rebuildShader()
-    }
-
-    private fun rebuildShader() {
-        val top = (lineColor and 0x00FFFFFF) or 0x44000000
-        fillPaint.shader = LinearGradient(
-            0f, 0f, 0f, height.toFloat(), top, Color.TRANSPARENT, Shader.TileMode.CLAMP
-        )
-        bgRect.set(0f, 0f, width.toFloat(), height.toFloat())
-    }
+    private fun format(pattern: String, value: Float) =
+        String.format(Locale.getDefault(), pattern, value)
 
     // ── Drawing ───────────────────────────────────────────────────────────────
 
+    override fun onSizeChanged(w: Int, h: Int, oldW: Int, oldH: Int) {
+        super.onSizeChanged(w, h, oldW, oldH)
+        rebuildShaders()
+    }
+
+    private fun rebuildShaders() {
+        if (height <= 0) return
+        fillPaint.shader = gradient(lineColor)
+        fill2Paint.shader = gradient(lineColor2)
+    }
+
+    private fun gradient(color: Int) = LinearGradient(
+        0f, 0f, 0f, height.toFloat(),
+        (color and 0x00FFFFFF) or 0x55000000, Color.TRANSPARENT, Shader.TileMode.CLAMP
+    )
+
+    /** Upper bound in use: the fixed scale, or the visible peak with 20% headroom. */
+    private fun effectiveMax(): Float {
+        if (autoScaleFloor <= 0f) return maxScale
+        val peak = max(series.peak(), series2?.peak() ?: 0f)
+        return max(autoScaleFloor, peak * 1.2f)
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val w = width
-        val h = height
-        if (w == 0 || h == 0) return
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w == 0f || h == 0f) return
 
-        canvas.drawRoundRect(bgRect, cornerPx, cornerPx, bgPaint)
-
-        for (i in 1..3) {
-            canvas.drawLine(0f, h * i / 4f, w.toFloat(), h * i / 4f, gridPaint)
+        if (!compact) {
+            for (i in 1..3) canvas.drawLine(0f, h * i / 4f, w, h * i / 4f, gridPaint)
         }
 
         synchronized(this) {
-            if (series.count >= 2) {
-                buildPath(linePath, fillPath, series, w, h)
-                canvas.drawPath(fillPath, fillPaint)
-                canvas.drawPath(linePath, linePaint)
-
-                val peakY = (0 until series.count).minOf { yFor(series[it], h) }
-                if (peakY < h * 0.95f) {
-                    canvas.drawLine(0f, peakY, w.toFloat(), peakY, peakPaint)
-                }
-            }
+            val scale = effectiveMax()
 
             series2?.takeIf { it.count >= 2 }?.let {
-                buildPath(line2Path, null, it, w, h)
-                canvas.drawPath(line2Path, line2Paint)
+                buildPath(it, scale, w, h)
+                canvas.drawPath(fillPath, fill2Paint)
+                canvas.drawPath(linePath, line2Paint)
+            }
+            if (series.count >= 2) {
+                buildPath(series, scale, w, h)
+                canvas.drawPath(fillPath, fillPaint)
+                canvas.drawPath(linePath, linePaint)
             }
 
-            if (showLabel && lastGoodValue > 0) {
-                drawChipLabel(canvas, formatLabel(lastGoodValue), w)
+            if (showScale && !compact) {
+                canvas.drawText(
+                    formatScale(scale), 12f * density, 6f * density - textPaint.ascent(), textPaint
+                )
             }
         }
     }
 
-    private fun drawChipLabel(canvas: Canvas, label: String, w: Int) {
-        val textWidth = labelFill.measureText(label)
-        val textHeight = labelFill.textSize
+    /** Builds [linePath] through the series and [fillPath], the area below it. */
+    private fun buildPath(s: Series, scale: Float, w: Float, h: Float) {
+        linePath.reset()
+        fillPath.reset()
+        val stepX = w / (MAX_POINTS - 1)
+        // Keep the stroke inside the view at both extremes.
+        val pad = linePaint.strokeWidth
+        fun yFor(v: Float) = h - pad - (v / scale).coerceIn(0f, 1f) * (h - 2 * pad)
 
-        val chipRight = w - 4f * density
-        val chipTop = 4f * density
-        val chipLeft = chipRight - textWidth - chipPadHPx * 2f
-        val chipBottom = chipTop + textHeight + chipPadVPx * 2f
+        // Anchor right, so new samples enter from the right edge like the task manager.
+        val offsetX = (MAX_POINTS - s.count) * stepX
+        var lastX = offsetX
+        var lastY = yFor(s[0])
 
-        chipRect.set(chipLeft, chipTop, chipRight, chipBottom)
-        canvas.drawRoundRect(chipRect, chipCornerPx, chipCornerPx, chipPaint)
-
-        val textX = chipRight - chipPadHPx
-        val textY = chipTop + chipPadVPx + textHeight - textHeight * 0.18f
-
-        drawOutlinedLabel(canvas, label, textX, textY)
-    }
-
-    private fun drawOutlinedLabel(canvas: Canvas, label: String, x: Float, y: Float) {
-        val o = haloOffsetPx
-        for (dx in -1..1) {
-            for (dy in -1..1) {
-                if (dx != 0 || dy != 0) canvas.drawText(label, x + dx * o, y + dy * o, labelHalo)
-            }
+        // Until the history fills the width, hold the first sample flat to the left edge.
+        linePath.moveTo(0f, lastY)
+        fillPath.moveTo(0f, h)
+        fillPath.lineTo(0f, lastY)
+        if (lastX > 0f) {
+            linePath.lineTo(lastX, lastY)
+            fillPath.lineTo(lastX, lastY)
         }
-        canvas.drawText(label, x, y, labelFill)
-    }
-
-    // ── Path builders ─────────────────────────────────────────────────────────
-
-    private fun yFor(value: Float, h: Int): Float =
-        h - (value / maxScale * h).coerceIn(0f, h.toFloat())
-
-    /** Builds a smoothed line through the series, and the area below it if [fill] is given. */
-    private fun buildPath(line: Path, fill: Path?, s: Series, w: Int, h: Int) {
-        line.reset()
-        fill?.reset()
-        val stepX = w.toFloat() / (MAX_POINTS - 1)
-        var finalX = 0f
-        var finalY = h.toFloat()
-
-        for (i in 0 until s.count) {
-            val x = i * stepX
-            val y = yFor(s[i], h)
-            finalX = x
-            finalY = y
-
-            if (i == 0) {
-                line.moveTo(x, y)
-                fill?.moveTo(x, h.toFloat())
-                fill?.lineTo(x, y)
-            } else {
-                val prevX = (i - 1) * stepX
-                val prevY = yFor(s[i - 1], h)
-                val midX = (prevX + x) / 2f
-                val midY = (prevY + y) / 2f
-                line.quadTo(prevX, prevY, midX, midY)
-                fill?.quadTo(prevX, prevY, midX, midY)
-            }
+        for (i in 1 until s.count) {
+            val x = offsetX + i * stepX
+            val y = yFor(s[i])
+            val midX = (lastX + x) / 2f
+            val midY = (lastY + y) / 2f
+            linePath.quadTo(lastX, lastY, midX, midY)
+            fillPath.quadTo(lastX, lastY, midX, midY)
+            lastX = x
+            lastY = y
         }
-        line.lineTo(finalX, finalY)
-        fill?.apply {
-            lineTo(finalX, finalY)
-            lineTo(finalX, h.toFloat())
-            close()
-        }
+        linePath.lineTo(lastX, lastY)
+        fillPath.lineTo(lastX, lastY)
+        fillPath.lineTo(lastX, h)
+        fillPath.close()
     }
 
     private companion object {
         const val MAX_POINTS = 60
-        const val CORNER_RADIUS = 16f // dp
-        const val LABEL_SIZE_SP = 9f
-        const val STROKE_WIDTH = 2.5f // dp
-        const val LABEL_HALO_OFFSET = 1f // dp
-        const val CHIP_CORNER_RADIUS = 8f // dp
-        const val CHIP_PAD_H = 6f // dp
-        const val CHIP_PAD_V = 3f // dp
     }
 }

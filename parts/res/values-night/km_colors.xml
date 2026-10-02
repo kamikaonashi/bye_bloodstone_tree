@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="km_card">@android:color/system_surface_container_high_dark</color>
+    <color name="km_card_high">@android:color/system_surface_container_high_dark</color>
+    <color name="km_primary">@android:color/system_primary_dark</color>
+    <color name="km_on_primary">@android:color/system_on_primary_dark</color>
+    <color name="km_on_surface">@android:color/system_on_surface_dark</color>
+    <color name="km_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
+    <color name="km_outline">@android:color/system_outline_variant_dark</color>
+
+    <color name="km_cpu">#64B5F6</color>
+    <color name="km_cpu_alt">#4DD0E1</color>
+    <color name="km_gpu">#CE93D8</color>
+    <color name="km_ram">#4DB6AC</color>
+    <color name="km_net">#FFB74D</color>
+    <color name="km_net_alt">#64B5F6</color>
+    <color name="km_storage">#81C784</color>
+    <color name="km_storage_alt">#FFB74D</color>
+    <color name="km_battery">#FFD54F</color>
+
+    <color name="km_good">#81C784</color>
+    <color name="km_warn">#FFB74D</color>
+    <color name="km_bad">#EF9A9A</color>
+</resources>
