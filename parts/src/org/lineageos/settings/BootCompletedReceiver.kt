@@ -21,7 +21,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import org.lineageos.settings.dirac.DiracUtils
 import org.lineageos.settings.display.DcDimming
 import org.lineageos.settings.haptics.Haptics
 import org.lineageos.settings.kernelmanager.KernelManagerPrefs
@@ -34,12 +33,6 @@ import org.lineageos.settings.utils.FileUtils
 class BootCompletedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (DEBUG) Log.d(TAG, "Received boot completed intent")
-
-        try {
-            DiracUtils.getInstance(context)
-        } catch (e: Exception) {
-            Log.d(TAG, "Dirac is not present in system")
-        }
 
         RefreshUtils.startService(context)
         ResolutionUtils.startService(context)

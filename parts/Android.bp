@@ -17,6 +17,9 @@ android_app {
     system_ext_specific: true,
     privileged: true,
 
+    // Replaces Lineage's AudioFX: the sound engine lives in this app now.
+    overrides: ["AudioFX"],
+
     static_libs: [
         "org.lineageos.settings.resources",
     ],
