@@ -519,9 +519,6 @@ on property:vendor.post_boot.parsed=1
     write /sys/block/sda/queue/add_random 0
     write /sys/block/sdb/queue/add_random 0
 
-# Networking
-    write /proc/sys/net/core/default_qdisc fq
-
 # Stereospeaker mod
 on property:persist.sys.stereo_speaker=1
     mount none /vendor/etc/audio/sku_holi/mixer_paths_stereo_qrdsku1.xml /vendor/etc/audio/sku_holi/mixer_paths_qrdsku1.xml bind
