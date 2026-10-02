@@ -28,11 +28,14 @@ import org.lineageos.settings.kernelmanager.KernelManagerUtils
 import org.lineageos.settings.perf.PerfProfileUtils
 import org.lineageos.settings.refreshrate.RefreshUtils
 import org.lineageos.settings.resolution.ResolutionUtils
+import org.lineageos.settings.sound.SoundEngine
 import org.lineageos.settings.utils.FileUtils
 
 class BootCompletedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (DEBUG) Log.d(TAG, "Received boot completed intent")
+
+        SoundEngine.start(context)
 
         RefreshUtils.startService(context)
         ResolutionUtils.startService(context)

@@ -1,0 +1,51 @@
+//
+// Copyright (C) 2026 KamiKaonashi
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libdarkmoonfx",
+
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "soundfx",
+
+    srcs: [
+        "darkmoon_dsp.cpp",
+        "darkmoon_effect.cpp",
+    ],
+
+    cflags: [
+        "-O2",
+        "-fvisibility=hidden",
+        "-Wall",
+        "-Werror",
+    ],
+
+    shared_libs: [
+        "libaudioutils",
+        "libcutils",
+        "liblog",
+    ],
+
+    header_libs: [
+        "libaudioeffects",
+        "libhardware_headers",
+        "libsystem_headers",
+    ],
+}
+
+cc_test_host {
+    name: "darkmoonfx_dsp_test",
+    srcs: [
+        "darkmoon_dsp.cpp",
+        "tests/dsp_test.cpp",
+    ],
+    local_include_dirs: ["."],
+    cflags: ["-Wall"],
+    gtest: false,
+    test_options: {
+        unit_test: true,
+    },
+}

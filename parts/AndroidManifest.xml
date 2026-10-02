@@ -24,6 +24,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.GET_TASKS" />
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
     <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
@@ -36,6 +37,8 @@
         android:targetSdkVersion="30"/>
 
     <application
+        android:name=".PartsApplication"
+        android:persistent="true"
         android:label="@string/device_settings_app_name"
         android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true"
@@ -302,6 +305,37 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service> 
+
+        <activity
+            android:name=".sound.SoundActivity"
+            android:label="@string/sound_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/sound_summary" />
+        </activity>
+
+        <activity
+            android:name=".sound.EqualizerActivity"
+            android:label="@string/sound_eq_title"
+            android:exported="false" />
+
+        <service
+            android:name=".sound.SoundTileService"
+            android:icon="@drawable/ic_km_sound"
+            android:label="@string/sound_title"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
     </application>
 </manifest>

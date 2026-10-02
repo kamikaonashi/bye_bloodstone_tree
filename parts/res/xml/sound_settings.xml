@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:key="sound_enabled"
+        android:title="@string/sound_title"
+        android:summary="@string/sound_enable_summary"
+        android:persistent="false" />
+
+    <PreferenceCategory android:title="@string/sound_category_profile">
+        <ListPreference
+            android:key="sound_profile"
+            android:title="@string/sound_profile_title"
+            android:dialogTitle="@string/sound_profile_title"
+            android:persistent="false" />
+        <ListPreference
+            android:key="sound_preset"
+            android:title="@string/sound_preset_title"
+            android:dialogTitle="@string/sound_preset_title"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/sound_category_tone">
+        <com.android.settingslib.widget.SliderPreference
+            android:key="sound_preamp"
+            android:title="Preamp"
+            
+            android:persistent="false"
+            android:defaultValue="0"
+            android:max="12"
+            app:min="-12"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="sound_bass"
+            android:title="Bass"
+            android:summary="Fuller low end, also on small speakers"
+            android:persistent="false"
+            android:defaultValue="0"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="sound_clarity"
+            android:title="Clarity"
+            android:summary="Adds sparkle to voices and treble"
+            android:persistent="false"
+            android:defaultValue="0"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="sound_compressor"
+            android:title="Loudness"
+            android:summary="Evens out quiet and loud parts"
+            android:persistent="false"
+            android:defaultValue="0"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+        <Preference
+            android:key="sound_equalizer"
+            android:title="@string/sound_eq_title"
+            android:summary="@string/sound_eq_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/sound_category_space">
+        <com.android.settingslib.widget.SliderPreference
+            android:key="sound_width"
+            android:title="Stereo width"
+            android:summary="100% leaves the stereo image alone"
+            android:persistent="false"
+            android:defaultValue="100"
+            android:max="200"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="sound_crossfeed"
+            android:title="Crossfeed"
+            android:summary="Headphones only: blends the channels like speakers in a room"
+            android:persistent="false"
+            android:defaultValue="0"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

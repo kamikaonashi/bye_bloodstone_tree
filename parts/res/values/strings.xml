@@ -178,4 +178,17 @@
     <string name="storage_write_label">Write</string>
     <string name="partition_usage_label">Partition Usage</string>
 
+
+    <!-- Darkmoon SoundEngine -->
+    <string name="sound_title">Darkmoon SoundEngine</string>
+    <string name="sound_summary">Equalizer, bass, stereo and loudness</string>
+    <string name="sound_enable_summary">Open source sound processing for music, video and games</string>
+    <string name="sound_category_profile">Output</string>
+    <string name="sound_profile_title">Profile</string>
+    <string name="sound_preset_title">Preset</string>
+    <string name="sound_category_tone">Tone</string>
+    <string name="sound_category_space">Space</string>
+    <string name="sound_eq_title">Equalizer</string>
+    <string name="sound_eq_summary">10 bands</string>
+    <string name="sound_eq_reset">Reset equalizer</string>
 </resources>
