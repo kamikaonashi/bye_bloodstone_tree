@@ -122,6 +122,15 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 
+# ART: compile the apps users hit constantly with "speed" at build time. The
+# image ships them as verify-only, so they run in the interpreter/JIT until
+# background dexopt gets a profile for them.
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Contacts \
+    Dialer \
+    Settings \
+    TeleService
+
 # DebugFS
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
