@@ -37,8 +37,6 @@ import org.lineageos.settings.R
  * Subclasses provide the states and where the selection is stored.
  */
 abstract class PerAppFragment : Fragment(), ApplicationsState.Callbacks {
-    protected abstract val layoutRes: Int
-    protected abstract val recyclerViewId: Int
     protected abstract val titleRes: Int
 
     /** String resources of the selectable states, indexed by state. */
@@ -64,11 +62,11 @@ abstract class PerAppFragment : Fragment(), ApplicationsState.Callbacks {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View = inflater.inflate(layoutRes, container, false)
+    ): View = inflater.inflate(R.layout.perapp_layout, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<RecyclerView>(recyclerViewId).also {
+        view.findViewById<RecyclerView>(R.id.perapp_rv_view).also {
             it.layoutManager = LinearLayoutManager(requireActivity())
             it.adapter = adapter
         }

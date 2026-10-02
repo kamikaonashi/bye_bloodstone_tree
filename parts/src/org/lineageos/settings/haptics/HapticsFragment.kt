@@ -17,61 +17,65 @@
 package org.lineageos.settings.haptics
 
 import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.util.Log
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
+import com.android.settingslib.widget.SliderPreference
 import org.lineageos.settings.R
-import java.io.File
-import java.io.FileOutputStream
-import java.io.IOException
+import org.lineageos.settings.utils.FileUtils
 import java.util.concurrent.Executors
 
 class HapticsFragment : SettingsBasePreferenceFragment(), Preference.OnPreferenceChangeListener {
     private val executor = Executors.newSingleThreadExecutor()
-    private var hapticsPref: TwoStatePreference? = null
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.haptics_settings, rootKey)
 
-        val pref = findPreference<TwoStatePreference>(PREF_ORIGINAL_HAPTICS)
-        if (pref == null) {
-            Log.e(TAG, "Preference not found: $PREF_ORIGINAL_HAPTICS")
+        val slider = findPreference<SliderPreference>(Haptics.KEY_STRENGTH)
+        val switch = findPreference<TwoStatePreference>(Haptics.KEY_LEGACY_SWITCH)
+        if (slider == null || switch == null) {
+            Log.e(TAG, "Preferences not found")
             return
         }
-        hapticsPref = pref
-        pref.isChecked = isHeavyModeEnabled()
-        pref.onPreferenceChangeListener = this
+        if (!FileUtils.fileExists(Haptics.NODE_HEAVY_MODE)) {
+            Log.w(TAG, "sysfs node does not exist: ${Haptics.NODE_HEAVY_MODE}")
+            slider.isVisible = false
+            switch.isEnabled = false
+            return
+        }
+
+        // The slider needs the extra time node, older kernels only know heavy mode on or off
+        slider.isVisible = Haptics.supportsLevels
+        switch.isVisible = !Haptics.supportsLevels
+
+        val labels = resources.getStringArray(R.array.haptics_levels)
+        slider.setLabelFormater { labels[it.toInt().coerceIn(0, labels.lastIndex)] }
+        slider.value = Haptics.getLevel(requireContext())
+        slider.onPreferenceChangeListener = this
+
+        switch.isChecked = Haptics.getLevel(requireContext()) > Haptics.LEVEL_OFF
+        switch.onPreferenceChangeListener = this
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
-        if (preference !== hapticsPref) return false
+        val appContext = requireContext().applicationContext
+        val level = when (preference.key) {
+            Haptics.KEY_STRENGTH -> newValue as Int
+            Haptics.KEY_LEGACY_SWITCH ->
+                if (newValue as Boolean) Haptics.LEVEL_DEFAULT_HEAVY else Haptics.LEVEL_OFF
+            else -> return false
+        }
 
-        val enableHeavyHaptics = newValue as Boolean
         executor.execute {
-            try {
-                FileOutputStream(SYSFS_HEAVY_MODE).use {
-                    it.write((if (enableHeavyHaptics) "1" else "0").toByteArray())
-                }
-            } catch (e: IOException) {
-                Log.e(TAG, "Failed to write to heavy_mode sysfs node", e)
-            }
+            Haptics.setLevel(appContext, level)
+            // Let the user feel the new strength
+            appContext.getSystemService(Vibrator::class.java)
+                ?.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
         }
         return true
-    }
-
-    private fun isHeavyModeEnabled(): Boolean {
-        val file = File(SYSFS_HEAVY_MODE)
-        if (!file.exists()) {
-            Log.w(TAG, "sysfs node does not exist: $SYSFS_HEAVY_MODE")
-            return false
-        }
-        return try {
-            file.bufferedReader().use { it.readLine() }?.trim() == "1"
-        } catch (e: IOException) {
-            Log.e(TAG, "Failed to read heavy_mode sysfs node", e)
-            false
-        }
     }
 
     override fun onDestroy() {
@@ -81,7 +85,5 @@ class HapticsFragment : SettingsBasePreferenceFragment(), Preference.OnPreferenc
 
     private companion object {
         const val TAG = "HapticsSettings"
-        const val PREF_ORIGINAL_HAPTICS = "original_haptics_pref"
-        const val SYSFS_HEAVY_MODE = "/sys/class/leds/vibrator/heavy_mode"
     }
 }

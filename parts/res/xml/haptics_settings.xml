@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="haptics_strength"
+        android:title="@string/haptics_strength_title"
+        android:summary="@string/haptics_strength_summary"
+        android:persistent="false"
+        android:max="5"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true"
+        app:iconStart="@drawable/ic_haptics_soft"
+        app:iconEnd="@drawable/ic_haptics_strong" />
 
     <SwitchPreferenceCompat
         android:key="original_haptics_pref"

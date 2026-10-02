@@ -53,9 +53,15 @@ object Hbm {
         }
     }
 
-    /** Turns HBM off and clears the stored state, e.g. when DC dimming takes over. */
+    /**
+     * Turns HBM off and clears the stored state, e.g. when DC dimming takes over. The panel
+     * driver sends an HBM-off command and rewrites the backlight on every write to the
+     * node, so it is only touched when HBM is really on.
+     */
     fun forceOff(context: Context) {
-        FileUtils.writeLine(NODE, "0")
+        if (FileUtils.readOneLine(NODE) == "1") {
+            FileUtils.writeLine(NODE, "0")
+        }
         PreferenceManager.getDefaultSharedPreferences(context)
             .edit().putBoolean(KEY, false).apply()
     }

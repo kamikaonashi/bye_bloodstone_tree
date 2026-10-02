@@ -68,6 +68,15 @@
     </string-array>
 
 
+<string-array name="haptics_levels">
+        <item>@string/haptics_level_off</item>
+        <item>@string/haptics_level_light</item>
+        <item>@string/haptics_level_medium</item>
+        <item>@string/haptics_level_strong</item>
+        <item>@string/haptics_level_stronger</item>
+        <item>@string/haptics_level_max</item>
+    </string-array>
+
 <!-- Values for Dirac headset pref -->
     <string-array name="dirac_headset_pref_entries" translatable="false">
         <item>@string/dirac_headset_earbuds</item>

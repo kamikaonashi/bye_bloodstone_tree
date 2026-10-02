@@ -16,6 +16,14 @@
 -->
 <resources>
 
+    <!-- Per-app performance profile -->
+    <string name="perf_title">Per-app performance</string>
+    <string name="perf_summary">Pick a battery, balanced or performance profile for specific apps</string>
+    <string name="perf_default">System default</string>
+    <string name="perf_battery">Battery</string>
+    <string name="perf_balanced">Balanced</string>
+    <string name="perf_performance">Performance</string>
+
     <!-- Per-app refresh rate -->
     <string name="refresh_title">Per-app refresh rate</string>
     <string name="refresh_summary">Set the maximum refresh rate for a specific application</string>
@@ -203,6 +211,14 @@
 
     <!-- Original Haptics Toggle -->
     <string name="haptics_title">Vibration Haptics</string>
+    <string name="haptics_strength_title">Vibration strength</string>
+    <string name="haptics_strength_summary">The vibration motor only switches on and off, so stronger levels make every vibration last longer</string>
+    <string name="haptics_level_off">Stock</string>
+    <string name="haptics_level_light">Light</string>
+    <string name="haptics_level_medium">Medium</string>
+    <string name="haptics_level_strong">Strong</string>
+    <string name="haptics_level_stronger">Stronger</string>
+    <string name="haptics_level_max">Max</string>
     <string name="original_haptics_title">Use HyperOS haptics</string>
     <string name="original_haptics_summary">Switch from custom subtle haptics back to HyperOS vibration profiles</string>
 

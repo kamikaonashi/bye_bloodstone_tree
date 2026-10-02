@@ -23,6 +23,7 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.GET_TASKS" />
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
     <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
@@ -171,6 +172,25 @@
                 android:name="com.android.settings.category"
                 android:value="com.android.settings.category.ia.sound" />
         </activity>
+
+        <activity
+            android:name=".perf.PerfProfileActivity"
+            android:label="@string/perf_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/perf_summary" />
+        </activity>
+
+        <service
+            android:name=".perf.PerfProfileService"
+            android:exported="false" />
 
         <activity
             android:name=".refreshrate.RefreshActivity"

@@ -21,18 +21,18 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import androidx.preference.PreferenceManager
 import org.lineageos.settings.dirac.DiracUtils
 import org.lineageos.settings.display.DcDimming
+import org.lineageos.settings.haptics.Haptics
 import org.lineageos.settings.kernelmanager.KernelManagerPrefs
 import org.lineageos.settings.kernelmanager.KernelManagerUtils
+import org.lineageos.settings.perf.PerfProfileUtils
 import org.lineageos.settings.refreshrate.RefreshUtils
 import org.lineageos.settings.resolution.ResolutionUtils
 import org.lineageos.settings.utils.FileUtils
 
 class BootCompletedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
         if (DEBUG) Log.d(TAG, "Received boot completed intent")
 
         try {
@@ -43,14 +43,14 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         RefreshUtils.startService(context)
         ResolutionUtils.startService(context)
+        PerfProfileUtils.startService(context)
 
         // DC Dimming
         FileUtils.enableService(context)
         FileUtils.writeLine(DcDimming.NODE, if (DcDimming.isEnabled(context)) "1" else "0")
 
-        // Heavy mode haptics
-        val heavyModeEnabled = prefs.getBoolean(HEAVY_MODE_KEY, false)
-        FileUtils.writeLine(HEAVY_MODE_NODE, if (heavyModeEnabled) "1" else "0")
+        // Vibration strength
+        Haptics.applySaved(context)
 
         // Kernel Manager: reapply the saved CPU/GPU governor and I/O scheduler. These
         // sysfs nodes always reset to kernel defaults on power-on, same reason DC
@@ -85,7 +85,5 @@ class BootCompletedReceiver : BroadcastReceiver() {
     private companion object {
         const val DEBUG = false
         const val TAG = "XiaomiParts"
-        const val HEAVY_MODE_KEY = "original_haptics_pref"
-        const val HEAVY_MODE_NODE = "/sys/class/leds/vibrator/heavy_mode"
     }
 }
