@@ -82,6 +82,7 @@ BOARD_USES_RECOVERY_AS_BOOT := true
 BOARD_KERNEL_CMDLINE := \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
+    cgroup.memory=nokmem,nosocket \
     msm_rtb.filter=0x237 \
     service_locator.enable=1 \
     androidboot.usbcontroller=4e00000.dwc3 \
