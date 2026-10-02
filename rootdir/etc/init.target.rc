@@ -144,8 +144,6 @@ on boot
     setprop vendor.usb.controller 4e00000.dwc3
 
     # Kernel thermal_message nodes
-    chown system system /sys/class/thermal/thermal_message/sconfig
-    chmod 0664 /sys/class/thermal/thermal_message/sconfig
     chown system system /sys/class/thermal/thermal_message/temp_state
     chmod 0666 /sys/class/thermal/thermal_message/temp_state
 

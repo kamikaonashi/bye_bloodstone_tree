@@ -20,11 +20,12 @@
         android:defaultValue="zstd" />
         
     <PreferenceCategory android:title="@string/advanced_settings">
-        <org.lineageos.settings.zram.CustomSeekBarPreference
+        <org.lineageos.settings.widget.CustomSeekBarPreference
             android:key="swappiness"
             android:title="@string/swappiness_title"
             android:summary="@string/swappiness_summary"
             android:defaultValue="100"
+            android:max="200"
             custom:interval="1"
             custom:showSign="false"
             custom:units="" />
