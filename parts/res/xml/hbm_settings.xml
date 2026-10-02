@@ -16,8 +16,8 @@
      limitations under the License.
 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:settings="http://schemas.android.com/apk/res/org.lineageos.settings.HBMFragment"
-	android.title="@string/hbm_fragment_title">
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/hbm_fragment_title">
 
     <PreferenceCategory>
         <SwitchPreferenceCompat
@@ -31,19 +31,31 @@
             android:title="@string/auto_hbm_title"
             android:summary="@string/auto_hbm_summary" />
 
-        <org.lineageos.settings.hbm.AutoHBMThresholdPreference
+        <com.android.settingslib.widget.SliderPreference
             android:key="auto_hbm_threshold"
             android:title="@string/auto_hbm_threshold_title"
-            android:summary="@string/auto_hbm_threshold_summary" />
+            android:summary="@string/auto_hbm_threshold_summary"
+            android:dependency="auto_hbm"
+            android:persistent="false"
+            android:max="60000"
+            app:min="0"
+            app:seekBarIncrement="1000"
+            app:showSeekBarValue="true" />
 
-        <org.lineageos.settings.hbm.AutoHBMTimePreference
+        <com.android.settingslib.widget.SliderPreference
             android:key="hbm_disable_time"
             android:title="@string/hbm_disable_time_title"
-            android:summary="@string/hbm_disable_time_summary" />
+            android:summary="@string/hbm_disable_time_summary"
+            android:dependency="auto_hbm"
+            android:persistent="false"
+            android:max="10"
+            app:min="1"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
 
-        <Preference
-            android:icon="@drawable/ic_info_outline"
-            android:summary="@string/hbm_mode_warning" 
-            android:persistent="false" />
+        <com.android.settingslib.widget.FooterPreference
+            android:key="hbm_warning"
+            android:title="@string/hbm_mode_warning"
+            android:selectable="false" />
     </PreferenceCategory>
 </PreferenceScreen>

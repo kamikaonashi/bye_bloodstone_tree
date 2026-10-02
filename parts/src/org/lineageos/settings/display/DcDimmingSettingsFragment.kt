@@ -21,7 +21,6 @@ import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import org.lineageos.settings.R
-import org.lineageos.settings.hbm.Hbm
 import org.lineageos.settings.utils.FileUtils
 
 class DcDimmingSettingsFragment : SettingsBasePreferenceFragment(),

@@ -15,11 +15,10 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 */
-package org.lineageos.settings.hbm
+package org.lineageos.settings.display
 
 import android.content.Context
 import androidx.preference.Preference
-import org.lineageos.settings.display.DcDimming
 
 class HBMModeSwitch(private val context: Context) : Preference.OnPreferenceChangeListener {
     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {

@@ -38,7 +38,8 @@ class FastChargeSettingsFragment : SettingsBasePreferenceFragment(),
 
         fastChargeUtils = FastChargeUtils(requireActivity())
 
-        normalChargerPreference = findPreference<ListPreference>(KEY_NORMAL_CHARGER)?.apply {
+        normalChargerPreference = findPreference(KEY_NORMAL_CHARGER)
+        normalChargerPreference?.apply {
             val supported = fastChargeUtils.isNodeAccessible(FastChargeUtils.NORMAL_CHARGE_NODE)
             isEnabled = supported
             if (supported) {

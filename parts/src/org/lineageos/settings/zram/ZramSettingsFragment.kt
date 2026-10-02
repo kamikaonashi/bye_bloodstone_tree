@@ -21,8 +21,8 @@ import android.os.Bundle
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
+import com.android.settingslib.widget.SliderPreference
 import org.lineageos.settings.R
-import org.lineageos.settings.widget.CustomSeekBarPreference
 
 class ZramSettingsFragment : SettingsBasePreferenceFragment(),
     Preference.OnPreferenceChangeListener {
@@ -30,31 +30,33 @@ class ZramSettingsFragment : SettingsBasePreferenceFragment(),
     private lateinit var zramUtils: ZramUtils
     private var zramSizePreference: ListPreference? = null
     private var zramCompressionPreference: ListPreference? = null
-    private var swappinessPreference: CustomSeekBarPreference? = null
+    private var swappinessPreference: SliderPreference? = null
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.zram_settings, rootKey)
         zramUtils = ZramUtils(requireActivity())
 
-        zramSizePreference = findPreference<ListPreference>(KEY_ZRAM_SIZE)?.apply {
+        zramSizePreference = findPreference(KEY_ZRAM_SIZE)
+        zramSizePreference?.apply {
             val currentSize = zramUtils.currentZramSize
             value = currentSize.toString()
             updateSizeSummary(currentSize)
             onPreferenceChangeListener = this@ZramSettingsFragment
         }
 
-        zramCompressionPreference = findPreference<ListPreference>(KEY_ZRAM_COMPRESSION)?.apply {
+        zramCompressionPreference = findPreference(KEY_ZRAM_COMPRESSION)
+        zramCompressionPreference?.apply {
             val currentComp = zramUtils.currentCompression
             value = currentComp
             summary = currentComp
             onPreferenceChangeListener = this@ZramSettingsFragment
         }
 
-        swappinessPreference = findPreference<CustomSeekBarPreference>(KEY_SWAPPINESS)?.apply {
+        swappinessPreference = findPreference(KEY_SWAPPINESS)
+        swappinessPreference?.apply {
             val currentSwappiness = zramUtils.currentSwappiness
-            setValue(currentSwappiness)
+            value = currentSwappiness
             onPreferenceChangeListener = this@ZramSettingsFragment
-            updateSwappinessSummary(currentSwappiness)
         }
     }
 
@@ -75,7 +77,6 @@ class ZramSettingsFragment : SettingsBasePreferenceFragment(),
             KEY_SWAPPINESS -> {
                 val value = newValue as Int
                 zramUtils.setSwappiness(value)
-                updateSwappinessSummary(value)
             }
             else -> return false
         }
@@ -99,10 +100,6 @@ class ZramSettingsFragment : SettingsBasePreferenceFragment(),
                 else -> R.string.zram_size_dynamic
             }
         )
-    }
-
-    private fun updateSwappinessSummary(value: Int) {
-        swappinessPreference?.summary = getString(R.string.swappiness_value, value)
     }
 
     private companion object {

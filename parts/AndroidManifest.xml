@@ -256,7 +256,7 @@
                 android:resource="@string/dc_dimming_enable_summary" />
         </activity>
         <activity
-            android:name=".hbm.HBMActivity"
+            android:name=".display.HBMActivity"
             android:label="@string/hbm_fragment_title"
             android:exported="false">
             <intent-filter>
@@ -269,13 +269,11 @@
                 android:name="com.android.settings.summary"
                 android:resource="@string/hbm_fragment_summary" />
         </activity>
-        <activity
-            android:name=".hbm.HBMFragment" />
         <service
-            android:name=".hbm.AutoHBMService"
+            android:name=".display.AutoHBMService"
             android:exported="false" />
         <service
-            android:name=".hbm.HBMModeTileService"
+            android:name=".display.HBMModeTileService"
             android:icon="@drawable/ic_hbm_tile"
             android:label="@string/hbm_mode_title"
             android:exported="true"

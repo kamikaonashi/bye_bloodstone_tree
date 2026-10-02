@@ -24,7 +24,6 @@ class ResolutionSettingsFragment : PerAppFragment() {
     private lateinit var resolutionUtils: ResolutionUtils
 
     override val layoutRes = R.layout.resolution_layout
-    override val listItemRes = R.layout.resolution_list_item
     override val recyclerViewId = R.id.resolution_rv_view
     override val titleRes = R.string.upscale_title
     override val stateLabels = intArrayOf(

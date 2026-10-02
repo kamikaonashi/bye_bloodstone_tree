@@ -16,23 +16,21 @@
 
 package org.lineageos.settings.perapp
 
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.BaseAdapter
+import android.app.AlertDialog
 import android.widget.ImageView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settingslib.applications.ApplicationsState
 import com.android.settingslib.applications.ApplicationsState.AppEntry
+import org.lineageos.settings.R
 
 /**
  * A list of all launchable apps, each with a spinner to pick one of a few states.
@@ -40,7 +38,6 @@ import com.android.settingslib.applications.ApplicationsState.AppEntry
  */
 abstract class PerAppFragment : Fragment(), ApplicationsState.Callbacks {
     protected abstract val layoutRes: Int
-    protected abstract val listItemRes: Int
     protected abstract val recyclerViewId: Int
     protected abstract val titleRes: Int
 
@@ -115,33 +112,13 @@ abstract class PerAppFragment : Fragment(), ApplicationsState.Callbacks {
     }
 
     private class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val title: TextView = view.findViewById(org.lineageos.settings.R.id.app_name)
-        val mode: Spinner = view.findViewById(org.lineageos.settings.R.id.app_mode)
-        val icon: ImageView = view.findViewById(org.lineageos.settings.R.id.app_icon)
-        val stateIcon: ImageView = view.findViewById(org.lineageos.settings.R.id.state)
+        val title: TextView = view.findViewById(R.id.app_name)
+        val mode: TextView = view.findViewById(R.id.app_mode)
+        val icon: ImageView = view.findViewById(R.id.app_icon)
+        val stateIcon: ImageView = view.findViewById(R.id.state)
     }
 
-    private inner class ModeAdapter(context: Context) : BaseAdapter() {
-        private val inflater = LayoutInflater.from(context)
-
-        override fun getCount() = stateLabels.size
-
-        override fun getItem(position: Int): Any = stateLabels[position]
-
-        override fun getItemId(position: Int) = 0L
-
-        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-            val view = convertView as? TextView ?: inflater.inflate(
-                android.R.layout.simple_spinner_dropdown_item, parent, false
-            ) as TextView
-            view.setText(stateLabels[position])
-            view.textSize = 14f
-            return view
-        }
-    }
-
-    private inner class AppAdapter : RecyclerView.Adapter<ViewHolder>(),
-        AdapterView.OnItemSelectedListener {
+    private inner class AppAdapter : RecyclerView.Adapter<ViewHolder>() {
 
         private var entries: List<AppEntry> = emptyList()
 
@@ -155,32 +132,35 @@ abstract class PerAppFragment : Fragment(), ApplicationsState.Callbacks {
         override fun getItemId(position: Int) = entries[position].id
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
-            LayoutInflater.from(parent.context).inflate(listItemRes, parent, false)
+            LayoutInflater.from(parent.context).inflate(R.layout.perapp_list_item, parent, false)
         )
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val entry = entries[position]
-            holder.mode.adapter = ModeAdapter(holder.itemView.context)
-            holder.mode.onItemSelectedListener = this
+            val packageName = entry.info.packageName
+            val state = getState(packageName)
+
             holder.title.text = entry.label
-            holder.title.setOnClickListener { holder.mode.performClick() }
             applicationsState.ensureIcon(entry)
             holder.icon.setImageDrawable(entry.icon)
-            val state = getState(entry.info.packageName)
-            holder.mode.setSelection(state, false)
-            holder.mode.tag = entry
+            holder.mode.setText(stateLabels[state])
             holder.stateIcon.setImageResource(stateIcon(state))
+            holder.itemView.setOnClickListener { chooseState(entry) }
         }
 
-        override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-            val entry = parent.tag as AppEntry
-            if (getState(entry.info.packageName) != position) {
-                setState(entry.info.packageName, position)
-                notifyDataSetChanged()
-            }
+        private fun chooseState(entry: AppEntry) {
+            val packageName = entry.info.packageName
+            val labels = Array(stateLabels.size) { getString(stateLabels[it]) }
+            AlertDialog.Builder(requireActivity())
+                .setTitle(entry.label)
+                .setSingleChoiceItems(labels, getState(packageName)) { dialog, which ->
+                    setState(packageName, which)
+                    dialog.dismiss()
+                    notifyDataSetChanged()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
         }
-
-        override fun onNothingSelected(parent: AdapterView<*>) {}
     }
 
     /** Only shows apps that have a launcher activity. */

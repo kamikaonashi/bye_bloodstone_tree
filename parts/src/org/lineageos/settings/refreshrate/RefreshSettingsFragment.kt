@@ -22,7 +22,6 @@ class RefreshSettingsFragment : PerAppFragment() {
     private lateinit var refreshUtils: RefreshUtils
 
     override val layoutRes = R.layout.refresh_layout
-    override val listItemRes = R.layout.refresh_list_item
     override val recyclerViewId = R.id.refresh_rv_view
     override val titleRes = R.string.refresh_title
     override val stateLabels = intArrayOf(

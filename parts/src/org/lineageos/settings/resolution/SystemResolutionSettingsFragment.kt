@@ -17,62 +17,40 @@
 package org.lineageos.settings.resolution
 
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.Spinner
-import android.widget.TextView
-import androidx.fragment.app.Fragment
+import androidx.preference.ListPreference
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import org.lineageos.settings.R
 
-class SystemResolutionSettingsFragment : Fragment(), AdapterView.OnItemSelectedListener {
+class SystemResolutionSettingsFragment : SettingsBasePreferenceFragment() {
     private lateinit var resolutionUtils: ResolutionUtils
-    private lateinit var summaryView: TextView
+    private lateinit var modePreference: ListPreference
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.system_resolution_layout, container, false)
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        setPreferencesFromResource(R.xml.system_resolution_settings, rootKey)
         resolutionUtils = ResolutionUtils(requireActivity())
 
-        summaryView = view.findViewById(R.id.system_resolution_summary)
-        val modeSpinner = view.findViewById<Spinner>(R.id.system_resolution_mode)
-
-        modeSpinner.adapter = ArrayAdapter.createFromResource(
-            requireActivity(),
-            R.array.system_resolution_entries,
-            android.R.layout.simple_spinner_dropdown_item
-        ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
-        modeSpinner.onItemSelectedListener = this
-
-        val current = resolutionUtils.globalState.takeIf { it in 0 until modeSpinner.adapter.count } ?: 0
-        modeSpinner.setSelection(current, false)
+        modePreference = findPreference(KEY_MODE)!!
+        val current = resolutionUtils.globalState.takeIf { it in modePreference.entryValues.indices } ?: 0
+        modePreference.value = current.toString()
         updateSummary(current)
-    }
 
-    override fun onResume() {
-        super.onResume()
-        requireActivity().setTitle(R.string.system_resolution_title)
+        modePreference.setOnPreferenceChangeListener { _, newValue ->
+            val state = (newValue as String).toInt()
+            if (resolutionUtils.globalState != state) {
+                resolutionUtils.globalState = state
+                updateSummary(state)
+            }
+            true
+        }
     }
 
     private fun updateSummary(state: Int) {
-        summaryView.text = getString(
+        modePreference.summary = getString(
             R.string.system_resolution_summary, resolutionUtils.getResolutionString(state)
         )
     }
 
-    override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-        if (resolutionUtils.globalState != position) {
-            resolutionUtils.globalState = position
-            updateSummary(position)
-        }
+    private companion object {
+        const val KEY_MODE = "system_resolution_mode"
     }
-
-    override fun onNothingSelected(parent: AdapterView<*>) {}
 }

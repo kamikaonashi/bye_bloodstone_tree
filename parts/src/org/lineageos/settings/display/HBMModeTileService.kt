@@ -16,7 +16,7 @@
 *
 */
 
-package org.lineageos.settings.hbm
+package org.lineageos.settings.display
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -25,7 +25,6 @@ import android.content.IntentFilter
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.preference.PreferenceManager
-import org.lineageos.settings.display.DcDimming
 
 class HBMModeTileService : TileService() {
     private val screenStateReceiver = object : BroadcastReceiver() {

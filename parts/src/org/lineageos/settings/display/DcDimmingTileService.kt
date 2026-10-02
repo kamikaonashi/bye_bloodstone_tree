@@ -24,7 +24,6 @@ import android.content.IntentFilter
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.preference.PreferenceManager
-import org.lineageos.settings.hbm.Hbm
 import org.lineageos.settings.utils.FileUtils
 
 class DcDimmingTileService : TileService() {

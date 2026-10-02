@@ -20,8 +20,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.UserHandle
 import android.util.Log
-import org.lineageos.settings.hbm.AutoHBMService
-import org.lineageos.settings.hbm.HBMFragment
+import org.lineageos.settings.display.AutoHBMService
+import org.lineageos.settings.display.HBMFragment
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException

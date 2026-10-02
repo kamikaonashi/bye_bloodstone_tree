@@ -1,4 +1,4 @@
-package org.lineageos.settings.hbm
+package org.lineageos.settings.display
 
 import android.app.KeyguardManager
 import android.app.Service
@@ -14,7 +14,6 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.preference.PreferenceManager
-import org.lineageos.settings.display.DcDimming
 import org.lineageos.settings.utils.FileUtils
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -78,9 +77,11 @@ class AutoHBMService : Service() {
             val keyguardShowing = getSystemService(KeyguardManager::class.java)
                 .inKeyguardRestrictedInputMode()
             val luxThreshold = prefs
-                .getString(HBMFragment.KEY_AUTO_HBM_THRESHOLD, "20000")!!.toFloat()
+                .getString(HBMFragment.KEY_AUTO_HBM_THRESHOLD, null)?.toFloatOrNull()
+                ?: HBMFragment.DEFAULT_THRESHOLD.toFloat()
             val timeToDisableHBM = prefs
-                .getString(HBMFragment.KEY_HBM_DISABLE_TIME, "1")!!.toLong()
+                .getString(HBMFragment.KEY_HBM_DISABLE_TIME, null)?.toLongOrNull()
+                ?: HBMFragment.DEFAULT_DISABLE_TIME.toLong()
 
             if (lux > luxThreshold) {
                 if ((!autoHbmActive || !isCurrentlyEnabled()) && !keyguardShowing &&

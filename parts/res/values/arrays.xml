@@ -60,6 +60,12 @@
         <item>@string/resolution_540p</item>
         <item>@string/resolution_720p</item>
     </string-array>
+    <string-array name="system_resolution_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 
 
 <!-- Values for Dirac headset pref -->

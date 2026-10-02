@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package org.lineageos.settings.hbm
+package org.lineageos.settings.display
 
 import android.content.Context
 import android.provider.Settings
