@@ -7,7 +7,7 @@ allow hal_power_default vendor_latency_device:chr_file rw_file_perms;
 
 typeattribute hal_power_default mlstrustedsubject;
 
-allow hal_power_default self:capability { sys_nice sys_ptrace };
+allow hal_power_default self:capability sys_nice;
 
 allow hal_power_default appdomain:process { getsched setsched };
 allow hal_power_default surfaceflinger:process setsched;
@@ -28,8 +28,6 @@ allow hal_power_default hal_thermal_service:service_manager find;
 allow hal_power_default fwk_stats_service:service_manager find;
 binder_call(hal_power_default, stats_service_server);
 
-allow hal_power_default hal_power_default:capability dac_override;
-
 allow hal_power_default {
     appdomain
     hal_graphics_composer_default
@@ -47,3 +45,6 @@ allow hal_power_default {
 allow hal_power_default vendor_sysfs_touch_game_mode:file { open read write };
 
 allow hal_power_default vendor_sysfs_iosched_launch_boost:file { open read write };
+
+# The power HAL registers for service notifications and servicemanager calls it back
+allow servicemanager hal_power_default:binder call;

@@ -1,1 +1,3 @@
-allow system_suspend sysfs:file { open read write };
+# One wakeup source (lsm-client) has a space in its sysfs path, which genfs_contexts cannot label,
+# system_suspend just skips it
+dontaudit system_suspend sysfs:file read;

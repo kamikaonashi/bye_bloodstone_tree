@@ -3,3 +3,4 @@ type vendor_sysfs_corecontrol, fs_type, sysfs_type;
 type vendor_sysfs_vibrator_heavy, fs_type, sysfs_type;
 type vendor_sysfs_touch_game_mode, fs_type, sysfs_type;
 type vendor_sysfs_iosched_launch_boost, fs_type, sysfs_type;
+type vendor_sysfs_io_scheduler, fs_type, sysfs_type;

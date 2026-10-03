@@ -23,7 +23,6 @@ import android.widget.Toast
 import androidx.preference.PreferenceManager
 import org.lineageos.settings.R
 import java.io.File
-import java.io.IOException
 
 class ZramUtils(private val context: Context) {
     private val prefs = PreferenceManager.getDefaultSharedPreferences(context)
@@ -80,25 +79,18 @@ class ZramUtils(private val context: Context) {
         }
 
         prefs.edit().putInt(PREF_SWAPPINESS, value).apply()
+        // init applies the property to /proc/sys/vm/swappiness as soon as it changes
         SystemProperties.set(SWAPPINESS_PROP, value.toString())
-
-        // Apply immediately
-        try {
-            File(SWAPPINESS_NODE).writeText(value.toString())
-        } catch (e: IOException) {
-            Log.e(TAG, "Failed to write to swappiness", e)
-        }
 
         Toast.makeText(context, R.string.zram_change_applied, Toast.LENGTH_SHORT).show()
     }
 
     private companion object {
         const val TAG = "ZramUtils"
-        const val ZRAM_PROP = "persist.vendor.zram.size"
-        const val ZRAM_COMP_PROP = "persist.vendor.zram.comp_algorithm"
-        const val SWAPPINESS_PROP = "persist.vendor.vm.swappiness"
+        const val ZRAM_PROP = "persist.sys.zram.size"
+        const val ZRAM_COMP_PROP = "persist.sys.zram.comp_algorithm"
+        const val SWAPPINESS_PROP = "persist.sys.vm.swappiness"
         const val COMP_NODE = "/sys/block/zram0/comp_algorithm"
-        const val SWAPPINESS_NODE = "/proc/sys/vm/swappiness"
         const val PREF_ZRAM_SIZE = "zram_size"
         const val PREF_ZRAM_COMP = "zram_compression"
         const val PREF_SWAPPINESS = "swappiness"

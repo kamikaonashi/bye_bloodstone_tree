@@ -350,8 +350,12 @@ on post-fs-data
     chown system system /sys/block/sda/queue/iosched/launch_boost
     chmod 0664 /sys/block/sda/queue/iosched/launch_boost
 
-on property:persist.vendor.darkmoon.tcp_congestion=*
-    write /proc/sys/net/ipv4/tcp_congestion_control ${persist.vendor.darkmoon.tcp_congestion}
+on property:persist.sys.darkmoon.tcp_congestion=*
+    write /proc/sys/net/ipv4/tcp_congestion_control ${persist.sys.darkmoon.tcp_congestion}
+
+# Parts sets the swappiness property, init applies it so the app never touches /proc
+on property:persist.sys.vm.swappiness=*
+    write /proc/sys/vm/swappiness ${persist.sys.vm.swappiness}
 
 on property:sys.boot_completed=1
     #Enable UFS clock scaling back

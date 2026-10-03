@@ -63,9 +63,6 @@
 /vendor/bin/hw/android\.hardware\.thermal-service\.pixel                       u:object_r:hal_thermal_default_exec:s0
 /vendor/bin/thermal_symlinks                                                   u:object_r:init-thermal-symlinks-sh_exec:s0
 
-# Vibration Toggle
-/sys/class/leds/vibrator/heavy_mode    u:object_r:vendor_sysfs_vibrator_heavy:s0
-
 # Xiaomi MAC
 /data/vendor/mac_addr(/.*)?                                                    u:object_r:vendor_wifi_vendor_data_file:s0
 
@@ -74,6 +71,3 @@
 
 # Game
 /sys/devices/platform/soc/4c88000\.i2c/i2c-2/2-0038/fts_game_mode    u:object_r:vendor_sysfs_touch_game_mode:s0
-
-# IO Booster
-/sys/block/sda/queue/iosched/launch_boost    u:object_r:vendor_sysfs_iosched_launch_boost:s0

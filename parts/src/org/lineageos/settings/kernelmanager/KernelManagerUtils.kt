@@ -34,7 +34,7 @@ object KernelManagerUtils {
     private const val BATTERY_PATH = "/sys/class/power_supply/battery/"
     private const val THERMAL_PATH = "/sys/class/thermal"
 
-    private const val TCP_PROP = "persist.vendor.darkmoon.tcp_congestion"
+    private const val TCP_PROP = "persist.sys.darkmoon.tcp_congestion"
 
     private val STORAGE_BLOCKS = listOf("sda", "sdb", "sdc", "sdd", "sde", "sdf")
 

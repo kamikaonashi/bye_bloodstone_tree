@@ -21,7 +21,7 @@ import android.content.SharedPreferences
  * defaults on power-on, that's normal kernel behavior. Without this
  * persistence layer every setting change made through Kernel Manager would
  * silently revert on the next boot. TCP congestion control already persists
- * on its own via the persist.vendor.darkmoon.tcp_congestion property + init.rc
+ * on its own via the persist.sys.darkmoon.tcp_congestion property + init.rc
  * trigger, so it's intentionally not duplicated here.
  */
 object KernelManagerPrefs {

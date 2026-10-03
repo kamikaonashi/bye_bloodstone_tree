@@ -32,9 +32,9 @@
 #=============================================================================
 
 function configure_zram_parameters() {
-    local zramSizeGB=$(getprop persist.vendor.zram.size)
-    local zramComp=$(getprop persist.vendor.zram.comp_algorithm)
-    local swappiness=$(getprop persist.vendor.vm.swappiness)
+    local zramSizeGB=$(getprop persist.sys.zram.size)
+    local zramComp=$(getprop persist.sys.zram.comp_algorithm)
+    local swappiness=$(getprop persist.sys.vm.swappiness)
 
     # Set swappiness
     echo ${swappiness:-100} > /proc/sys/vm/swappiness

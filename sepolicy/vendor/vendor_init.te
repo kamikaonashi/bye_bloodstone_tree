@@ -1,11 +1,9 @@
 set_prop(vendor_init, vendor_fp_prop)
 
-set_prop(vendor_init, vendor_zram_prop);
-
 # Stereospeaker mod
 allow init vendor_configs_file:file mounton;
 
-get_prop(vendor_init, vendor_darkmoon_prop)
+get_prop(vendor_init, parts_tcp_prop)
 
 # Thermal
 allow vendor_init thermal_link_device:dir r_dir_perms;
@@ -14,3 +12,6 @@ set_prop(vendor_init, vendor_thermal_prop)
 
 # QCC mode configuration (init_target.rc, on post-fs-data)
 set_prop(vendor_init, vendor_qcc_prop)
+
+# Applies the Parts zram and swappiness settings through init.rc
+get_prop(vendor_init, parts_zram_prop)

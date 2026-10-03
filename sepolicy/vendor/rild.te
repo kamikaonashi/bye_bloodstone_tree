@@ -1,2 +1,5 @@
 # IMEI
 set_prop(rild, vendor_deviceid_prop)
+
+# Vendor domains cannot read platform default_prop and the RIL copes without it, keep the log quiet
+dontaudit rild default_prop:file read;
