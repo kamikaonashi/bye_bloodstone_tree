@@ -524,5 +524,15 @@ on property:vendor.post_boot.parsed=1
     write /sys/block/sdb/queue/add_random 0
 
 # Stereospeaker mod
+# The audio HAL only parses mixer_paths when it starts. At boot the bind mount lands before
+# it does; after boot the HAL is restarted so the change applies without a reboot.
+# Order matters: init queues matching actions in definition order (mount, then restart).
 on property:persist.sys.stereo_speaker=1
     mount none /vendor/etc/audio/sku_holi/mixer_paths_stereo_qrdsku1.xml /vendor/etc/audio/sku_holi/mixer_paths_qrdsku1.xml bind
+
+on property:persist.sys.stereo_speaker=1 && property:sys.boot_completed=1
+    restart vendor.audio-hal
+
+on property:persist.sys.stereo_speaker=0 && property:sys.boot_completed=1
+    umount /vendor/etc/audio/sku_holi/mixer_paths_qrdsku1.xml
+    restart vendor.audio-hal

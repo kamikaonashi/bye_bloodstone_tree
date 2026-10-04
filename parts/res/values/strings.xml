@@ -142,10 +142,7 @@
     <string name="stereo_speaker_warning_title">Warning</string>
     <string name="stereo_speaker_warning_message">Using the earpiece as a speaker at maximum volume for extended periods may damage it. Use at your own risk.</string>
     <string name="stereo_speaker_warning_enable">Enable anyway</string>
-    <string name="stereo_speaker_restart_title">Restart required</string>
-    <string name="stereo_speaker_restart_message">A restart is required to apply changes. Restart now?</string>
-    <string name="stereo_speaker_restart_now">Restart now</string>
-    <string name="stereo_speaker_restart_later">Later</string>
+    <string name="stereo_speaker_applying">Applying… audio may cut out for a moment</string>
 
     <!-- Original Haptics Toggle -->
     <string name="haptics_title">Vibration Haptics</string>

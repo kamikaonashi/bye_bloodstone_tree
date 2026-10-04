@@ -18,8 +18,8 @@ package org.lineageos.settings.speaker
 
 import android.app.AlertDialog
 import android.os.Bundle
-import android.os.PowerManager
 import android.os.SystemProperties
+import android.widget.Toast
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
@@ -48,7 +48,7 @@ class StereoSpeakerFragment : SettingsBasePreferenceFragment(),
                 .setTitle(R.string.stereo_speaker_warning_title)
                 .setMessage(R.string.stereo_speaker_warning_message)
                 .setPositiveButton(R.string.stereo_speaker_warning_enable) { _, _ ->
-                    applyAndPromptRestart(true)
+                    apply(true)
                 }
                 .setNegativeButton(android.R.string.cancel) { _, _ ->
                     stereoSpeakerPref.isChecked = false
@@ -57,25 +57,17 @@ class StereoSpeakerFragment : SettingsBasePreferenceFragment(),
                 .show()
             return false
         }
-        applyAndPromptRestart(false)
+        apply(false)
         return true
     }
 
-    private fun applyAndPromptRestart(enabled: Boolean) {
+    private fun apply(enabled: Boolean) {
+        // init restarts the audio HAL on this change, so audio drops for a moment
         executor.execute {
             SystemProperties.set(PROP_STEREO_SPEAKER, if (enabled) "1" else "0")
         }
         stereoSpeakerPref.isChecked = enabled
-
-        AlertDialog.Builder(context)
-            .setTitle(R.string.stereo_speaker_restart_title)
-            .setMessage(R.string.stereo_speaker_restart_message)
-            .setPositiveButton(R.string.stereo_speaker_restart_now) { _, _ ->
-                requireContext().getSystemService(PowerManager::class.java).reboot(null)
-            }
-            .setNegativeButton(R.string.stereo_speaker_restart_later, null)
-            .setCancelable(false)
-            .show()
+        Toast.makeText(context, R.string.stereo_speaker_applying, Toast.LENGTH_SHORT).show()
     }
 
     override fun onDestroy() {
