@@ -960,7 +960,7 @@ vendor/lib64/libqcodec2_core.so
 vendor/lib64/libqcodec2_hooks.so
 vendor/lib64/libqcodec2_platform.so
 vendor/lib64/libqcodec2_utils.so
-vendor/lib64/libqcodec2_v4l2codec.so
+vendor/lib64/libqcodec2_v4l2codec.so|ab16641a878dc0317fdd5479c92f50e8e65c44c1|1fe693bc13458ded2acc48f30c056510a90913f6
 
 # Mlipay
 vendor/bin/mlipayd@1.1

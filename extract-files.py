@@ -61,6 +61,9 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('0x1F', '0x0'),
     'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
         .regex_replace('sysinfo: 1\n', 'sysinfo: 1\ngetppid: 1\nuname: 1\n'),
+    'vendor/lib64/libqcodec2_v4l2codec.so': blob_fixup()
+        .binary_regex_replace(bytes.fromhex('c80208ebe38c0054'), bytes.fromhex('c80208eb1f2003d5'))
+        .binary_regex_replace(bytes.fromhex('c9020aeb43860054'), bytes.fromhex('c9020aeb1f2003d5')),
     'vendor/etc/libnfc-hal-st.conf': blob_fixup()
         .regex_replace('STNFC_HAL_LOGLEVEL=0x13', 'STNFC_HAL_LOGLEVEL=0x12'),
     ('vendor/lib64/libalLDC.so', 'vendor/lib64/libalhLDC.so'): blob_fixup()
