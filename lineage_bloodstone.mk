@@ -6,6 +6,8 @@
 
 
 KAMI_RECOVERY_WIFI=true
+KAMI_PARALLEL_SIDELOAD := true
+KAMI_PARALLEL_OTA := true
 KAMI_OFFICIAL := true
 -include vendor/kami/config/kami.mk
 
