@@ -80,9 +80,8 @@
     <string name="zram_size_title">ZRAM size</string>
     <string name="zram_size_summary">Configure ZRAM swap size</string>
     <string name="zram_disabled">Disabled</string>
-    <string name="zram_size_dynamic">Dynamic (default)</string>
     <string name="zram_size_2gb">2GB</string>
-    <string name="zram_size_4gb">4GB</string>
+    <string name="zram_size_4gb">4GB (default)</string>
     <string name="zram_size_8gb">8GB</string>
     <string name="zram_summary">Choose which ZRAM settings to apply</string>
     <string name="zram_change_applied">ZRAM setting saved (will apply after reboot)</string>

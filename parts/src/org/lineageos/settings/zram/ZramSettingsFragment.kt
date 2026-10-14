@@ -95,9 +95,8 @@ class ZramSettingsFragment : SettingsBasePreferenceFragment(),
             when (value) {
                 0 -> R.string.zram_disabled
                 2 -> R.string.zram_size_2gb
-                4 -> R.string.zram_size_4gb
                 8 -> R.string.zram_size_8gb
-                else -> R.string.zram_size_dynamic
+                else -> R.string.zram_size_4gb
             }
         )
     }

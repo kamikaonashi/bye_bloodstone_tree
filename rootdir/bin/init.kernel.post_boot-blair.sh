@@ -55,16 +55,8 @@ function configure_zram_parameters() {
             zRamSizeMB=8192
             ;;
         *)
-            # Default dynamic calculation
-            MemTotalStr=$(grep MemTotal /proc/meminfo)
-            MemTotal=${MemTotalStr:16:8}
-            let RamSizeGB="( $MemTotal / 1048576 ) + 1"
-            if [ $RamSizeGB -le 2 ]; then
-                let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
-            else
-                let zRamSizeMB="( $RamSizeGB * 1024 ) / 2"
-            fi
-            [ $zRamSizeMB -gt 4096 ] && zRamSizeMB=4096
+            # Default: 4GB on every variant
+            zRamSizeMB=4096
             ;;
     esac
 

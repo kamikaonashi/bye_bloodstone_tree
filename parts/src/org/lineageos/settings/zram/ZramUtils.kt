@@ -30,14 +30,16 @@ class ZramUtils(private val context: Context) {
     val currentZramSize: Int
         get() {
             // Try system property first
-            val propValue = SystemProperties.get(ZRAM_PROP, "-1")
-            if (propValue != "-1") {
-                propValue.toIntOrNull()?.let { return it }
+            val propValue = SystemProperties.get(ZRAM_PROP, "")
+            if (propValue.isNotEmpty()) {
+                propValue.toIntOrNull()?.let { if (it in VALID_SIZES) return it }
                 Log.e(TAG, "Invalid ZRAM size in property: $propValue")
             }
 
-            // Fall back to SharedPreferences, default to dynamic size
-            return prefs.getString(PREF_ZRAM_SIZE, null)?.toIntOrNull() ?: -1
+            // Fall back to SharedPreferences. A removed "dynamic" (-1) choice
+            // from older builds ends up on the default too.
+            return prefs.getString(PREF_ZRAM_SIZE, null)?.toIntOrNull()
+                ?.takeIf { it in VALID_SIZES } ?: DEFAULT_SIZE_GB
         }
 
     /** The algorithm the kernel is actually using, the one in brackets in the sysfs node. */
@@ -95,7 +97,8 @@ class ZramUtils(private val context: Context) {
         const val PREF_ZRAM_COMP = "zram_compression"
         const val PREF_SWAPPINESS = "swappiness"
 
-        val VALID_SIZES = setOf(-1, 0, 2, 4, 8)
+        const val DEFAULT_SIZE_GB = 4
+        val VALID_SIZES = setOf(0, 2, 4, 8)
         val VALID_ALGORITHMS = setOf("lz4", "lzo", "lzo-rle", "zstd")
     }
 }
