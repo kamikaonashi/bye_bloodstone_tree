@@ -9,7 +9,6 @@ KAMI_RECOVERY_WIFI=true
 KAMI_PARALLEL_SIDELOAD := true
 KAMI_PARALLEL_OTA := true
 KAMI_OFFICIAL := true
--include vendor/kami/config/kami.mk
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
