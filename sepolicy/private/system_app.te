@@ -1,5 +1,1 @@
 hal_client_domain(system_app, hal_mlipay)
-
-# Parts settings that vendor init applies at boot or on change
-set_prop(system_app, parts_zram_prop)
-set_prop(system_app, parts_tcp_prop)

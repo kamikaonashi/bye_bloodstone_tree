@@ -25,12 +25,6 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <uses-permission android:name="android.permission.GET_TASKS" />
-    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
-    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
-    <uses-permission android:name="android.permission.REAL_GET_TASKS" />
-    <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <uses-sdk
         android:minSdkVersion="24"
@@ -67,13 +61,6 @@
         	android:resource="@drawable/ic_kami" />
         </activity>
 
-
-
-        <activity
-            android:name=".zram.ZramActivity"
-            android:label="@string/zram_size_title"
-            android:exported="false" />
-
         <activity
             android:name=".fastcharge.FastChargeActivity"
             android:label="@string/fastcharge_title"
@@ -82,59 +69,6 @@
         <activity
             android:name=".corecontrol.CoreControlActivity"
             android:label="@string/core_control_title"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.KernelManagerActivity"
-            android:label="@string/kernel_manager_title"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.CpuDetailsActivity"
-            android:label="Processor"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.RamDetailsActivity"
-            android:label="Memory"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.GpuDetailsActivity"
-            android:label="Graphics"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.ProcessManagerActivity"
-            android:label="Task Manager"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.NetworkDetailsActivity"
-            android:label="Network"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.StorageDetailsActivity"
-            android:label="Storage"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.BatteryDetailsActivity"
-            android:label="Battery"
-            android:theme="@style/Theme.SubSettingsBase.Expressive"
-            android:exported="false" />
-
-
-        <service
-            android:name=".kernelmanager.OverlayService"
-            android:enabled="true"
-            android:exported="false" />
-
-        <activity
-            android:name=".kernelmanager.WakeLockDetailsActivity"
-            android:label="Wake Locks"
-            android:theme="@style/Theme.SubSettingsBase.Expressive"
             android:exported="false" />
 
         <activity
@@ -174,47 +108,6 @@
                 android:name="com.android.settings.category"
                 android:value="com.android.settings.category.ia.sound" />
         </activity>
-
-        <activity
-            android:name=".perf.PerfProfileActivity"
-            android:label="@string/perf_title"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.battery" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/perf_summary" />
-        </activity>
-
-        <service
-            android:name=".perf.PerfProfileService"
-            android:exported="false" />
-
-        <activity
-            android:name=".refreshrate.RefreshActivity"
-            android:label="@string/refresh_title"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.display" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/refresh_summary" />
-        </activity>
-
-        <service
-            android:name=".refreshrate.RefreshService"
-            android:exported="true"
-            android:permission="RefreshService">
-        </service>
-
 
         <service
             android:name=".display.DcDimmingTileService"

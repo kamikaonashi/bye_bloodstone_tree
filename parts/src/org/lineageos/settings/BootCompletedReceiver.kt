@@ -23,18 +23,11 @@ import android.content.Intent
 import android.util.Log
 import org.lineageos.settings.display.DcDimming
 import org.lineageos.settings.haptics.Haptics
-import org.lineageos.settings.kernelmanager.KernelManagerPrefs
-import org.lineageos.settings.kernelmanager.KernelManagerUtils
-import org.lineageos.settings.perf.PerfProfileUtils
-import org.lineageos.settings.refreshrate.RefreshUtils
 import org.lineageos.settings.utils.FileUtils
 
 class BootCompletedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (DEBUG) Log.d(TAG, "Received boot completed intent")
-
-        RefreshUtils.startService(context)
-        PerfProfileUtils.startService(context)
 
         // DC Dimming
         FileUtils.enableService(context)
@@ -42,35 +35,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // Vibration strength
         Haptics.applySaved(context)
-
-        // Kernel Manager: reapply the saved CPU/GPU governor and I/O scheduler. These
-        // sysfs nodes always reset to kernel defaults on power-on, same reason DC
-        // dimming and heavy-mode haptics need reapplying above. TCP congestion control
-        // is NOT handled here since it already persists on its own via the
-        // vendor.darkmoon.tcp_congestion property + init.rc trigger.
-        try {
-            reapplyKernelManagerSettings(context)
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to reapply Kernel Manager settings on boot", e)
-        }
-    }
-
-    private fun reapplyKernelManagerSettings(context: Context) {
-        if (!KernelManagerPrefs.isApplyOnBootEnabled(context)) return
-        if (!KernelManagerPrefs.hasSavedSettings(context)) return
-
-        KernelManagerPrefs.getCpuGovernor(context, null)?.let {
-            val ok = KernelManagerUtils.setCpuGovernor(it)
-            if (DEBUG) Log.d(TAG, "Reapplied CPU governor: $it (ok=$ok)")
-        }
-        KernelManagerPrefs.getGpuGovernor(context, null)?.let {
-            val ok = KernelManagerUtils.setGpuGovernor(it)
-            if (DEBUG) Log.d(TAG, "Reapplied GPU governor: $it (ok=$ok)")
-        }
-        KernelManagerPrefs.getIoScheduler(context, null)?.let {
-            val ok = KernelManagerUtils.setIoScheduler(it)
-            if (DEBUG) Log.d(TAG, "Reapplied I/O scheduler: $it (ok=$ok)")
-        }
     }
 
     private companion object {

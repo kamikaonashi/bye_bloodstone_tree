@@ -1,4 +1,0 @@
-# Properties owned by Parts (system_app) and read by vendor init scripts.
-# system_public_prop lets vendor domains read them, only the system side sets them.
-system_public_prop(parts_zram_prop)
-system_public_prop(parts_tcp_prop)

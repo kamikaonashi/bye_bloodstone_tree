@@ -22,9 +22,6 @@ import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import org.lineageos.settings.R
 import org.lineageos.settings.corecontrol.CoreControlActivity
 import org.lineageos.settings.fastcharge.FastChargeActivity
-import org.lineageos.settings.kernelmanager.KernelManagerActivity
-import org.lineageos.settings.perf.PerfProfileActivity
-import org.lineageos.settings.zram.ZramActivity
 
 class KamisStuffFragment : SettingsBasePreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -32,9 +29,6 @@ class KamisStuffFragment : SettingsBasePreferenceFragment() {
 
         launchOnClick("core_control", CoreControlActivity::class.java)
         launchOnClick("fast_charge", FastChargeActivity::class.java)
-        launchOnClick("zram", ZramActivity::class.java)
-        launchOnClick("perf_profile", PerfProfileActivity::class.java)
-        launchOnClick("kernel_manager", KernelManagerActivity::class.java)
     }
 
     private fun launchOnClick(key: String, activity: Class<*>) {

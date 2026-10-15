@@ -17,20 +17,6 @@
 <resources>
 
     <!-- Per-app performance profile -->
-    <string name="perf_title">Per-app performance</string>
-    <string name="perf_summary">Pick a battery, balanced or performance profile for specific apps</string>
-    <string name="perf_default">System default</string>
-    <string name="perf_battery">Battery</string>
-    <string name="perf_balanced">Balanced</string>
-    <string name="perf_performance">Performance</string>
-
-    <!-- Per-app refresh rate -->
-    <string name="refresh_title">Per-app refresh rate</string>
-    <string name="refresh_summary">Set the maximum refresh rate for a specific application</string>
-    <string name="refresh_default">Default</string>
-    <string name="refresh_standard">60Hz</string>
-    <string name="refresh_extreme">120Hz</string>
-    <string name="refresh_land">60Hz on Landscape</string>    
 
     <!-- Clear Speaker -->
    <string name="clear_speaker_title">Clear speaker</string>
@@ -75,24 +61,6 @@
     <string name="fastcharge_bypass_summary">Directly power device from charger (may reduce battery wear)</string>
     <string name="fastcharge_bypass_warning">Warning: Bypass charging may cause unstable power delivery in some cases. Use at your own risk!</string>
     <string name="fastcharge_bypass_unavailable">Bypass charging not supported on this device</string>
-
-    <!-- Zram Settings -->
-    <string name="zram_size_title">ZRAM size</string>
-    <string name="zram_size_summary">Configure ZRAM swap size</string>
-    <string name="zram_disabled">Disabled</string>
-    <string name="zram_size_2gb">2GB</string>
-    <string name="zram_size_4gb">4GB (default)</string>
-    <string name="zram_size_8gb">8GB</string>
-    <string name="zram_summary">Choose which ZRAM settings to apply</string>
-    <string name="zram_change_applied">ZRAM setting saved (will apply after reboot)</string>
-    <string name="zram_reboot_recommended">For changes to take effect, please reboot your device</string>
-    <string name="zram_compression_title">Compression algorithm</string>
-    <string name="zram_compression_summary">Choose ZRAM compression algorithm</string>
-    <string name="swappiness_title">Swappiness</string>
-    <string name="swappiness_summary">Adjust how aggressively the kernel swaps memory pages (default: 100)</string>
-    <string name="swappiness_value">%1$d</string>
-    <string name="zram_change_failed">Failed to apply ZRAM settings</string>
-    <string name="advanced_settings">Advanced settings</string>
 
     <!-- Core Control -->
     <string name="core_control_title">Core Control</string>
@@ -139,17 +107,6 @@
     <string name="haptics_level_max">Max</string>
     <string name="original_haptics_title">Use HyperOS haptics</string>
     <string name="original_haptics_summary">Switch from custom subtle haptics back to HyperOS vibration profiles</string>
-
-    <!-- Kernel Manager -->
-    <string name="kernel_manager_title">Kernel Manager</string>
-    <string name="kernel_manager_summary">Monitor activities, modify scheduling, networking protocols and more</string>
-    <string name="kernel_monitor_category">Live Core Scaling Analytics</string>
-    <string name="gpu_current_freq_title">GPU Frequency</string>
-    <string name="kernel_tunables_category">Performance Drivers Configuration</string>
-    <string name="io_scheduler_title">I/O Scheduler</string>
-    <string name="io_scheduler_summary">Active task queuing variant: %s</string>
-    <string name="tcp_congestion_title">TCP Congestion Algorithm</string>
-    <string name="tcp_congestion_summary">Current transport layer variant: %s</string>
 
     <!-- Storage -->
     <string name="storage_title">Storage</string>

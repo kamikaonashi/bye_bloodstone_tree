@@ -1,7 +1,0 @@
-# ZRAM and memory, set by Parts and applied by the vendor post boot script
-persist.sys.zram.size                    u:object_r:parts_zram_prop:s0 exact int
-persist.sys.zram.comp_algorithm          u:object_r:parts_zram_prop:s0 exact enum lz4 lzo lzo-rle zstd
-persist.sys.vm.swappiness                u:object_r:parts_zram_prop:s0 exact int
-
-# TCP congestion control, set by Kernel Manager and applied by init
-persist.sys.darkmoon.tcp_congestion      u:object_r:parts_tcp_prop:s0 exact string
