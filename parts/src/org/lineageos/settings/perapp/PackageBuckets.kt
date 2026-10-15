@@ -22,8 +22,8 @@ import android.content.SharedPreferences
  * Stores which packages belong to which bucket in a single preference string.
  *
  * The format is `<label>pkg1,pkg2,<separator><label>pkg3,...`, one entry per
- * bucket, and is what earlier versions of the refresh rate and resolution
- * settings already persisted.
+ * bucket, and is what earlier versions of the refresh rate and
+ * performance settings already persisted.
  */
 class PackageBuckets(
     private val prefs: SharedPreferences,

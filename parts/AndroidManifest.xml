@@ -37,7 +37,6 @@
         android:targetSdkVersion="30"/>
 
     <application
-        android:name=".PartsApplication"
         android:persistent="true"
         android:label="@string/device_settings_app_name"
         android:defaultToDeviceProtectedStorage="true"
@@ -216,42 +215,6 @@
             android:permission="RefreshService">
         </service>
 
-        <activity
-            android:name=".resolution.ResolutionActivity"
-            android:label="@string/upscale_title"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.display" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/upscale_summary" />
-        </activity>
-
-        <service
-            android:name=".resolution.ResolutionService"
-            android:exported="true"
-            android:permission="ResolutionService">
-        </service>
-
-        <activity
-            android:name=".resolution.SystemResolutionActivity"
-            android:label="@string/system_resolution_title"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.display" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/system_resolution_summary_setting" />
-        </activity>
-
 
         <service
             android:name=".display.DcDimmingTileService"
@@ -305,37 +268,6 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service> 
-
-        <activity
-            android:name=".sound.SoundActivity"
-            android:label="@string/sound_title"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.sound" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/sound_summary" />
-        </activity>
-
-        <activity
-            android:name=".sound.EqualizerActivity"
-            android:label="@string/sound_eq_title"
-            android:exported="false" />
-
-        <service
-            android:name=".sound.SoundTileService"
-            android:icon="@drawable/ic_km_sound"
-            android:label="@string/sound_title"
-            android:exported="true"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
     </application>
 </manifest>

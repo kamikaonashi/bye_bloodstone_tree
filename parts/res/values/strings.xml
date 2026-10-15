@@ -111,23 +111,7 @@
     <string name="kamis_stuff_title">Kamis Stuff</string>
     <string name="kamis_stuff_summary">Bricking Time!</string>
 
-    <!-- Per-app upscale -->
-    <string name="upscale_title">Per-app Upscaling</string>
-    <string name="upscale_summary">Set upscaling for specific applications</string>
-    <string name="upscale_default">Native</string>
-    <string name="upscale_480p">Performance</string>
-    <string name="upscale_540p">Balanced</string>
-    <string name="upscale_720p">Quality</string>
 
-    <!-- System-wide resolution -->
-    <string name="system_resolution_title">System resolution</string>
-    <string name="system_resolution_summary">Baseline applied system-wide: %1$s</string>
-    <string name="system_resolution_summary_setting">Baseline applied system-wide</string>
-    <string name="system_resolution_note">Per-app rules upscaling override the baseline while those apps are in the foreground</string>
-    <string name="resolution_default">Default</string>
-    <string name="resolution_480p">480p</string>
-    <string name="resolution_540p">540p</string>
-    <string name="resolution_720p">720p</string>
 
     <string name="music_headset_scenario_select">Choose scene</string>
     <string name="music_headset_scenario_intelligent">Smart</string>
@@ -175,16 +159,4 @@
     <string name="partition_usage_label">Partition Usage</string>
 
 
-    <!-- Darkmoon SoundEngine -->
-    <string name="sound_title">Darkmoon SoundEngine</string>
-    <string name="sound_summary">Equalizer, bass, stereo and loudness</string>
-    <string name="sound_enable_summary">Open source sound processing for music, video and games</string>
-    <string name="sound_category_profile">Output</string>
-    <string name="sound_profile_title">Profile</string>
-    <string name="sound_preset_title">Preset</string>
-    <string name="sound_category_tone">Tone</string>
-    <string name="sound_category_space">Space</string>
-    <string name="sound_eq_title">Equalizer</string>
-    <string name="sound_eq_summary">10 bands</string>
-    <string name="sound_eq_reset">Reset equalizer</string>
 </resources>
