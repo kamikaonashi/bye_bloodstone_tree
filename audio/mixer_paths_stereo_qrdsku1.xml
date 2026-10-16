@@ -3433,7 +3433,8 @@
     </path>
     <path name="audio-record-voip">
         <ctl name="MultiMedia10 Mixer TX_CDC_DMA_TX_3" value="1"/>
-        <ctl name="TX_DEC2 Volume" value="84"/>
+        <ctl name="TX_DEC1 Volume" value="88"/>
+        <ctl name="TX_DEC2 Volume" value="88"/>
     </path>
     <path name="mmap-record capture-fm">
         <ctl name="MultiMedia16 Mixer SLIM_8_TX" value="1"/>

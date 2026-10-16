@@ -85,9 +85,6 @@ vendor/lib64/libqtigef.so
 
 # Audio configs
 vendor/etc/audio/sku_holi/audio_io_policy.conf
-vendor/etc/audio/sku_holi/audio_platform_info.xml
-vendor/etc/audio/sku_holi/audio_platform_info_intcodec.xml
-vendor/etc/audio/sku_holi/audio_platform_info_qrd.xml
 vendor/etc/audio/sku_holi/bluetooth_qti_audio_policy_configuration.xml
 vendor/etc/audio/sku_holi/bluetooth_qti_hearing_aid_audio_policy_configuration.xml
 vendor/etc/audio/sku_holi/mixer_paths.xml
