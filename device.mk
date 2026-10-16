@@ -256,9 +256,6 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.lineage
 
-# Kernel
-PRODUCT_ENABLE_UFFD_GC := true
-
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.1.vendor
