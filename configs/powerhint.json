@@ -916,7 +916,7 @@
       "MaxRecordsNum": 300
     },
     {
-      "Name": "REFRESH_120FPS",
+      "Name": "REFRESH_120HZ",
       "PID_On": true,
       "PID_Po": 2.5,
       "PID_Pu": 0.8,
@@ -953,7 +953,7 @@
       "MaxRecordsNum": 300
     },
     {
-      "Name": "REFRESH_90FPS",
+      "Name": "REFRESH_90HZ",
       "PID_On": true,
       "PID_Po": 2.2,
       "PID_Pu": 0.7,
@@ -990,7 +990,7 @@
       "MaxRecordsNum": 300
     },
     {
-      "Name": "REFRESH_60FPS",
+      "Name": "REFRESH_60HZ",
       "PID_On": true,
       "PID_Po": 2.0,
       "PID_Pu": 0.5,

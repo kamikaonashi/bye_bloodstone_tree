@@ -6,6 +6,8 @@
 debug.hwui.use_hint_manager=true
 debug.hwui.target_cpu_time_percent=60
 debug.sf.enable_adpf_cpu_hint=true
+# SurfaceFlinger tells the power HAL the refresh rate (REFRESH_60/90/120HZ profiles of powerhint.json)
+debug.sf.adpf_refresh_rate_hint=true
 
 # Audio
 persist.vendor.audio.ambisonic.auto.profile=false
