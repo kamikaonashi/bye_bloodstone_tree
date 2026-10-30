@@ -95,7 +95,7 @@ BOARD_KERNEL_CMDLINE := \
 TARGET_KERNEL_CONFIG := bloodstone_defconfig
 TARGET_KERNEL_SOURCE := kernel/xiaomi/bloodstone
 TARGET_KERNEL_VERSION := 5.4
-TARGET_KERNEL_CLANG_VERSION := r563880c
+TARGET_KERNEL_CLANG_VERSION := darkmoon
 
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := moonstone,sunstone,bloodstone,stone
