@@ -55,7 +55,7 @@ case "$baseband" in
 
     case "$datamode" in
       tethered|concurrent)
-        start vendor.dataqti
+        [ -e /dev/rmnet_ctrl ] && start vendor.dataqti
         [ "$low_ram" != "true" ] && start vendor.dataadpl
         ;;
       *) ;;
