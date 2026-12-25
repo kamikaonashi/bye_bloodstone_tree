@@ -30,6 +30,9 @@
 import /vendor/etc/init/hw/init.qti.kernel.rc
 
 on early-init
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -b --all=/vendor/lib/modules/modules.load
+
+on early-init
     wait /sys/devices/soc0/soc_id
     exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qti.early_init.sh
     setprop ro.soc.model ${ro.vendor.qti.soc_model}

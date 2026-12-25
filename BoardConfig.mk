@@ -72,7 +72,6 @@ DEVICE_MATRIX_FILE := \
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
-BOARD_KERNEL_SEPARATED_DTBO := true
 
 BOARD_BOOT_HEADER_VERSION := 3
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
@@ -86,16 +85,29 @@ BOARD_KERNEL_CMDLINE := \
     msm_rtb.filter=0x237 \
     service_locator.enable=1 \
     androidboot.usbcontroller=4e00000.dwc3 \
-    swiotlb=0 \
     loop.max_part=7 \
     iptable_raw.raw_before_defrag=1 \
     ip6table_raw.raw_before_defrag=1 \
-    firmware_class.path=/vendor/firmware
+    firmware_class.path=/vendor/firmware \
+    pstore.compress=none
 
-TARGET_KERNEL_CONFIG := bloodstone_defconfig
-TARGET_KERNEL_SOURCE := kernel/xiaomi/bloodstone
-TARGET_KERNEL_VERSION := 5.4
-TARGET_KERNEL_CLANG_VERSION := darkmoon
+TARGET_KERNEL_VERSION := 7.4
+# Built with $(TARGET_KERNEL_SOURCE)/scripts/moonstone/build-prebuilt.sh
+KERNEL_PREBUILT_PATH := device/xiaomi/bloodstone-kernel/7.4
+TARGET_KERNEL_SOURCE := kernel/xiaomi/bloodstone-7.4
+TARGET_KERNEL_CONFIG := gki_defconfig moonstone.config moonstone-android.config
+TARGET_KERNEL_LIBCLANG_PATH = $(BUILD_TOP)/prebuilts/clang/host/linux-x86/clang-r584948b/lib
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_PATH)/Image
+TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PREBUILT_PATH)/kernel-uapi-headers.tar.gz
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PREBUILT_PATH)/dtb
+BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PREBUILT_PATH)/dtbo.img
+TARGET_NEEDS_DTBOIMAGE := true
+
+# Stripping would remove the module signatures
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PREBUILT_PATH)/vendor_modules/*.ko)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor))
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := moonstone,sunstone,bloodstone,stone
