@@ -1,1030 +1,654 @@
 {
-  "Nodes": [
-    {
-      "Name": "CPULittleClusterMaxFreq",
-      "Paths": [
-        "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
-      ],
-      "Values": [
-        "9999999",
-        "1708800",
-        "576000",
-        "300000"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPULittleClusterMinFreq",
-      "Paths": [
-        "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"
-      ],
-      "Values": [
-        "9999999",
-        "1708800",
-        "1324800",
-        "1113600",
-        "691200",
-        "576000",
-        "300000"
-      ],
-      "DefaultIndex": 6,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBigClusterMaxFreq",
-      "Paths": [
-        "/sys/devices/system/cpu/cpu6/cpufreq/scaling_max_freq"
-      ],
-      "Values": [
-        "9999999",
-        "2054400",
-        "1900800",
-        "1516800"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBigClusterMinFreq",
-      "Paths": [
-        "/sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq"
-      ],
-      "Values": [
-        "9999999",
-        "2054400",
-        "1651200",
-        "1401600",
-        "1228800",
-        "691200",
-        "0"
-      ],
-      "DefaultIndex": 5,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "PMQoSCpuDmaLatency",
-      "Paths": [
-        "/dev/cpu_dma_latency"
-      ],
-      "Values": [
-        "44",
-        "1000"
-      ],
-      "HoldFd": true
-    },
-    {
-      "Name": "UclampTAMin",
-      "Paths": [
-        "/dev/cpuctl/top-app/cpu.uclamp.min"
-      ],
-      "Values": [
-        "0",
-        "20",
-        "30",
-        "40",
-        "50"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "UclampFgMin",
-      "Paths": [
-        "/dev/cpuctl/foreground/cpu.uclamp.min"
-      ],
-      "Values": [
-        "0",
-        "15",
-        "25"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "UclampTALatency",
-      "Paths": [
-        "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
-      ],
-      "Values": [
-        "1",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUMaxFreq",
-      "Paths": [
-        "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq"
-      ],
-      "Values": [
-        "840000000",
-        "650000000",
-        "266000000"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUMinFreq",
-      "Paths": [
-        "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq"
-      ],
-      "Values": [
-        "840000000",
-        "650000000",
-        "490000000",
-        "266000000"
-      ],
-      "DefaultIndex": 3,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBWMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq"
-      ],
-      "Values": [
-        "7980",
-        "5161",
-        "762"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "L3LittleClusterMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/fd90100.qcom,cpu0-cpu-l3-lat/min_freq"
-      ],
-      "Values": [
-        "1497600000",
-        "1171200000",
-        "300000000"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "L3BigClusterMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/fd90100.qcom,cpu6-cpu-l3-lat/min_freq"
-      ],
-      "Values": [
-        "1497600000",
-        "1171200000",
-        "300000000"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUDDRLatLittleMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu0-cpu-ddr-lat/min_freq"
-      ],
-      "Values": [
-        "7980",
-        "5161",
-        "3879",
-        "762"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUDDRLatBigMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu6-cpu-ddr-lat/min_freq"
-      ],
-      "Values": [
-        "7980",
-        "5161",
-        "3879",
-        "762"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUDDRLatfloorLittleMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu0-cpu-ddr-latfloor/min_freq"
-      ],
-      "Values": [
-        "7980",
-        "5161",
-        "3879",
-        "762"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUDDRLatfloorBigMinFreq",
-      "Paths": [
-        "/sys/class/devfreq/soc:qcom,cpu6-cpu-ddr-latfloor/min_freq"
-      ],
-      "Values": [
-        "7980",
-        "5161",
-        "3879",
-        "762"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "PowerHALMainState",
-      "Paths": [
-        "vendor.powerhal.state"
-      ],
-      "Values": [
-        "SUSTAINED_PERFORMANCE",
-        ""
-      ],
-      "Type": "Property"
-    },
-    {
-      "Name": "PowerHALRenderingState",
-      "Paths": [
-        "vendor.powerhal.rendering"
-      ],
-      "Values": [
-        "EXPENSIVE_RENDERING",
-        ""
-      ],
-      "Type": "Property"
-    },
-    {
-      "Name": "DoubleTapToWake",
-      "Paths": [
-        "/sys/devices/platform/soc/4c88000.i2c/i2c-2/2-0038/fts_gesture_mode"
-      ],
-      "Values": [
-        "0",
-        "1"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "TouchGameMode",
-      "Paths": [
-        "/sys/devices/platform/soc/4c88000.i2c/i2c-2/2-0038/fts_game_mode"
-      ],
-      "Values": [
-        "0",
-        "1"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "IOSchedLaunchBoost",
-      "Paths": [
-        "/sys/block/sda/queue/iosched/launch_boost"
-      ],
-      "Values": [
-        "0",
-        "1"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SYSTEM_UI_ADPF_PROFILES",
-      "Paths": [
-        "<AdpfConfig>:SYSTEM_UI"
-      ],
-      "Values": [
-        "SYSTEM_UI_PROFILE"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true,
-      "Type": "Event"
-    }
-  ],
-  "Actions": [
-    {
-      "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "PowerHALMainState",
-      "Duration": 0,
-      "Value": "SUSTAINED_PERFORMANCE"
-    },
-    {
-      "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "CPUBigClusterMaxFreq",
-      "Duration": 0,
-      "Value": "1900800"
-    },
-    {
-      "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "CPULittleClusterMaxFreq",
-      "Duration": 0,
-      "Value": "1708800"
-    },
-    {
-      "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "GPUMaxFreq",
-      "Duration": 0,
-      "Value": "650000000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Type": "EndHint",
-      "Value": "DISABLE_TA_BOOST"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "PMQoSCpuDmaLatency",
-      "Duration": 800,
-      "Value": "44"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 800,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 800,
-      "Value": "300000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "UclampTAMin",
-      "Duration": 800,
-      "Value": "40"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "UclampFgMin",
-      "Duration": 800,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "UclampTALatency",
-      "Duration": 800,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBWMinFreq",
-      "Duration": 800,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 800,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 800,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 800,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 800,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "GPUMinFreq",
-      "Duration": 800,
-      "Value": "490000000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 800,
-      "Value": "1171200000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 800,
-      "Value": "1171200000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Type": "EndHint",
-      "Value": "DISABLE_TA_BOOST"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "PMQoSCpuDmaLatency",
-      "Duration": 1000,
-      "Value": "44"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1651200"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1324800"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "UclampTAMin",
-      "Duration": 1000,
-      "Value": "40"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "UclampFgMin",
-      "Duration": 1000,
-      "Value": "15"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "UclampTALatency",
-      "Duration": 1000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBWMinFreq",
-      "Duration": 1000,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 1000,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 1000,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 1000,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 1000,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "GPUMinFreq",
-      "Duration": 1000,
-      "Value": "650000000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "IOSchedLaunchBoost",
-      "Duration": 1000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1497600000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1497600000"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 0,
-      "Value": "9999999"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "9999999"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "840000000"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 0,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 0,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 0,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 0,
-      "Value": "7980"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "1497600000"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 0,
-      "Value": "1497600000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "PowerHALRenderingState",
-      "Duration": 0,
-      "Value": "EXPENSIVE_RENDERING"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "650000000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "1113600"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 0,
-      "Value": "1228800"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "1171200000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 0,
-      "Value": "1171200000"
-    },
-    {
-      "PowerHint": "DISABLE_TA_BOOST",
-      "Node": "UclampTAMin",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "DISABLE_TA_BOOST",
-      "Node": "UclampFgMin",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "300000"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 0,
-      "Value": "691200"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "266000000"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "300000000"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 0,
-      "Value": "300000000"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Type": "DoHint",
-      "Value": "DISABLE_TA_BOOST"
-    },
-    {
-      "PowerHint": "DISPLAY_IDLE",
-      "Type": "EndHint",
-      "Value": "INTERACTION"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "300000"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 0,
-      "Value": "691200"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "266000000"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 0,
-      "Value": "762"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "300000000"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 0,
-      "Value": "300000000"
-    },
-    {
-      "PowerHint": "DISPLAY_INACTIVE",
-      "Type": "DoHint",
-      "Value": "DISABLE_TA_BOOST"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "PMQoSCpuDmaLatency",
-      "Duration": 0,
-      "Value": "44"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 0,
-      "Value": "1401600"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "1324800"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "UclampTAMin",
-      "Duration": 0,
-      "Value": "50"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "UclampFgMin",
-      "Duration": 0,
-      "Value": "25"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "UclampTALatency",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "650000000"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUDDRLatLittleMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUDDRLatBigMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUDDRLatfloorLittleMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUDDRLatfloorBigMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "TouchGameMode",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "L3LittleClusterMinFreq",
-      "Duration": 0,
-      "Value": "1171200000"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "L3BigClusterMinFreq",
-      "Duration": 0,
-      "Value": "1171200000"
-    },
-    {
-      "PowerHint": "DOUBLE_TAP_TO_WAKE",
-      "Node": "DoubleTapToWake",
-      "Duration": 0,
-      "Value": "1"
-    }
-  ],
-  "AdpfConfig": [
-    {
-      "Name": "SYSTEM_UI_PROFILE",
-      "PID_On": true,
-      "PID_Po": 2.2,
-      "PID_Pu": 0.6,
-      "PID_I": 0.0,
-      "PID_I_Init": 200,
-      "PID_I_High": 512,
-      "PID_I_Low": -30,
-      "PID_Do": 500.0,
-      "PID_Du": 0.0,
-      "UclampMin_On": true,
-      "UclampMin_Init": 231,
-      "UclampMin_High": 512,
-      "UclampMin_Low": 64,
-      "UclampMax_EfficientBase": 500,
-      "UclampMax_EfficientOffset": 200,
-      "UclampMin_LoadUp": 512,
-      "UclampMin_LoadReset": 730,
-      "SamplingWindow_P": 1,
-      "SamplingWindow_I": 0,
-      "SamplingWindow_D": 1,
-      "ReportingRateLimitNs": 33333333,
-      "TargetTimeFactor": 0.92,
-      "StaleTimeFactor": 15.0,
-      "GpuBoost": false,
-      "HeuristicBoost_On": true,
-      "HBoostModerateJankThreshold": 2,
-      "HBoostOffMaxAvgDurRatio": 4.0,
-      "HBoostSevereJankPidPu": 0.3,
-      "HBoostSevereJankThreshold": 4,
-      "HBoostUclampMinFloorRange": [312, 480],
-      "HBoostUclampMinCeilingRange": [480, 722],
-      "JankCheckTimeFactor": 1.2,
-      "LowFrameRateThreshold": 25,
-      "MaxRecordsNum": 300
-    },
-    {
-      "Name": "REFRESH_120HZ",
-      "PID_On": true,
-      "PID_Po": 2.5,
-      "PID_Pu": 0.8,
-      "PID_I": 0.0,
-      "PID_I_Init": 200,
-      "PID_I_High": 512,
-      "PID_I_Low": -30,
-      "PID_Do": 500.0,
-      "PID_Du": 0.0,
-      "UclampMin_On": true,
-      "UclampMin_Init": 312,
-      "UclampMin_High": 600,
-      "UclampMin_Low": 64,
-      "UclampMax_EfficientBase": 500,
-      "UclampMax_EfficientOffset": 200,
-      "UclampMin_LoadUp": 512,
-      "UclampMin_LoadReset": 600,
-      "SamplingWindow_P": 1,
-      "SamplingWindow_I": 0,
-      "SamplingWindow_D": 1,
-      "ReportingRateLimitNs": 16666666,
-      "TargetTimeFactor": 0.93,
-      "StaleTimeFactor": 15.0,
-      "GpuBoost": false,
-      "HeuristicBoost_On": true,
-      "HBoostModerateJankThreshold": 1,
-      "HBoostOffMaxAvgDurRatio": 4.0,
-      "HBoostSevereJankPidPu": 0.3,
-      "HBoostSevereJankThreshold": 3,
-      "HBoostUclampMinFloorRange": [312, 512],
-      "HBoostUclampMinCeilingRange": [512, 722],
-      "JankCheckTimeFactor": 1.2,
-      "LowFrameRateThreshold": 25,
-      "MaxRecordsNum": 300
-    },
-    {
-      "Name": "REFRESH_90HZ",
-      "PID_On": true,
-      "PID_Po": 2.2,
-      "PID_Pu": 0.7,
-      "PID_I": 0.0,
-      "PID_I_Init": 200,
-      "PID_I_High": 512,
-      "PID_I_Low": -30,
-      "PID_Do": 500.0,
-      "PID_Du": 0.0,
-      "UclampMin_On": true,
-      "UclampMin_Init": 280,
-      "UclampMin_High": 550,
-      "UclampMin_Low": 64,
-      "UclampMax_EfficientBase": 500,
-      "UclampMax_EfficientOffset": 200,
-      "UclampMin_LoadUp": 480,
-      "UclampMin_LoadReset": 550,
-      "SamplingWindow_P": 1,
-      "SamplingWindow_I": 0,
-      "SamplingWindow_D": 1,
-      "ReportingRateLimitNs": 22222222,
-      "TargetTimeFactor": 0.92,
-      "StaleTimeFactor": 15.0,
-      "GpuBoost": false,
-      "HeuristicBoost_On": true,
-      "HBoostModerateJankThreshold": 2,
-      "HBoostOffMaxAvgDurRatio": 4.0,
-      "HBoostSevereJankPidPu": 0.35,
-      "HBoostSevereJankThreshold": 4,
-      "HBoostUclampMinFloorRange": [280, 480],
-      "HBoostUclampMinCeilingRange": [480, 722],
-      "JankCheckTimeFactor": 1.2,
-      "LowFrameRateThreshold": 25,
-      "MaxRecordsNum": 300
-    },
-    {
-      "Name": "REFRESH_60HZ",
-      "PID_On": true,
-      "PID_Po": 2.0,
-      "PID_Pu": 0.5,
-      "PID_I": 0.0,
-      "PID_I_Init": 200,
-      "PID_I_High": 512,
-      "PID_I_Low": -30,
-      "PID_Do": 500.0,
-      "PID_Du": 0.0,
-      "UclampMin_On": true,
-      "UclampMin_Init": 231,
-      "UclampMin_High": 512,
-      "UclampMin_Low": 64,
-      "UclampMax_EfficientBase": 500,
-      "UclampMax_EfficientOffset": 200,
-      "UclampMin_LoadUp": 480,
-      "UclampMin_LoadReset": 512,
-      "SamplingWindow_P": 1,
-      "SamplingWindow_I": 0,
-      "SamplingWindow_D": 1,
-      "ReportingRateLimitNs": 33333333,
-      "TargetTimeFactor": 0.92,
-      "StaleTimeFactor": 15.0,
-      "GpuBoost": false,
-      "HeuristicBoost_On": true,
-      "HBoostModerateJankThreshold": 2,
-      "HBoostOffMaxAvgDurRatio": 4.0,
-      "HBoostSevereJankPidPu": 0.25,
-      "HBoostSevereJankThreshold": 4,
-      "HBoostUclampMinFloorRange": [231, 480],
-      "HBoostUclampMinCeilingRange": [480, 722],
-      "JankCheckTimeFactor": 1.2,
-      "LowFrameRateThreshold": 25,
-      "MaxRecordsNum": 300
-    }
-  ]
+    "Nodes": [
+        {
+            "Name": "CPULittleClusterMaxFreq",
+            "Paths": [
+                "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"
+            ],
+            "Values": [
+                "9999999",
+                "1708800",
+                "576000",
+                "300000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPULittleClusterMinFreq",
+            "Paths": [
+                "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"
+            ],
+            "Values": [
+                "9999999",
+                "1708800",
+                "1324800",
+                "1113600",
+                "691200",
+                "576000",
+                "300000"
+            ],
+            "DefaultIndex": 6,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterMaxFreq",
+            "Paths": [
+                "/sys/devices/system/cpu/cpu6/cpufreq/scaling_max_freq"
+            ],
+            "Values": [
+                "9999999",
+                "2054400",
+                "1900800",
+                "1516800"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterMinFreq",
+            "Paths": [
+                "/sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq"
+            ],
+            "Values": [
+                "9999999",
+                "2054400",
+                "1651200",
+                "1401600",
+                "1228800",
+                "691200",
+                "0"
+            ],
+            "DefaultIndex": 5,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "PMQoSCpuDmaLatency",
+            "Paths": [
+                "/dev/cpu_dma_latency"
+            ],
+            "Values": [
+                "44",
+                "1000"
+            ],
+            "HoldFd": true
+        },
+        {
+            "Name": "UclampTAMin",
+            "Paths": [
+                "/dev/cpuctl/top-app/cpu.uclamp.min"
+            ],
+            "Values": [
+                "0",
+                "20",
+                "30",
+                "40",
+                "50"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "UclampFgMin",
+            "Paths": [
+                "/dev/cpuctl/foreground/cpu.uclamp.min"
+            ],
+            "Values": [
+                "0",
+                "15",
+                "25"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "UclampTALatency",
+            "Paths": [
+                "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
+            ],
+            "Values": [
+                "1",
+                "0"
+            ],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMaxFreq",
+            "Paths": [
+                "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq"
+            ],
+            "Values": [
+                "840000000",
+                "650000000",
+                "266000000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMinFreq",
+            "Paths": [
+                "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq"
+            ],
+            "Values": [
+                "840000000",
+                "650000000",
+                "490000000",
+                "266000000"
+            ],
+            "DefaultIndex": 3,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "PowerHALMainState",
+            "Paths": [
+                "vendor.powerhal.state"
+            ],
+            "Values": [
+                "SUSTAINED_PERFORMANCE",
+                ""
+            ],
+            "Type": "Property"
+        },
+        {
+            "Name": "PowerHALRenderingState",
+            "Paths": [
+                "vendor.powerhal.rendering"
+            ],
+            "Values": [
+                "EXPENSIVE_RENDERING",
+                ""
+            ],
+            "Type": "Property"
+        },
+        {
+            "Name": "DoubleTapToWake",
+            "Paths": [
+                "/sys/bus/i2c/devices/2-0038/fts_gesture_mode"
+            ],
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "TouchGameMode",
+            "Paths": [
+                "/sys/bus/i2c/devices/2-0038/fts_game_mode"
+            ],
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "SYSTEM_UI_ADPF_PROFILES",
+            "Paths": [
+                "<AdpfConfig>:SYSTEM_UI"
+            ],
+            "Values": [
+                "SYSTEM_UI_PROFILE"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true,
+            "Type": "Event"
+        }
+    ],
+    "Actions": [
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "PowerHALMainState",
+            "Duration": 0,
+            "Value": "SUSTAINED_PERFORMANCE"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1900800"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPULittleClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1708800"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "650000000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Type": "EndHint",
+            "Value": "DISABLE_TA_BOOST"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 800,
+            "Value": "44"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 800,
+            "Value": "1228800"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 800,
+            "Value": "1324800"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "UclampTAMin",
+            "Duration": 800,
+            "Value": "40"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "UclampFgMin",
+            "Duration": 800,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "UclampTALatency",
+            "Duration": 800,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUMinFreq",
+            "Duration": 800,
+            "Value": "650000000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Type": "EndHint",
+            "Value": "DISABLE_TA_BOOST"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 1000,
+            "Value": "44"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 1000,
+            "Value": "1651200"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 1000,
+            "Value": "1324800"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "UclampTAMin",
+            "Duration": 1000,
+            "Value": "40"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "UclampFgMin",
+            "Duration": 1000,
+            "Value": "15"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "UclampTALatency",
+            "Duration": 1000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 1000,
+            "Value": "650000000"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "9999999"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "9999999"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "840000000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "PowerHALRenderingState",
+            "Duration": 0,
+            "Value": "EXPENSIVE_RENDERING"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "650000000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "1113600"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1228800"
+        },
+        {
+            "PowerHint": "DISABLE_TA_BOOST",
+            "Node": "UclampTAMin",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "DISABLE_TA_BOOST",
+            "Node": "UclampFgMin",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "DISPLAY_IDLE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "300000"
+        },
+        {
+            "PowerHint": "DISPLAY_IDLE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "691200"
+        },
+        {
+            "PowerHint": "DISPLAY_IDLE",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "266000000"
+        },
+        {
+            "PowerHint": "DISPLAY_IDLE",
+            "Type": "DoHint",
+            "Value": "DISABLE_TA_BOOST"
+        },
+        {
+            "PowerHint": "DISPLAY_IDLE",
+            "Type": "EndHint",
+            "Value": "INTERACTION"
+        },
+        {
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "300000"
+        },
+        {
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "691200"
+        },
+        {
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "266000000"
+        },
+        {
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Type": "DoHint",
+            "Value": "DISABLE_TA_BOOST"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 0,
+            "Value": "44"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1401600"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 0,
+            "Value": "1324800"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "UclampTAMin",
+            "Duration": 0,
+            "Value": "50"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "UclampFgMin",
+            "Duration": 0,
+            "Value": "25"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "UclampTALatency",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "650000000"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "TouchGameMode",
+            "Duration": 0,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "DOUBLE_TAP_TO_WAKE",
+            "Node": "DoubleTapToWake",
+            "Duration": 0,
+            "Value": "1"
+        }
+    ],
+    "AdpfConfig": [
+        {
+            "Name": "SYSTEM_UI_PROFILE",
+            "PID_On": true,
+            "PID_Po": 2.2,
+            "PID_Pu": 0.6,
+            "PID_I": 0.0,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -30,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "UclampMin_On": true,
+            "UclampMin_Init": 231,
+            "UclampMin_High": 512,
+            "UclampMin_Low": 64,
+            "UclampMax_EfficientBase": 500,
+            "UclampMax_EfficientOffset": 200,
+            "UclampMin_LoadUp": 512,
+            "UclampMin_LoadReset": 730,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "ReportingRateLimitNs": 33333333,
+            "TargetTimeFactor": 0.92,
+            "StaleTimeFactor": 15.0,
+            "GpuBoost": false,
+            "HeuristicBoost_On": true,
+            "HBoostModerateJankThreshold": 2,
+            "HBoostOffMaxAvgDurRatio": 4.0,
+            "HBoostSevereJankPidPu": 0.3,
+            "HBoostSevereJankThreshold": 4,
+            "HBoostUclampMinFloorRange": [
+                312,
+                480
+            ],
+            "HBoostUclampMinCeilingRange": [
+                480,
+                722
+            ],
+            "JankCheckTimeFactor": 1.2,
+            "LowFrameRateThreshold": 25,
+            "MaxRecordsNum": 300
+        },
+        {
+            "Name": "REFRESH_120HZ",
+            "PID_On": true,
+            "PID_Po": 2.5,
+            "PID_Pu": 0.8,
+            "PID_I": 0.0,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -30,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "UclampMin_On": true,
+            "UclampMin_Init": 312,
+            "UclampMin_High": 600,
+            "UclampMin_Low": 64,
+            "UclampMax_EfficientBase": 500,
+            "UclampMax_EfficientOffset": 200,
+            "UclampMin_LoadUp": 512,
+            "UclampMin_LoadReset": 600,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "ReportingRateLimitNs": 16666666,
+            "TargetTimeFactor": 0.93,
+            "StaleTimeFactor": 15.0,
+            "GpuBoost": false,
+            "HeuristicBoost_On": true,
+            "HBoostModerateJankThreshold": 1,
+            "HBoostOffMaxAvgDurRatio": 4.0,
+            "HBoostSevereJankPidPu": 0.3,
+            "HBoostSevereJankThreshold": 3,
+            "HBoostUclampMinFloorRange": [
+                312,
+                512
+            ],
+            "HBoostUclampMinCeilingRange": [
+                512,
+                722
+            ],
+            "JankCheckTimeFactor": 1.2,
+            "LowFrameRateThreshold": 25,
+            "MaxRecordsNum": 300
+        },
+        {
+            "Name": "REFRESH_90HZ",
+            "PID_On": true,
+            "PID_Po": 2.2,
+            "PID_Pu": 0.7,
+            "PID_I": 0.0,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -30,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "UclampMin_On": true,
+            "UclampMin_Init": 280,
+            "UclampMin_High": 550,
+            "UclampMin_Low": 64,
+            "UclampMax_EfficientBase": 500,
+            "UclampMax_EfficientOffset": 200,
+            "UclampMin_LoadUp": 480,
+            "UclampMin_LoadReset": 550,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "ReportingRateLimitNs": 22222222,
+            "TargetTimeFactor": 0.92,
+            "StaleTimeFactor": 15.0,
+            "GpuBoost": false,
+            "HeuristicBoost_On": true,
+            "HBoostModerateJankThreshold": 2,
+            "HBoostOffMaxAvgDurRatio": 4.0,
+            "HBoostSevereJankPidPu": 0.35,
+            "HBoostSevereJankThreshold": 4,
+            "HBoostUclampMinFloorRange": [
+                280,
+                480
+            ],
+            "HBoostUclampMinCeilingRange": [
+                480,
+                722
+            ],
+            "JankCheckTimeFactor": 1.2,
+            "LowFrameRateThreshold": 25,
+            "MaxRecordsNum": 300
+        },
+        {
+            "Name": "REFRESH_60HZ",
+            "PID_On": true,
+            "PID_Po": 2.0,
+            "PID_Pu": 0.5,
+            "PID_I": 0.0,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -30,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "UclampMin_On": true,
+            "UclampMin_Init": 231,
+            "UclampMin_High": 512,
+            "UclampMin_Low": 64,
+            "UclampMax_EfficientBase": 500,
+            "UclampMax_EfficientOffset": 200,
+            "UclampMin_LoadUp": 480,
+            "UclampMin_LoadReset": 512,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "ReportingRateLimitNs": 33333333,
+            "TargetTimeFactor": 0.92,
+            "StaleTimeFactor": 15.0,
+            "GpuBoost": false,
+            "HeuristicBoost_On": true,
+            "HBoostModerateJankThreshold": 2,
+            "HBoostOffMaxAvgDurRatio": 4.0,
+            "HBoostSevereJankPidPu": 0.25,
+            "HBoostSevereJankThreshold": 4,
+            "HBoostUclampMinFloorRange": [
+                231,
+                480
+            ],
+            "HBoostUclampMinCeilingRange": [
+                480,
+                722
+            ],
+            "JankCheckTimeFactor": 1.2,
+            "LowFrameRateThreshold": 25,
+            "MaxRecordsNum": 300
+        }
+    ]
 }
