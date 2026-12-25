@@ -66,7 +66,7 @@
     </integer-array>
 
     <!-- Needed for custom rom CPU temp paths -->
-    <string name="config_cpuTempSensor">/sys/class/thermal/thermal_zone28/temp</string>
+    <string name="config_cpuTempSensor">/sys/class/thermal/thermal_zone7/temp</string>
 
     <!-- The CPU temperature divider, if needed -->
     <integer name="config_cpuTempDivider">1000</integer>
