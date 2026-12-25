@@ -506,35 +506,22 @@ vendor/etc/display/DPU670.xml
 vendor/etc/display/DPU720.xml
 vendor/etc/display/DPU7__.xml
 vendor/etc/display/advanced_sf_offsets.xml
-vendor/lib64/libdisplayqos.so
-vendor/lib64/libdisplayskuutils.so
-vendor/lib64/libdpps.so
 vendor/lib64/libhdr_tm.so
-vendor/lib64/libqrtrclient.so
 vendor/lib64/libqseed3.so
 vendor/lib64/librcmask.so
-vendor/lib64/libsdm-color.so
-vendor/lib64/libsdm-colormgr-algo.so
 vendor/lib64/libsdm-diag.so
-vendor/lib64/libsdm-disp-vndapis.so
-vendor/lib64/libsdmextension.so
-vendor/lib64/libtinyxml2_1.so
 
 # Display calibration
 vendor/etc/qcom,mdss_dsi_m17_38_0c_0a_fhdp_dsc_vid_mi.xml:vendor/etc/mdss_dsi_panel_m17_38_0c_0a_fhdp_dsc_vid_mi.xml
 vendor/etc/qdcm_calib_data_xiaomi_m17_38_0c_0a_fhd_dsc_video_dsi_panel.xml
 
 # Display postprocessing
-vendor/bin/hw/vendor.display.color@1.0-service
 vendor/bin/ppd
 vendor/bin/qdcmss
 vendor/etc/init/qdcmss.rc
-vendor/etc/init/vendor.display.color@1.0-service.rc
 vendor/etc/SVIConfig.xml
 vendor/etc/snapdragon_color_libs_config.xml
-vendor/lib64/libdisp-aba.so
 vendor/lib64/libqdcm-mode-parser.so
-vendor/lib64/libsnapdragoncolor-manager.so
 vendor/lib64/libsnapdragoncolor-qdcm.so
 vendor/lib64/vendor.display.color@1.0.so
 vendor/lib64/vendor.display.color@1.1.so
@@ -782,26 +769,13 @@ vendor/gpu/kbc/sequence_manifest.bin
 vendor/gpu/kbc/unified_kbcs_32.bin
 vendor/gpu/kbc/unified_kbcs_64.bin
 vendor/gpu/kbc/unified_ksqs.bin
-vendor/lib64/egl/eglSubDriverAndroid.so
-vendor/lib64/egl/libEGL_adreno.so
-vendor/lib64/egl/libGLESv1_CM_adreno.so
-vendor/lib64/egl/libGLESv2_adreno.so
-vendor/lib64/egl/libq3dtools_adreno.so
-vendor/lib64/egl/libq3dtools_esx.so
-vendor/lib64/hw/vulkan.adreno.so
 vendor/lib64/libC2D2.so
-vendor/lib64/libCB.so
-vendor/lib64/libOpenCL.so
 vendor/lib64/libVkLayer_q3dtools.so
 vendor/lib64/libadreno_app_profiles.so;DISABLE_CHECKELF
-vendor/lib64/libadreno_utils.so
 vendor/lib64/libc2d30_bltlib.so
 vendor/lib64/libgpudataproducer.so
-vendor/lib64/libgsl.so
 vendor/lib64/libkcl.so
 vendor/lib64/libkernelmanager.so
-vendor/lib64/libllvm-glnext.so
-vendor/lib64/libllvm-qcom.so
 
 # GNSS
 vendor/bin/loc_launcher
@@ -974,9 +948,6 @@ vendor/etc/st21nfc_conf.txt
 vendor/lib/libsn100u_fw.so:vendor/lib64/libsn100u_fw.so
 
 # Peripheral manager
-vendor/bin/pm-proxy
-vendor/bin/pm-service
-vendor/lib64/libperipheral_client.so
 
 # Public libraries
 system_ext/etc/public.libraries-qti.txt
@@ -1001,7 +972,6 @@ vendor/lib64/libconfigdb.so
 vendor/lib64/libdsi_netctrl.so
 vendor/lib64/libdsutils.so
 vendor/lib64/libidl.so
-vendor/lib64/libmdmdetect.so
 vendor/lib64/libnetmgr.so
 vendor/lib64/libqcci_legacy.so
 vendor/lib64/libqcmaputils.so
@@ -1018,7 +988,6 @@ vendor/lib64/libqmi_encdec.so
 vendor/lib64/libqmi_legacy.so
 vendor/lib64/libqmiextservices.so
 vendor/lib64/libqmiservices.so
-vendor/lib64/libqrtr.so
 vendor/lib64/libxml.so
 
 # RIL
@@ -1269,3 +1238,46 @@ vendor/lib64/vendor.qti.hardware.vpp@2.0.so
 vendor/bin/cnss-daemon
 vendor/etc/wifi/aoa_cldb_falcon.bin
 vendor/etc/wifi/aoa_cldb_swl14.bin
+
+# Motorola sm6375-common blobs used instead of / in addition to the Xiaomi ones (pinned) - from motorola sm6375-common vendor
+# Adreno V@0762.45 (EGL/GLES/Vulkan/OpenCL)
+vendor/lib64/egl/eglSubDriverAndroid.so|2ff7cc08c065ed6bb5aaa27eb74a23d8d06b45d0
+vendor/lib64/egl/libEGL_adreno.so|c8cef50362b043dec4e3188c792bcf038f1386e1
+vendor/lib64/egl/libGLESv1_CM_adreno.so|da3fa15c91b0125493aee04f2e01e317e4d497ae
+vendor/lib64/egl/libGLESv2_adreno.so|78df4648dc8a1c950a15de4ef1ab2879ad635e6e
+vendor/lib64/egl/libq3dtools_adreno.so|89fb6ac2959c08d3c96f82596bbe0d4d8c4d34ef
+vendor/lib64/egl/libq3dtools_esx.so|7040b0cfb7729703c1ee0117d9d207ccb1334af0
+vendor/lib64/hw/vulkan.adreno.so|5c82534a2b9268d7d159a1d166d38fbff5bcf4d9
+vendor/lib64/libCB.so|95a32dbb91cc646e2f7e9b27b5954c2e6810c898
+vendor/lib64/libOpenCL.so|29fbdea43d84c6ee0cde29feaf2af8535e3ca2e3
+vendor/lib64/libOpenCL_adreno.so|ea08d0843179482ed3a83ee464df5b2929ee0f76
+vendor/lib64/libadreno_utils.so|898a76009b55c19f8ea1d0b3d172d0f4fbe41659
+vendor/lib64/libgsl.so|376d7bf4fad30512b60d1eaa0c4a25a6921e4c51
+vendor/lib64/libllvm-glnext.so|24233f82fa587f1ad821c07beefde483716341c4
+vendor/lib64/libllvm-qcom.so|8cbf8395b855d130dee91d8ac085fa1c5f14c045
+vendor/lib64/libllvm-qgl.so|5196729ec6056798b96f0266fbbc0747486c70a2
+# Display (SDM/color/QoS libs, AIDL color service)
+vendor/bin/hw/vendor.qti.hardware.display.color-service|b4d079b3b5c13fb67d4fcfa09de2223692042144
+vendor/etc/init/vendor.qti.hardware.display.color-service.rc|3184edb3f185e2a9e42bf610200ebac1f4e87d8f
+vendor/lib64/libdigital-dimming.so|5afb125a7841b8492af882cc0897d83f65ba66ce
+vendor/lib64/libdisp-aba.so|b30c80bbf4958df770da2fcc1f9622f8cd741672
+vendor/lib64/libdisplayqos.so|e5134ca1d59520f7210a87a505aab75f4f3b0b90
+vendor/lib64/libdisplayskuutils.so|8913d061796540847c0ef09fc4e544c01db8c195
+vendor/lib64/libdpps.so|73af592945b5d380c686b5fff6df10cde46c619e
+vendor/lib64/libintervmipc.so|ba145144a349e348457d26b7e6d95ea10e1ba2bc
+vendor/lib64/libmemutils.so|0837f29c68973b60e119328e0e277aa0b6c10a99
+vendor/lib64/libqrtr.so|befeb55128e0fd18e5ce873f7ddc98157b3b4ce3
+vendor/lib64/libqrtrclient.so|9b2cc4e0178e0899a479b83ef0b2125ee550f5e3
+vendor/lib64/libsdm-color.so|084e090e8cd54f43f1f6553e5e60085d91d78b6f
+vendor/lib64/libsdm-colormgr-algo.so|d9fd391e6bce04279ecc33144dcb26f935626679
+vendor/lib64/libsdm-disp-vndapis.so|6b97093d8ff45e30f4fa8b560b1fe09aee4fb3e6
+vendor/lib64/libsdmextension.so|f2f83f282c1762981f1fa3095d3155bd332c2199
+vendor/lib64/libsnapdragoncolor-manager.so|cbd6c5a8115053c1fb593cf73de6f5afcae5ff42
+vendor/lib64/libtestutils.so|6c2e52e3d9dd0224c6b32d88155024dc03f012b0
+vendor/lib64/libtinyxml2_1.so|4356c08c567241bb849bf8429ec8dc5f6ebb72b9
+vendor/lib64/libvmfilexfer.so|d803005a51f9946beb9043aba45173b0648f87f4
+# Peripheral manager
+vendor/bin/pm-proxy|4b3c42438c5d013e98fbc174ada43b84f89cc650
+vendor/bin/pm-service|10f4471b57b47dfd68ffdb42cf2534a78bac360c
+vendor/lib64/libmdmdetect.so|ca030ab768a1f7a645be523cb22a5580ce582ebc
+vendor/lib64/libperipheral_client.so|ff39862381bbd1b97ed8b626a5ea5de97aaf5e8e
