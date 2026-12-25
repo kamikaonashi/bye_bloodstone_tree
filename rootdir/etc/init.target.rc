@@ -266,6 +266,9 @@ on property:ro.boot.hwname=*
     setprop ro.boot.product.hardware.sku ${ro.boot.hwname}
 
 # Restrict access on this node
+on property:vendor.display.enable_allow_idle_fallback=1
+    setprop vendor.display.enable_allow_idle_fallback 0
+
 on property:sys.boot_completed=1
     # Only owner can acces this node
     chmod 440 /proc/net/unix

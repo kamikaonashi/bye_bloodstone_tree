@@ -24,8 +24,8 @@
         a 36,36 0 1,0 -72,0
     </string>
 
-    <!-- Preferred max refresh rate at keyguard, if supported by the display. -->
-    <integer name="config_keyguardMaxRefreshRate">60</integer>
+    <!-- No keyguard cap: honour the user refresh range (60&lt;-&gt;120 switches on lock/unlock flickered). -->
+    <integer name="config_keyguardMaxRefreshRate">-1</integer>
 
     <!--  ID for the camera that needs extra protection -->
     <string name="config_protectedCameraId" translatable="false">1</string>
