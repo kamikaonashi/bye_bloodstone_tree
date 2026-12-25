@@ -78,6 +78,26 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcrypto_shim.so'),
     'vendor/lib64/camera/components/com.qti.node.mialgocontrol.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
+    # No /dev/ion on this kernel: libion API on top of the DMA-BUF heaps
+    (
+        'vendor/lib64/hw/fingerprint.fpc.default.so',
+        'vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so',
+        'vendor/lib64/lib-imsvtcore.so',
+        'vendor/lib64/libQSEEComAPI.so',
+        'vendor/lib64/libacdbloader.so',
+        'vendor/lib64/libadsprpc.so',
+        'vendor/lib64/libcdsprpc.so',
+        'vendor/lib64/libcpion.so',
+        'vendor/lib64/libcvpcpuRev_skel.so',
+        'vendor/lib64/libfastcvopt.so',
+        'vendor/lib64/libgf_ca.so',
+        'vendor/lib64/libkeymasterdeviceutils.so',
+        'vendor/lib64/libmdsprpc.so',
+        'vendor/lib64/libmialgoengine.so',
+        'vendor/lib64/libscveCommon.so',
+        'vendor/lib64/libsdsprpc.so',
+    ): blob_fixup()
+        .replace_needed('libion.so', 'libion_compat.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
