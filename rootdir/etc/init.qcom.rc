@@ -492,13 +492,13 @@ service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
 #M17-T code for HQ-257580 add by baiyixin at 2022/10/26 start
 #Touch
 on property:sys.tp.grip_enable=0
-    write /sys/devices/platform/soc/4c88000.i2c/i2c-2/2-0038/fts_edge_mode 0
+    write /sys/bus/i2c/devices/2-0038/fts_edge_mode 0
 
 on property:sys.tp.grip_enable=90
-    write /sys/devices/platform/soc/4c88000.i2c/i2c-2/2-0038/fts_edge_mode 1
+    write /sys/bus/i2c/devices/2-0038/fts_edge_mode 1
 
 on property:sys.tp.grip_enable=270
-    write /sys/devices/platform/soc/4c88000.i2c/i2c-2/2-0038/fts_edge_mode 2
+    write /sys/bus/i2c/devices/2-0038/fts_edge_mode 2
 #M17-T code for HQ-257580 add by baiyixin at 2022/10/26 end
 
 on property:vendor.post_boot.parsed=1

@@ -30,6 +30,10 @@
 # be added to search path for firmware loading
 firmware_directories /vendor/firmware_mnt/image/
 
+subsystem mem_buf_vm
+    devname uevent_devpath
+    dirname /dev/mem_buf_vm
+
 # the DIAG device node is not world writable/readable.
 /dev/diag                 0660   system     oem_2901
 /dev/mhi_*_pipe_4         0660   system     system
@@ -42,6 +46,20 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/kgsl-2d1             0666   root       root
 /dev/ion                  0664   system     system
 /dev/membuf               0664   system     system
+/dev/dma_heap/qcom,*      0444   system     system
+/dev/mem_buf_vm/*         0444   system     system
+/dev/fastrpc-adsp         0664   system     system
+/dev/fastrpc-cdsp         0664   system     system
+/dev/fastrpc-sdsp         0664   system     system
+/dev/fastrpc-adsp-secure  0644   system     system
+/dev/fastrpc-cdsp-secure  0644   system     system
+/dev/fastrpc-sdsp-secure  0644   system     system
+/dev/spec_sync            0660   system     system
+/dev/msm_audio_ion        0660   system     audio
+/dev/msm_audio_ion_cma    0660   system     audio
+/dev/msm_adsp_sleepmon    0660   system     audio
+/dev/ipa_lnx_stats_ioctl  0640   radio      radio
+/dev/remoteproc*          0640   system     system
 /dev/rtc0                 0660   system     system
 /dev/smd0                 0660   system     system
 /dev/smd4                 0660   system     system

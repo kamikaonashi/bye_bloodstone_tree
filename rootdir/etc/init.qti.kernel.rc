@@ -62,9 +62,12 @@ on boot
     chown root system /sys/kernel/dload/emmc_dload
     chmod 0660 /sys/kernel/dload/emmc_dload
 
-    # set the io-scheduler to none on all mq support devices
-    write /sys/block/sda/queue/scheduler darkmoon
-    write /sys/block/sdb/queue/scheduler darkmoon
+    write /sys/block/sda/queue/rq_affinity 2
+    write /sys/block/sdb/queue/rq_affinity 2
+    write /sys/block/sdc/queue/rq_affinity 2
+    write /sys/block/sdd/queue/rq_affinity 2
+    write /sys/block/sde/queue/rq_affinity 2
+    write /sys/block/sdf/queue/rq_affinity 2
 
 on post-fs-data
     # Create directory used for dump collection
