@@ -1,3 +1,4 @@
+# Run fetch-pinned-blobs.py first, then extract-files.py with a Xiaomi dump (see README.md)
 # All unpinned blobs below are extracted from sunstone:14/OS2.0.9.0.UMQMIXM:user/release-keys
 
 # ACDB
