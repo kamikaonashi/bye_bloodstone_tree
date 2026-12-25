@@ -1,0 +1,20 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libCLcamx",
+    srcs: ["clcamx.c"],
+    header_libs: ["OpenCL-Headers"],
+    shared_libs: ["libOpenCL"],
+    // Nothing references libOpenCL directly, but dlsym() on this library has
+    // to find every other cl* entry point through its DT_NEEDED.
+    ldflags: ["-Wl,--no-as-needed"],
+    cflags: [
+        "-DCL_TARGET_OPENCL_VERSION=300",
+        "-Wall",
+        "-Werror",
+    ],
+    compile_multilib: "64",
+    soc_specific: true,
+}

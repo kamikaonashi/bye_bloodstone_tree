@@ -76,6 +76,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libhidltransport.so', 'libhidlbase_shim.so'),
     ('vendor/lib64/libwvhidl.so','vendor/lib64/mediadrm/libwvdrmengine.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    # The OpenCL NV12 import shim, see libclcamx/
+    'vendor/lib64/camera/components/com.qti.node.gpu.so': blob_fixup()
+        .binary_regex_replace(b'libOpenCL', b'libCLcamx'),
     'vendor/lib64/camera/components/com.qti.node.mialgocontrol.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
     # No /dev/ion on this kernel: libion API on top of the DMA-BUF heaps

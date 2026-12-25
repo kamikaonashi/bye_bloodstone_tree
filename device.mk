@@ -573,3 +573,8 @@ PRODUCT_PACKAGES += \
 
 # Inherit from proprietary targets
 $(call inherit-product, vendor/xiaomi/bloodstone/bloodstone-vendor.mk)
+
+# Display
+PRODUCT_PACKAGES += \
+    libCLcamx \
+    libtinyxml2-v34
