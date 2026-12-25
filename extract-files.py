@@ -20,7 +20,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/xiaomi/bloodstone',
-    'hardware/qcom-caf/sm8350',
+    'hardware/qcom-caf/sm6375',
     'hardware/qcom-caf/wlan',
     'hardware/xiaomi',
     'vendor/qcom/opensource/commonsys-intf/display',
