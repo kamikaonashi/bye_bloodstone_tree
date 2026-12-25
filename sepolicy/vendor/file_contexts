@@ -1,3 +1,15 @@
+# DMA heaps
+/dev/dma_heap/qcom,system(-uncached)?                      u:object_r:dmabuf_system_heap_device:s0
+/dev/dma_heap/qcom,qseecom                                 u:object_r:vendor_dmabuf_qseecom_heap_device:s0
+/dev/dma_heap/qcom,qseecom-ta                              u:object_r:vendor_dmabuf_qseecom_ta_heap_device:s0
+/dev/membuf                                              u:object_r:vendor_membuf_dev:s0
+/dev/remoteproc[0-9]+                                     u:object_r:vendor_ssr_device:s0
+
+# Display
+/vendor/bin/hw/vendor\.qti\.hardware\.display\.color-service u:object_r:vendor_hal_display_color_default_exec:s0
+/vendor/bin/ppd                                          u:object_r:vendor_ppd_exec:s0
+/vendor/lib(64)?/libvmmem\.so                             u:object_r:same_process_hal_file:s0
+
 # Audio
 /dev/socket/audio_hw_socket                                                    u:object_r:audio_socket:s0
 /dev/elliptic(.*)?                                                             u:object_r:sound_device:s0

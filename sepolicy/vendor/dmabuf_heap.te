@@ -1,0 +1,27 @@
+# Qualcomm DMA-BUF heaps
+type vendor_dmabuf_qseecom_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_qseecom_ta_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_membuf_dev, dev_type;
+type vendor_sysfs_powercap, fs_type, sysfs_type;
+allow hal_thermal_default vendor_sysfs_powercap:dir r_dir_perms;
+
+# System heap
+allow { vendor_sensors vendor_cdsprpcd vendor_adsprpcd vendor_audioadsprpcd hal_audio_default } dmabuf_system_heap_device:chr_file { open read ioctl };
+allowxperm { vendor_sensors vendor_cdsprpcd vendor_adsprpcd vendor_audioadsprpcd hal_audio_default } dmabuf_system_heap_device:chr_file ioctl 0x4800;
+
+# TEE heaps
+allow { tee vendor_hal_keymaster_qti vendor_hal_gatekeeper_qti vendor_hal_qteeconnector_qti vendor_hal_soter_qti hal_mlipay_default hal_fingerprint_default } vendor_dmabuf_qseecom_heap_device:chr_file { open read ioctl };
+allowxperm { tee vendor_hal_keymaster_qti vendor_hal_gatekeeper_qti vendor_hal_qteeconnector_qti vendor_hal_soter_qti hal_mlipay_default hal_fingerprint_default } vendor_dmabuf_qseecom_heap_device:chr_file ioctl 0x4800;
+allow { vendor_hal_soter_qti hal_mlipay_default hal_fingerprint_default } vendor_dmabuf_qseecom_ta_heap_device:chr_file { open read ioctl };
+allowxperm { vendor_hal_soter_qti hal_mlipay_default hal_fingerprint_default } vendor_dmabuf_qseecom_ta_heap_device:chr_file ioctl 0x4800;
+
+allow hal_graphics_composer_default vendor_membuf_dev:chr_file { open read };
+
+# Modem control
+allow vendor_per_mgr vendor_ssr_device:chr_file { write ioctl };
+allowxperm vendor_per_mgr vendor_ssr_device:chr_file ioctl 0xb701;
+
+set_prop(qti_display_boot, vendor_gralloc_prop)
+
+# Module signatures
+allow vendor_modprobe self:key write;

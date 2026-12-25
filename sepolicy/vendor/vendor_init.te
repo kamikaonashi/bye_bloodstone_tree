@@ -10,3 +10,5 @@ set_prop(vendor_init, vendor_thermal_prop)
 
 # QCC mode configuration (init_target.rc, on post-fs-data)
 set_prop(vendor_init, vendor_qcc_prop)
+
+dontaudit vendor_init vendor_ipa_dev:file { create write open };

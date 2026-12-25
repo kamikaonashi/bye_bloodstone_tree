@@ -1,0 +1,4 @@
+# AIDL display services use /dev/binder (not vndservice_contexts).
+vendor.qti.hardware.display.color.IDisplayColor/default         u:object_r:vendor_hal_display_color_aidl_service:s0
+vendor.qti.hardware.display.postproc.IDisplayPostproc/default     u:object_r:vendor_hal_display_color_aidl_service:s0
+vendor.qti.hardware.display.config.IDisplayConfig/default        u:object_r:vendor_hal_vnddisplayconfig_service:s0

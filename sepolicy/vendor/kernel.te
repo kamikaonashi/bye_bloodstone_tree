@@ -1,0 +1,4 @@
+allow kernel { vendor_firmware_file firmware_file vendor_configs_file }:system firmware_load;
+
+dontaudit kernel device:dir { write add_name remove_name };
+dontaudit kernel device:{ chr_file blk_file } { create setattr unlink };
